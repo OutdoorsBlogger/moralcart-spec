@@ -1,0 +1,25 @@
+{
+  "$schema": "https://moralcart.com/schema/list/v1.json",
+  "id": "mc:list:01JD9Z9B1K5Q7A2M8V4R6D0PJK",
+  "type": "reference",
+  "publisher": "moralcart.com/@examplevets",
+  "version": "2026-11-10",
+  "title": "Veteran-owned brands",
+  "assertions": [
+    {
+      "subject": "mc:brand:example-packs",
+      "predicate": "owner_identity",
+      "object": "veteran_owned",
+      "source": "https://example.org/directory/example-packs"
+    }
+  ],
+  "status": "active",
+  "dates": {
+    "created": "2026-11-10",
+    "expires": "2027-11-10"
+  },
+  "compensation": {
+    "received": false
+  },
+  "license": "CC-BY-4.0"
+}

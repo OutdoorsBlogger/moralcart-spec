@@ -1,0 +1,243 @@
+{
+  "assertion-owner-is-free-text.json": {
+    "reason": "The object of owned_by is an organization identifier, not a display name.",
+    "fix": {
+      "assertions": [
+        {
+          "subject": "mc:brand:example-tuna-co",
+          "predicate": "owned_by",
+          "object": "mc:org:example-foods-group",
+          "since": "1992",
+          "source": "https://example.org/filings/example-foods-group-annual-report-2025"
+        },
+        {
+          "subject": "mc:brand:example-snacks",
+          "predicate": "owned_by",
+          "object": "mc:org:example-foods-group",
+          "since": "2014-03",
+          "source": "https://example.org/filings/example-foods-group-annual-report-2025"
+        }
+      ]
+    }
+  },
+  "assertion-unknown-predicate.json": {
+    "reason": "predicate must be owned_by, certified_as, made_in or owner_identity.",
+    "fix": {
+      "assertions": [
+        {
+          "subject": "mc:brand:example-packs",
+          "predicate": "owner_identity",
+          "object": "veteran_owned",
+          "source": "https://example.org/directory/example-packs"
+        }
+      ]
+    }
+  },
+  "brand-target-with-gtin.json": {
+    "reason": "A target carries only the identifier that belongs to its kind.",
+    "fix": {
+      "targets": [
+        {
+          "kind": "brand",
+          "id": "mc:brand:example-tuna-co"
+        }
+      ]
+    }
+  },
+  "campaign-with-assertions.json": {
+    "reason": "Campaigns use targets, not assertions.",
+    "fix": {
+      "assertions": null
+    }
+  },
+  "campaign-without-stance.json": {
+    "reason": "A campaign must state its stance.",
+    "fix": {
+      "stance": "support"
+    }
+  },
+  "campaign-without-targets.json": {
+    "reason": "A campaign needs at least one entry in targets or target_refs.",
+    "fix": {
+      "targets": [
+        {
+          "kind": "brand",
+          "id": "mc:brand:example-coffee-roasters"
+        }
+      ]
+    }
+  },
+  "category-target-unknown-taxonomy.json": {
+    "reason": "Category targets use Google Product Taxonomy IDs only.",
+    "fix": {
+      "targets": [
+        {
+          "kind": "category",
+          "taxonomy": "google",
+          "id": "5813"
+        }
+      ]
+    }
+  },
+  "compensation-received-without-type.json": {
+    "reason": "When compensation was received, its type must be stated.",
+    "fix": {
+      "compensation": {
+        "type": [
+          "membership"
+        ]
+      }
+    }
+  },
+  "computed-field-in-file.json": {
+    "reason": "Computed signals such as follower counts are served alongside a list, never inside the file. Unknown members are rejected.",
+    "fix": {
+      "followers": null
+    }
+  },
+  "expires-not-a-date.json": {
+    "reason": "dates.expires must be a calendar day as YYYY-MM-DD.",
+    "fix": {
+      "dates": {
+        "expires": "2027-11-22"
+      }
+    }
+  },
+  "merchant-target-is-url.json": {
+    "reason": "A merchant target is a bare domain, with no scheme or path.",
+    "fix": {
+      "targets": [
+        {
+          "kind": "merchant",
+          "domain": "example.com"
+        }
+      ]
+    }
+  },
+  "missing-compensation.json": {
+    "reason": "compensation is required, even when nothing was received.",
+    "fix": {
+      "compensation": {
+        "received": false
+      }
+    }
+  },
+  "missing-expires.json": {
+    "reason": "dates.expires is required. A list without an expiry does not validate.",
+    "fix": {
+      "dates": {
+        "expires": "2027-11-22"
+      }
+    }
+  },
+  "missing-schema-uri.json": {
+    "reason": "$schema is required so that a list found anywhere on the web says which format it uses.",
+    "fix": {
+      "$schema": "https://moralcart.com/schema/list/v1.json"
+    }
+  },
+  "person-target.json": {
+    "reason": "There is no person target kind. Targets are brands, products, merchants and categories only.",
+    "fix": {
+      "targets": [
+        {
+          "kind": "brand",
+          "id": "mc:brand:example-coffee-roasters"
+        }
+      ]
+    }
+  },
+  "product-target-short-gtin.json": {
+    "reason": "A GTIN is written as 14 digits, left padded with zeros.",
+    "fix": {
+      "targets": [
+        {
+          "kind": "product",
+          "gtin": "00012345678905"
+        }
+      ]
+    }
+  },
+  "reference-with-stance.json": {
+    "reason": "A reference list states facts and takes no stance.",
+    "fix": {
+      "stance": null
+    }
+  },
+  "reference-with-targets.json": {
+    "reason": "Reference lists use assertions, not targets.",
+    "fix": {
+      "targets": null
+    }
+  },
+  "reference-without-assertions.json": {
+    "reason": "A reference list must carry at least one assertion.",
+    "fix": {
+      "assertions": [
+        {
+          "subject": "mc:brand:example-packs",
+          "predicate": "owner_identity",
+          "object": "veteran_owned",
+          "source": "https://example.org/directory/example-packs"
+        }
+      ]
+    }
+  },
+  "signature-key-with-padding.json": {
+    "reason": "Keys and signatures are base64url without padding.",
+    "fix": {
+      "signature": {
+        "key": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
+      }
+    }
+  },
+  "signature-sig-loose-bits.json": {
+    "reason": "The last character of a key or signature must leave the unused bits at zero, so each value has one spelling.",
+    "fix": {
+      "signature": {
+        "sig": "1sAcHRoNYx0FoidFutSYEISEn-s0THSSxP6LsFgWLL8PKC2a0Y59MmqIlCWdd4_kcbtpBzrkMqmGOpF4i6U-Dg"
+      }
+    }
+  },
+  "signature-unsupported-alg.json": {
+    "reason": "Signatures use Ed25519.",
+    "fix": {
+      "signature": null
+    }
+  },
+  "target-ref-without-version.json": {
+    "reason": "A target_refs entry must pin the version of the reference list it uses.",
+    "fix": {
+      "target_refs": [
+        {
+          "list": "https://moralcart.com/@exampledata/example-foods-group.json",
+          "version": "2026-11-01"
+        }
+      ]
+    }
+  },
+  "unknown-stance.json": {
+    "reason": "stance must be exclude, avoid, prefer or support.",
+    "fix": {
+      "stance": "exclude"
+    }
+  },
+  "unknown-status.json": {
+    "reason": "status must be draft, active, negotiating, resolved, lifted or expired.",
+    "fix": {
+      "status": "active"
+    }
+  },
+  "version-not-dated.json": {
+    "reason": "version is a date with an optional counter, such as 2026-11-22 or 2026-11-22.1.",
+    "fix": {
+      "version": "2026-11-22.2"
+    }
+  },
+  "weight-out-of-range.json": {
+    "reason": "weight is a number from 0 to 1.",
+    "fix": {
+      "weight": 1
+    }
+  }
+}

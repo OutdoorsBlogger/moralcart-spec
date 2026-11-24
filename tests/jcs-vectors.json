@@ -1,0 +1,217 @@
+[
+  {
+    "name": "RFC 8785 section 3.2.2 sample (bytes as in section 3.2.4)",
+    "input": "{\"numbers\":[333333333.33333329,1E30,4.50,2e-3,0.000000000000000000000000001],\"string\":\"\\u20ac$\\u000F\\u000aA'\\u0042\\u0022\\u005c\\\\\\\"\\/\",\"literals\":[null,true,false]}",
+    "expected": "{\"literals\":[null,true,false],\"numbers\":[333333333.3333333,1e+30,4.5,0.002,1e-27],\"string\":\"€$\\u000f\\nA'B\\\"\\\\\\\\\\\"/\"}"
+  },
+  {
+    "name": "RFC 8785 section 3.2.3 member order",
+    "input": "{\"\\u20ac\":\"Euro Sign\",\"\\r\":\"Carriage Return\",\"\\ufb33\":\"Hebrew Letter Dalet With Dagesh\",\"1\":\"One\",\"\\ud83d\\ude00\":\"Emoji: Grinning Face\",\"\\u0080\":\"Control\",\"\\u00f6\":\"Latin Small Letter O With Diaeresis\"}",
+    "expected": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\",\"€\":\"Euro Sign\",\"😀\":\"Emoji: Grinning Face\",\"דּ\":\"Hebrew Letter Dalet With Dagesh\"}"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 0000000000000000",
+    "input": "0.0000000000000000e+0",
+    "expected": "0"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 8000000000000000",
+    "input": "-0",
+    "expected": "0"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 0000000000000001",
+    "input": "4.9406564584124654e-324",
+    "expected": "5e-324"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 8000000000000001",
+    "input": "-4.9406564584124654e-324",
+    "expected": "-5e-324"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 7fefffffffffffff",
+    "input": "1.7976931348623157e+308",
+    "expected": "1.7976931348623157e+308"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 ffefffffffffffff",
+    "input": "-1.7976931348623157e+308",
+    "expected": "-1.7976931348623157e+308"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 4340000000000000",
+    "input": "9.0071992547409920e+15",
+    "expected": "9007199254740992"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 c340000000000000",
+    "input": "-9.0071992547409920e+15",
+    "expected": "-9007199254740992"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 4430000000000000",
+    "input": "2.9514790517935283e+20",
+    "expected": "295147905179352830000"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 44b52d02c7e14af5",
+    "input": "9.9999999999999975e+22",
+    "expected": "9.999999999999997e+22"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 44b52d02c7e14af6",
+    "input": "9.9999999999999992e+22",
+    "expected": "1e+23"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 44b52d02c7e14af7",
+    "input": "1.0000000000000001e+23",
+    "expected": "1.0000000000000001e+23"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 444b1ae4d6e2ef4e",
+    "input": "9.9999999999999974e+20",
+    "expected": "999999999999999700000"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 444b1ae4d6e2ef4f",
+    "input": "9.9999999999999987e+20",
+    "expected": "999999999999999900000"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 444b1ae4d6e2ef50",
+    "input": "1.0000000000000000e+21",
+    "expected": "1e+21"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 3eb0c6f7a0b5ed8c",
+    "input": "9.9999999999999974e-7",
+    "expected": "9.999999999999997e-7"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 3eb0c6f7a0b5ed8d",
+    "input": "9.9999999999999995e-7",
+    "expected": "0.000001"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 41b3de4355555553",
+    "input": "3.3333333333333319e+8",
+    "expected": "333333333.3333332"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 41b3de4355555554",
+    "input": "3.3333333333333325e+8",
+    "expected": "333333333.33333325"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 41b3de4355555555",
+    "input": "3.3333333333333331e+8",
+    "expected": "333333333.3333333"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 41b3de4355555556",
+    "input": "3.3333333333333337e+8",
+    "expected": "333333333.3333334"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 41b3de4355555557",
+    "input": "3.3333333333333343e+8",
+    "expected": "333333333.33333343"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 becbf647612f3696",
+    "input": "-3.3333333333333333e-6",
+    "expected": "-0.0000033333333333333333"
+  },
+  {
+    "name": "RFC 8785 Appendix B, IEEE 754 43143ff3c1cb0959",
+    "input": "1.4249539237812063e+15",
+    "expected": "1424953923781206.2"
+  },
+  {
+    "name": "weight as usually written",
+    "input": "{\"weight\":0.7}",
+    "expected": "{\"weight\":0.7}"
+  },
+  {
+    "name": "trailing zero and exponent spellings of one number",
+    "input": "[0.70,7e-1,70E-2]",
+    "expected": "[0.7,0.7,0.7]"
+  },
+  {
+    "name": "whole numbers lose the fraction",
+    "input": "[1.0,100,1e2,1E+2,-0.0]",
+    "expected": "[1,100,100,100,0]"
+  },
+  {
+    "name": "exponent thresholds",
+    "input": "[1e20,1e21,0.000001,0.0000001]",
+    "expected": "[100000000000000000000,1e+21,0.000001,1e-7]"
+  },
+  {
+    "name": "integer above 2^53 is written as the nearest double",
+    "input": "[9007199254740993,18446744073709551616]",
+    "expected": "[9007199254740992,18446744073709552000]"
+  },
+  {
+    "name": "member names sort as strings, not numbers",
+    "input": "{\"10\":1,\"9\":2,\"1\":3,\"01\":4}",
+    "expected": "{\"01\":4,\"1\":3,\"10\":1,\"9\":2}"
+  },
+  {
+    "name": "shorter name first, empty name first",
+    "input": "{\"b\":1,\"ab\":2,\"aa\":3,\"a\":4,\"\":5}",
+    "expected": "{\"\":5,\"a\":4,\"aa\":3,\"ab\":2,\"b\":1}"
+  },
+  {
+    "name": "upper case sorts before lower case, $ before both",
+    "input": "{\"a\":1,\"A\":2,\"_\":3,\"$schema\":4}",
+    "expected": "{\"$schema\":4,\"A\":2,\"_\":3,\"a\":1}"
+  },
+  {
+    "name": "nested objects are sorted, arrays keep their order",
+    "input": "{\"z\":[{\"b\":1,\"a\":2},3,[2,1]],\"a\":{\"y\":null,\"x\":{}}}",
+    "expected": "{\"a\":{\"x\":{},\"y\":null},\"z\":[{\"a\":2,\"b\":1},3,[2,1]]}"
+  },
+  {
+    "name": "whitespace is dropped",
+    "input": " { \"a\" : [ 1 , 2 ] ,\n\t\"b\" : { } }\n",
+    "expected": "{\"a\":[1,2],\"b\":{}}"
+  },
+  {
+    "name": "empty containers",
+    "input": "[{},[],\"\",{\"a\":[]}]",
+    "expected": "[{},[],\"\",{\"a\":[]}]"
+  },
+  {
+    "name": "slash, angle brackets, ampersand and apostrophe are written as is",
+    "input": "\"https:\\/\\/example.org\\/a?b=1&c=<'>\"",
+    "expected": "\"https://example.org/a?b=1&c=<'>\""
+  },
+  {
+    "name": "control characters",
+    "input": "\"\\u0000\\u0001\\b\\t\\n\\u000b\\f\\r\\u001f\\u007f\"",
+    "expected": "\"\\u0000\\u0001\\b\\t\\n\\u000b\\f\\r\\u001f\""
+  },
+  {
+    "name": "non-ASCII text is written as UTF-8, not escaped",
+    "input": "\"Thon Dor\\u00e9 \\u20ac \\u65e5\\u672c \\ud83d\\ude00\"",
+    "expected": "\"Thon Doré € 日本 😀\""
+  },
+  {
+    "name": "U+2028 and U+2029 are written as is",
+    "input": "\"a\\u2028b\\u2029c\"",
+    "expected": "\"a b c\""
+  },
+  {
+    "name": "strings are not Unicode-normalized",
+    "input": "[\"\\u00e9\",\"e\\u0301\"]",
+    "expected": "[\"é\",\"é\"]"
+  },
+  {
+    "name": "literals",
+    "input": "[null,true,false]",
+    "expected": "[null,true,false]"
+  }
+]

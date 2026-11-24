@@ -1,0 +1,34 @@
+{
+  "$schema": "https://moralcart.com/schema/list/v1.json",
+  "id": "mc:list:01JD9Z5P6R1D4W8G2M7J3S0ZXC",
+  "type": "campaign",
+  "publisher": "lists.example.org",
+  "version": "2026-11-23.2",
+  "title": "Exclude Example Foods Group brands",
+  "summary": "A self-hosted campaign. Its targets are every brand listed in a pinned version of an ownership reference list.",
+  "stance": "exclude",
+  "weight": 1,
+  "target_refs": [
+    {
+      "list": "https://moralcart.com/@exampledata/example-foods-group.json",
+      "version": "2026-11-01"
+    }
+  ],
+  "reasons": {
+    "tags": [
+      "labor.union_busting"
+    ],
+    "text": "The parent company closed a plant during contract talks."
+  },
+  "status": "negotiating",
+  "exit_conditions": "A signed contract with the plant workers.",
+  "dates": {
+    "created": "2026-09-01",
+    "review_by": "2027-03-01",
+    "expires": "2027-09-01"
+  },
+  "compensation": {
+    "received": false
+  },
+  "license": "CC-BY-4.0"
+}

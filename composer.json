@@ -1,0 +1,21 @@
+{
+    "name": "moralcart/spec",
+    "description": "MoralCart list schema v1, example lists, signing rules and binding docs.",
+    "type": "project",
+    "require": {
+        "php": ">=8.1"
+    },
+    "require-dev": {
+        "opis/json-schema": "^2.4",
+        "paragonie/sodium_compat": "^2.0"
+    },
+    "scripts": {
+        "test": [
+            "@php tests/validate-examples.php",
+            "@php tests/signing.php --require-sodium"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

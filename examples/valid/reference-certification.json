@@ -1,0 +1,46 @@
+{
+  "$schema": "https://moralcart.com/schema/list/v1.json",
+  "id": "mc:list:01JD9Z8Y7H2N4Z9K6T1P3C0MGH",
+  "type": "reference",
+  "publisher": "moralcart.com/@examplecert",
+  "version": "2026-11-15.1",
+  "title": "Example Fair Harvest certified brands",
+  "summary": "Brands holding a current Example Fair Harvest certificate, published by the certifier.",
+  "assertions": [
+    {
+      "subject": "mc:brand:example-coffee-roasters",
+      "predicate": "certified_as",
+      "object": "example-fair-harvest",
+      "since": "2024-06-01",
+      "source": "https://example.org/certificates/example-coffee-roasters"
+    },
+    {
+      "subject": "mc:brand:example-coffee-roasters",
+      "predicate": "made_in",
+      "object": "US"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://example.org/standard/fair-harvest-v3",
+      "title": "Fair Harvest standard, version 3"
+    }
+  ],
+  "status": "active",
+  "dates": {
+    "created": "2026-01-10",
+    "expires": "2027-01-10"
+  },
+  "publisher_interests": [
+    "The publisher is the certification body and sets the standard it certifies against."
+  ],
+  "compensation": {
+    "received": true,
+    "type": [
+      "certification_fee",
+      "membership"
+    ],
+    "disclosure_url": "https://example.org/fees"
+  },
+  "license": "CC-BY-4.0"
+}

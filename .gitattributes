@@ -1,0 +1,2 @@
+# Signing inputs are exact bytes. No line ending conversion, no added final newline.
+*.jcs -text

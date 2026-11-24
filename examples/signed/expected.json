@@ -1,0 +1,30 @@
+{
+  "key": {
+    "note": "Test key from RFC 8032 section 7.1 (TEST 1). Its private half is public knowledge. Never accept this key for a real list.",
+    "seed_hex": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+    "public_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+    "public": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
+  },
+  "lists": {
+    "campaign-avoid-signed.json": {
+      "verifies": true,
+      "signing_input": "campaign-avoid-signed.jcs",
+      "signing_input_bytes": 1097,
+      "signing_input_sha256": "e5e9ef4a8c61652e1f59ef8f86d4db18b3130b25fd4609d66e4ee95505a65c6a"
+    },
+    "reference-ownership-signed.json": {
+      "verifies": true,
+      "signing_input": "reference-ownership-signed.jcs",
+      "signing_input_bytes": 553,
+      "signing_input_sha256": "c297fc8ccfc86698c33a5ecb3aa2acd7e9f970da9d86d1f7712c982964f980d5"
+    },
+    "tampered-after-signing.json": {
+      "verifies": false,
+      "reason": "The title was changed after the list was signed."
+    },
+    "signed-file-bytes.json": {
+      "verifies": false,
+      "reason": "The signature was made over the bytes of the file as written, not over the canonical form."
+    }
+  }
+}
