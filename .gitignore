@@ -1,1 +1,5 @@
 /vendor/
+
+# Some PHP builds write command-line errors to a file with this name in the current
+# folder. It can hold local paths and never belongs in the repository.
+error_log
