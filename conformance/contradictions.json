@@ -1,0 +1,96 @@
+{
+  "note": "Cases for contradictions: where two followed lists disagree about the same target. Two lists disagree when one asks to block or avoid a target and another asks to prefer it. Each expected entry says what the disagreement is about and gives every position on it. The shape is this repository's until the service settles its own. See README.md in this folder.",
+  "cases": [
+    {
+      "id": "CTR-001",
+      "status": "fixed",
+      "title": "Two lists name the same company, one to avoid and one to prefer",
+      "note": "Both lists stay up and both positions come back. Nothing says which is right.",
+      "as_of": "2026-11-27",
+      "follows": [
+        { "url": "https://moralcart.com/@buss-island-workers/avoid-ilmenium.json", "pin": "2026-11-10.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@estotiland-chamber/support-ilmenium.json", "pin": "2026-11-12.1", "mode": "advise" }
+      ],
+      "expect": [
+        {
+          "about": { "type": "parent", "name": "Ilmenium Group" },
+          "positions": [
+            { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9 },
+            { "list": "@estotiland-chamber/support-ilmenium", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CTR-002",
+      "status": "fixed",
+      "title": "Two lists that name different things do not disagree",
+      "as_of": "2026-11-27",
+      "follows": [
+        { "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@mountweazel/atlantis-local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" }
+      ],
+      "expect": []
+    },
+    {
+      "id": "CTR-003",
+      "status": "fixed",
+      "title": "One list alone is not a contradiction",
+      "note": "This list asks to avoid a product and to prefer a store. It takes two lists to disagree.",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@esquivalience/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
+      "expect": []
+    },
+    {
+      "id": "CTR-004",
+      "status": "fixed",
+      "title": "After one of the two lists has ended, there is nothing left to disagree",
+      "as_of": "2027-11-11",
+      "follows": [
+        { "url": "https://moralcart.com/@buss-island-workers/avoid-ilmenium.json", "pin": "2026-11-10.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@estotiland-chamber/support-ilmenium.json", "pin": "2026-11-12.1", "mode": "advise" }
+      ],
+      "expect": []
+    },
+    {
+      "id": "CTR-101",
+      "status": "proposed",
+      "title": "One list names a brand, the other the company that lists it",
+      "basis": "The spec says 'the same target'. Here a brand named directly on one list and reached through a parent target on another is the same target too, and the position says what it came through. A brand that both lists reach only through the parent is covered by the entry for the parent.",
+      "as_of": "2026-11-27",
+      "follows": [
+        { "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@estotiland-chamber/support-ilmenium.json", "pin": "2026-11-12.1", "mode": "advise" }
+      ],
+      "expect": [
+        {
+          "about": { "type": "brand", "id": "mc:brand:pelopium" },
+          "positions": [
+            { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7 },
+            { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "through": "parent target Ilmenium Group" },
+            { "list": "@estotiland-chamber/support-ilmenium", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6, "through": "parent target Ilmenium Group" }
+          ]
+        },
+        {
+          "about": { "type": "parent", "name": "Ilmenium Group" },
+          "positions": [
+            { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7 },
+            { "list": "@estotiland-chamber/support-ilmenium", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CTR-102",
+      "status": "proposed",
+      "title": "A category on one list and a brand on another are not the same target",
+      "basis": "One list asks to avoid canned seafood and another to prefer a brand of tuna. A tin of that brand matches both, and check shows that for the item. Here a contradiction is about targets, so this is not one.",
+      "as_of": "2026-11-27",
+      "follows": [
+        { "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@abacot/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }
+      ],
+      "expect": []
+    }
+  ]
+}

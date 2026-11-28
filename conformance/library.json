@@ -55,7 +55,8 @@
       "list": "@testentry/my-first-list",
       "kind": "campaign",
       "versions": [
-        { "version": "2026-11-25.1", "published": "2026-11-25", "file": "examples/lists/testentry/my-first-list/2026-11-25.1.json" }
+        { "version": "2026-11-25.1", "published": "2026-11-25", "file": "examples/lists/testentry/my-first-list/2026-11-25.1.json" },
+        { "version": "2026-12-20.1", "published": "2026-12-20", "file": "examples/lists/testentry/my-first-list/2026-12-20.1.json" }
       ]
     },
     {

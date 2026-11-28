@@ -294,11 +294,11 @@ final class Matcher
             }
             [$route, $product, $depth] = $facts['categories'][$entry->id];
             $own = $this->registry->categoriesOf($product)[0];
-            $path = ["$route -> mc:product:$product", "product category $own"];
+            $path = ["$route -> product entry", "product entry in category $own"];
             if ($depth > 0) {
                 $path[] = "category {$entry->id} is above it";
             }
-            $path[] = 'category targeted directly';
+            $path[] = 'category targeted';
             return $path;
         }
         return null;
@@ -321,21 +321,21 @@ final class Matcher
                 continue;
             }
             if (array_intersect($this->registry->namesOf($brand), $listed) !== []) {
-                return ['path' => [$route . ' -> mc:brand:' . $brand, 'brand listed on a parent target'], 'newerThanFile' => false];
+                return ['path' => [$route . ' -> mc:brand:' . $brand, 'brand listed under the parent target ' . $target->name], 'newerThanFile' => false];
             }
         }
         if ($facts['brands'] === [] && $facts['brandText'] !== null && in_array($facts['brandText'], $listed, true)) {
-            return ['path' => ['brand name listed on a parent target'], 'newerThanFile' => false];
+            return ['path' => ['brand name listed under the parent target ' . $target->name], 'newerThanFile' => false];
         }
         if (self::listsDomain($ids, $facts)) {
-            return ['path' => ['merchant domain listed on a parent target'], 'newerThanFile' => false];
+            return ['path' => ['merchant domain listed under the parent target ' . $target->name], 'newerThanFile' => false];
         }
         // The reference list has gained this brand since the campaign was published.
         if ($live !== null) {
             foreach ($facts['brands'] as $brand => $route) {
                 if (in_array($brand, $live['added'], true)) {
                     return [
-                        'path' => [$route . ' -> mc:brand:' . $brand, 'brand listed in ' . $live['label'], 'reference list of a parent target'],
+                        'path' => [$route . ' -> mc:brand:' . $brand, 'brand listed in ' . $live['label'], 'reference list of the parent target ' . $target->name],
                         'newerThanFile' => true,
                     ];
                 }

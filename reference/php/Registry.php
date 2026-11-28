@@ -28,6 +28,8 @@ final class Registry
     private array $products = [];
     /** @var array<string, list<string>> "type|authority|value" => product slugs */
     private array $productsByIdentifier = [];
+    /** @var array<string, list<string>> normalized name => product slugs */
+    private array $productsByName = [];
     /** @var array<string, ?string> category ID => parent ID */
     private array $categoryParent = [];
 
@@ -52,6 +54,9 @@ final class Registry
                 'category' => $row['category'] === null ? null : (string) $row['category'],
                 'name' => $row['name'],
             ];
+        }
+        foreach (self::rows("$folder/product_aliases.ndjson") as $row) {
+            $registry->productsByName[$row['normalized']][] = $row['product'];
         }
         foreach (self::rows("$folder/product_identifiers.ndjson") as $row) {
             $registry->productsByIdentifier[self::key($row['type'], $row['authority'] ?? null, $row['value'])][] = $row['product'];
@@ -97,7 +102,8 @@ final class Registry
     }
 
     /**
-     * A part number means something only next to its maker, so it is looked up within brands.
+     * A part number means something only next to its maker, so a match looks it up within
+     * brands. Part numbers are compared without regard to case.
      *
      * @param list<string> $brands
      * @return list<string>
@@ -105,9 +111,33 @@ final class Registry
     public function productsByPartNumber(string $partNumber, array $brands): array
     {
         return array_values(array_filter(
-            $this->productsByIdentifier[self::key('part_number', null, $partNumber)] ?? [],
+            $this->productsWithPartNumber($partNumber),
             fn(string $product): bool => in_array($this->products[$product]['brand'], $brands, true)
         ));
+    }
+
+    /** @return list<string> every product that carries this part number, whatever its brand */
+    public function productsWithPartNumber(string $partNumber): array
+    {
+        return $this->productsByIdentifier[self::key('part_number', null, $partNumber)] ?? [];
+    }
+
+    /** @return list<string> the products that carry exactly this name, after normalization */
+    public function productsNamed(string $name): array
+    {
+        return $this->productsByName[NameNormalizer::normalize($name)] ?? [];
+    }
+
+    /** @return list<string> the products of a brand */
+    public function productsOf(string $brand): array
+    {
+        return array_keys(array_filter($this->products, static fn(array $entry): bool => $entry['brand'] === $brand));
+    }
+
+    /** The product's own category, or null when it has none. */
+    public function categoryOf(string $product): ?string
+    {
+        return $this->products[$product]['category'];
     }
 
     /** @return list<string> the products that carry this ID from an outside catalog */
@@ -138,7 +168,8 @@ final class Registry
 
     private static function key(string $type, ?string $authority, string $value): string
     {
-        return $type . '|' . ($authority ?? '') . '|' . $value;
+        // Only a GTIN is compared as written. Every other value is compared without regard to case.
+        return $type . '|' . ($authority ?? '') . '|' . ($type === 'gtin' ? $value : mb_strtolower($value, 'UTF-8'));
     }
 
     /** @return iterable<array<string, mixed>> */

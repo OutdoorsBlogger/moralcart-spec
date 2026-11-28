@@ -27,7 +27,7 @@ Status: a working draft. Version 1 is not frozen.
 | `docs/check.md` | The item an agent sends, how matching works, and what comes back. |
 | `docs/platform-mapping.md` | How to fill an item from a platform's data, starting with UCP. |
 | `conformance/` | Fixed test cases with stable IDs: lists, carts and the expected result for each. |
-| `reference/php/` | Small reference code for the publish rules, signing and matching. It exists to prove the test cases. |
+| `reference/php/` | Small reference code for the publish rules, signing, matching and the other read calls. It exists to prove the test cases. |
 | `tests/` | The scripts that check all of the above. |
 
 Every name in the examples is fiction. See `NOTICE.md`.

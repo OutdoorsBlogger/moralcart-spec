@@ -1,0 +1,100 @@
+{
+  "note": "Cases for resolve: what one identifier leads to in the registry. A query holds one of text, gtin, mpn, id, domain or url. The expected block lists the brand and product IDs that come back, in any order, and the store's domain where one was sent. No case fixes a confidence number. See README.md in this folder.",
+  "cases": [
+    {
+      "id": "RSV-001",
+      "status": "fixed",
+      "title": "A barcode leads to its product entry and to the brand",
+      "query": { "gtin": "09521001000116" },
+      "expect": { "brands": ["mc:brand:pelopium"], "products": ["mc:product:pelopium-chunk-light-tuna"], "domain": null }
+    },
+    {
+      "id": "RSV-002",
+      "status": "fixed",
+      "title": "A second size of the same product leads to the same entry",
+      "query": { "gtin": "9521001000284" },
+      "expect": { "brands": ["mc:brand:pelopium"], "products": ["mc:product:pelopium-chunk-light-tuna"], "domain": null }
+    },
+    {
+      "id": "RSV-003",
+      "status": "fixed",
+      "title": "A brand name in capitals",
+      "query": { "text": "PELOPIUM" },
+      "expect": { "brands": ["mc:brand:pelopium"], "products": [], "domain": null }
+    },
+    {
+      "id": "RSV-004",
+      "status": "fixed",
+      "title": "Another name the brand goes by",
+      "query": { "text": "Pelopium Tuna" },
+      "expect": { "brands": ["mc:brand:pelopium"], "products": [], "domain": null }
+    },
+    {
+      "id": "RSV-005",
+      "status": "fixed",
+      "title": "A name the registry does not know",
+      "query": { "text": "Unbranded" },
+      "expect": { "brands": [], "products": [], "domain": null }
+    },
+    {
+      "id": "RSV-006",
+      "status": "fixed",
+      "title": "A barcode that fails its check digit",
+      "query": { "gtin": "09521001000117" },
+      "expect": { "brands": [], "products": [], "domain": null }
+    },
+    {
+      "id": "RSV-007",
+      "status": "fixed",
+      "title": "A store's domain is reduced to its registrable domain",
+      "query": { "domain": "www.agloe-general.example" },
+      "expect": { "brands": [], "products": [], "domain": "agloe-general.example" }
+    },
+    {
+      "id": "RSV-008",
+      "status": "fixed",
+      "title": "A product page's address gives the store's domain",
+      "query": { "url": "https://shop.argleton-market.example/item/123?ref=abc" },
+      "expect": { "brands": [], "products": [], "domain": "argleton-market.example" }
+    },
+    {
+      "id": "RSV-009",
+      "status": "fixed",
+      "title": "A product ID from the maker's own catalog, for a product with no barcode",
+      "query": { "id": { "authority": "ostranium.example", "id": "care-plan-annual" } },
+      "expect": { "brands": ["mc:brand:ostranium"], "products": ["mc:product:ostranium-care-plan"], "domain": null }
+    },
+    {
+      "id": "RSV-101",
+      "status": "proposed",
+      "title": "A brand's own domain leads to the brand",
+      "basis": "The registry holds each brand's own domain. Resolving a domain to a brand is a working position and is not in the spec's matching order.",
+      "query": { "domain": "pelopium.example" },
+      "expect": { "brands": ["mc:brand:pelopium"], "products": [], "domain": "pelopium.example" }
+    },
+    {
+      "id": "RSV-102",
+      "status": "proposed",
+      "title": "A part number sent by itself, in lower case",
+      "basis": "The spec lets resolve take a part number and does not say what one means without its maker. Here every product that carries it is a candidate, and part numbers are compared without regard to case.",
+      "query": { "mpn": "idumium-0001" },
+      "expect": { "brands": ["mc:brand:idumium"], "products": ["mc:product:idumium-hand-trowel"], "domain": null }
+    },
+    {
+      "id": "RSV-103",
+      "status": "proposed",
+      "title": "The exact name of a product entry",
+      "basis": "Judging titles is left to the agent for now. Here text that is exactly a product entry's name or alias, after normalization, still leads to the entry.",
+      "query": { "text": "Vesbium Hot Sauce" },
+      "expect": { "brands": ["mc:brand:vesbium"], "products": ["mc:product:vesbium-hot-sauce"], "domain": null }
+    },
+    {
+      "id": "RSV-104",
+      "status": "proposed",
+      "title": "A MoralCart brand ID resolves to itself",
+      "basis": "The spec leaves open which catalogs an id may name. Here MoralCart's own IDs are accepted with the authority moralcart.com.",
+      "query": { "id": { "authority": "moralcart.com", "id": "mc:brand:euxenium" } },
+      "expect": { "brands": ["mc:brand:euxenium"], "products": [], "domain": null }
+    }
+  ]
+}

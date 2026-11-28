@@ -12,6 +12,12 @@ Every name in them is fiction, and every identifier comes from a range kept for 
 | `publish.json` | `PUB-` | Whether a list may be published on a given day, and by which rule it is refused. |
 | `signing.json` | `SIG-` | Whether a file and the signature beside it verify with a publisher's keys. |
 | `signals.json` | `SGN-` | A figure a host computes from a list file. |
+| `resolve.json` | `RSV-` | What one identifier leads to in the registry. |
+| `contradictions.json` | `CTR-` | Where two followed lists disagree about the same target. |
+| `changes.json` | `CHG-` | What happened to followed lists since a day: new versions, changes of status, and lists that reached their end date. |
+| `alternatives.json` | `ALT-` | What the followed lists offer in place of an item. |
+| `counts.json` | `CNT-` | Followers and co-signers of a list, split by how each account is verified. |
+| `accounts.json` | | Stored follows and co-signs for the counting cases. Accounts are numbers and have no names. |
 | `library.json` | | Every list the cases use: its address, its name in a match, and each version with the day it was published. |
 | `registry/` | | The registry as the cases know it: the example brands and products, one JSON object per line. |
 | `keys.json` | | The example publishers' test keys. Public on purpose. |
@@ -61,7 +67,7 @@ In an expected match:
 | `compensation` | Yes: `received` and `type`, and `disclosure_url` when the list gives one. Absent when the list carries no disclosure, as a file hosted elsewhere may not. |
 | `newer_than_pin`, `newer_than_file`, `review_passed` | Yes, by meaning. Absent means false. The names are this repository's until the service settles its own. |
 | `target` | The index of the target in the list file. It is there for a matcher that works from the file, and for people. The service's response does not have to carry it. |
-| `path` | The steps from the item to the target. The spec shows two paths, and the wording of the rest is proposed here. Compare paths if you adopt the wording. The number of matches and everything above does not depend on it. |
+| `path` | The steps from the item to the target. The spec shows four paths, in its `check` example, and the wording of the rest is proposed here. Compare paths if you adopt the wording. The number of matches and everything above does not depend on it. |
 
 Two more things every result must satisfy, whatever the case:
 
@@ -71,6 +77,16 @@ Two more things every result must satisfy, whatever the case:
 ## Reading a publish case
 
 `list` is a file in this repository. `patch`, when present, is a JSON Patch (RFC 6902) to apply to it first. `published` is the day of publication. The result is `{ "accepted": true }` or `{ "refused": [...] }` with the names of the rules that refuse it: `schema` for `schema/list/v1.json`, or a name from `docs/campaign-lists.md`. A list that fails the schema is refused by `schema` alone, since nothing further is checked. With `"match": "any"`, one of the named rules is enough.
+
+## Reading the other cases
+
+The MoralCart spec gives each of these calls a line or two and no response shape. The expected blocks are this repository's own shape for them, and the cases fix what is in the answer. Where a case goes beyond what the spec says, it is marked `proposed`.
+
+- **`resolve`.** `query` holds one identifier: `text`, `gtin`, `mpn`, `id`, `domain` or `url`. The answer lists the brand IDs and product IDs it leads to, in any order, and the store's registrable domain where one was sent. A name can belong to several brands, and every one comes back. No case fixes a confidence number.
+- **`contradictions`.** Each expected entry has `about`, the target the lists disagree on, and `positions`, one for each target that takes a side: the list, its version, the target's index, its action and weight. Two lists disagree when one asks to block or avoid and another asks to prefer. Entries and positions are sets. Nothing in an answer may say which side is right.
+- **`changes`.** `since` and `as_of` are days. Events come oldest first, and each is compared on the fields the case gives: `list`, `type` (`new_version` or `expired`), `version`, `date`, and `status` with `from` and `to` when the new version changed it. For `expired`, `date` is the list's end date.
+- **`alternatives`.** `item` is an item as `check` takes it. `named` are the alternatives a publisher wrote on a target that asks to block or avoid the item, passed on as written. `preferred` are brands and products a followed list asks to prefer and that the registry places in the item's own category. Both are sets, and nothing in an answer may rank them. Every case of this kind is proposed.
+- **Counts.** `list` is a list's address. `followers` gives a figure for each level, `email`, `paid` and `verified_org`: a number, or the words `fewer than 5`. A figure below 5 must not leave as a number. `cosigners` gives a number for each level.
 
 ## Reading a signing case
 
@@ -100,4 +116,4 @@ That runs every case against the reference code in `reference/php/`. It proves t
 
 ## What the cases do not cover yet
 
-Counts of followers and co-signers, publisher verification, `resolve` on its own, `alternatives`, `contradictions`, `changes`, title matching, and the open points listed at the end of `docs/check.md`.
+Publisher verification, `search_lists`, `search_profiles`, `get_profile`, `get_list`, `snapshot`, title matching, and the open points listed at the end of `docs/check.md`.

@@ -16,8 +16,8 @@
             "matches": [
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 1, "action": "block", "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:product:pelopium-chunk-light-tuna", "product category 5813", "category targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> product entry", "product entry in category 5813", "category targeted"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -36,7 +36,7 @@
             "resolved": { "brands": ["mc:brand:pelopium"], "products": [] },
             "matches": [
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -56,8 +56,8 @@
             "matches": [
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 1, "action": "block", "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:product:pelopium-chunk-light-tuna", "product category 5813", "category targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> product entry", "product entry in category 5813", "category targeted"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -130,8 +130,8 @@
           {
             "resolved": { "brands": ["mc:brand:vesbium"], "products": ["mc:product:vesbium-hot-sauce"] },
             "matches": [
-              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["gtin -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } },
-              { "list": "@estotiland-chamber/support-ilmenium", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["gtin -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://estotiland-chamber.example/members" } }
+              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["gtin -> mc:brand:vesbium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] } },
+              { "list": "@estotiland-chamber/support-ilmenium", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["gtin -> mc:brand:vesbium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://estotiland-chamber.example/members" } }
             ]
           }
         ]
@@ -225,7 +225,7 @@
           {
             "resolved": { "brands": ["mc:brand:vesbium"], "products": [] },
             "matches": [
-              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
+              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:vesbium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] }, "review_passed": true }
             ]
           }
         ]
@@ -259,7 +259,7 @@
             "ref": "line-1",
             "resolved": { "brands": ["mc:brand:vesbium"], "products": [] },
             "matches": [
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:vesbium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] } },
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 3, "action": "avoid", "weight": 0.3, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] }, "newer_than_pin": true }
             ]
           },
@@ -344,7 +344,7 @@
             "ref": "line-4",
             "resolved": { "brands": ["mc:brand:crodonium"], "products": [] },
             "matches": [
-              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:crodonium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:crodonium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ],
@@ -374,7 +374,7 @@
           {
             "resolved": { "brands": ["mc:brand:damarium"], "products": [] },
             "matches": [
-              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:damarium", "brand listed in @ownership/ilmenium-group 2026-12-01", "reference list of a parent target"], "compensation": { "received": false, "type": [] }, "newer_than_file": true }
+              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:damarium", "brand listed in @ownership/ilmenium-group 2026-12-01", "reference list of the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] }, "newer_than_file": true }
             ]
           }
         ]
@@ -394,7 +394,7 @@
             "resolved": { "brands": ["mc:brand:pelopium"], "products": [] },
             "matches": [
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:pelopium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -479,7 +479,7 @@
             "resolved": { "brands": ["mc:brand:pelopium"], "products": [] },
             "matches": [
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] }, "review_passed": true },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] }, "review_passed": true }
             ]
           }
         ]
@@ -517,7 +517,7 @@
           {
             "resolved": { "brands": ["mc:brand:vesbium"], "products": [] },
             "matches": [
-              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
+              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:vesbium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] }, "review_passed": true }
             ]
           }
         ]

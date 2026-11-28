@@ -14,10 +14,15 @@ declare(strict_types=1);
 
 require __DIR__ . '/lib.php';
 
+use MoralCart\Spec\Alternatives;
+use MoralCart\Spec\Changes;
+use MoralCart\Spec\Contradictions;
+use MoralCart\Spec\Counts;
 use MoralCart\Spec\Library;
 use MoralCart\Spec\Matcher;
 use MoralCart\Spec\PublishRules;
 use MoralCart\Spec\Registry;
+use MoralCart\Spec\Resolver;
 use MoralCart\Spec\Signals;
 use MoralCart\Spec\Signature;
 
@@ -168,6 +173,92 @@ foreach ($cases('signals.json', 'SGN') as $case) {
     $list = readJson(ROOT . '/' . $case->list);
     $report->same($case->expect->evidence_link_pct, Signals::evidenceLinkPct($list), "{$case->id} evidence_link_pct");
     $report->same($case->expect->list_has_link, Signals::listHasEvidenceLink($list), "{$case->id} list_has_link");
+}
+
+// ---- resolve ----
+$registry = Registry::load(ROOT . '/conformance/registry');
+$library = Library::load(ROOT . '/conformance/library.json', ROOT);
+$resolver = new Resolver($registry);
+foreach ($cases('resolve.json', 'RSV') as $case) {
+    $got = $resolver->resolve($case->query);
+    $report->same($sorted($case->expect->brands), $sorted($got['brands']), "{$case->id} brands");
+    $report->same($sorted($case->expect->products), $sorted($got['products']), "{$case->id} products");
+    $report->same($case->expect->domain, $got['domain'], "{$case->id} domain");
+    $report->check(count(get_object_vars($case->query)) === 1, "{$case->id} asks with one identifier");
+}
+
+// ---- contradictions ----
+$contradictions = new Contradictions($registry, $library);
+// An entry is compared whole. Entries and the positions inside one are sets.
+$normalEntry = static function (array $entry) use ($sorted): string {
+    $positions = $sorted(array_map(static function (array $position): string {
+        ksort($position);
+        return json_encode($position, JSON_UNESCAPED_SLASHES);
+    }, $entry['positions']));
+    ksort($entry['about']);
+    return json_encode(['about' => $entry['about'], 'positions' => $positions], JSON_UNESCAPED_SLASHES);
+};
+foreach ($cases('contradictions.json', 'CTR') as $case) {
+    $got = $contradictions->find($case->follows, $case->as_of);
+    $report->same(
+        $sorted(array_map($normalEntry, json_decode(json_encode($case->expect), true))),
+        $sorted(array_map($normalEntry, $got)),
+        "{$case->id} contradictions"
+    );
+    $report->check(array_intersect($fieldNames($got), [...$verdictWords, 'winner', 'right', 'wrong']) === [], "{$case->id} no field says which side is right");
+}
+
+// ---- changes ----
+$changes = new Changes($library);
+foreach ($cases('changes.json', 'CHG') as $case) {
+    $got = $changes->since($case->follows, $case->since, $case->as_of);
+    $want = json_decode(json_encode($case->expect), true);
+    if (!$report->same(count($want), count($got), "{$case->id} number of events")) {
+        continue;
+    }
+    // Events come oldest first. Each is compared on the fields the case gives.
+    foreach ($want as $i => $event) {
+        $report->same($event, array_intersect_key($got[$i], $event), "{$case->id} event $i");
+    }
+}
+
+// ---- alternatives ----
+$alternatives = new Alternatives($registry, $library, $matcher);
+$normalRows = static fn(array $rows): array => $sorted(array_map(static function (array $row): string {
+    ksort($row);
+    return json_encode($row, JSON_UNESCAPED_SLASHES);
+}, $rows));
+foreach ($cases('alternatives.json', 'ALT') as $case) {
+    $got = $alternatives->for($case->item, $case->follows, $case->as_of);
+    $want = json_decode(json_encode($case->expect), true);
+    $report->same($normalRows($want['named']), $normalRows($got['named']), "{$case->id} named");
+    $report->same($normalRows($want['preferred']), $normalRows($got['preferred']), "{$case->id} preferred");
+    $report->check(array_intersect($fieldNames($got), [...$verdictWords, 'rank', 'score', 'best']) === [], "{$case->id} nothing is ranked");
+}
+
+// ---- counts ----
+$counter = new Counts(json_decode(file_get_contents(ROOT . '/conformance/accounts.json'), true), $library);
+foreach ($cases('counts.json', 'CNT') as $case) {
+    $want = json_decode(json_encode($case->expect), true);
+    if (isset($want['followers'])) {
+        $got = $counter->followers($case->list);
+        $report->same($want['followers'], $got, "{$case->id} followers");
+        // A figure below 5 never leaves as a number.
+        $report->check(array_filter($got, static fn($figure): bool => is_int($figure) && $figure < 5) === [], "{$case->id} no follower figure below 5 is shown as a number");
+    }
+    if (isset($want['cosigners'])) {
+        $report->same($want['cosigners'], $counter->cosigners($case->list), "{$case->id} co-signers");
+    }
+}
+// Every stored follow names an account that exists, and no account follows silently here.
+$stored = json_decode(file_get_contents(ROOT . '/conformance/accounts.json'), true);
+$known = array_column($stored['accounts'], 'level', 'id');
+foreach ($stored['follows'] as $follow) {
+    $report->check(isset($known[$follow['account']]), "account {$follow['account']} exists");
+    $report->check(in_array($follow['mode'], ['enforce', 'advise', 'watch'], true) && in_array($follow['visibility'], ['private', 'public'], true), "follow of account {$follow['account']} has a mode and a visibility");
+}
+foreach ($stored['accounts'] as $account) {
+    $report->check(in_array($account['level'], Counts::LEVELS, true), "account {$account['id']} has a known level");
 }
 
 // ---- the fixtures themselves ----

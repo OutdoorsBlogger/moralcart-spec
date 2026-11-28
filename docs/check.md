@@ -92,12 +92,32 @@ Matching today is exact. Judging whether a title names a product is left to the 
       "evidence_link_pct": 25,
       "publisher_tier": "verified_org",
       "compensation": { "received": false, "type": [] }
+    },
+    {
+      "list": "@feamyng/avoid-pelopium-tuna",
+      "version": "2026-11-22.1",
+      "action": "avoid",
+      "weight": 0.7,
+      "path": ["gtin -> product entry", "product entry in category 5813", "category targeted"],
+      "evidence_link_pct": 25,
+      "publisher_tier": "verified_org",
+      "compensation": { "received": false, "type": [] }
+    },
+    {
+      "list": "@feamyng/avoid-pelopium-tuna",
+      "version": "2026-11-22.1",
+      "action": "avoid",
+      "weight": 0.7,
+      "path": ["gtin -> mc:brand:pelopium", "brand listed under the parent target Ilmenium Group"],
+      "evidence_link_pct": 25,
+      "publisher_tier": "verified_org",
+      "compensation": { "received": false, "type": [] }
     }
   ]
 }
 ```
 
-Two of this item's matches are shown. `conformance/check.json`, case CHK-001, has all four.
+All four targets of the example list match this barcode, so four matches come back. This is case CHK-001 in `conformance/check.json`.
 
 | In a match | Meaning |
 |---|---|
@@ -158,7 +178,11 @@ The reference matcher does these, and the test cases that rest on them are marke
 - A brand target that carries only a name is matched by that name.
 - A target past its own `expires` is left out while the rest of its list still matches.
 - A brand that a reference list gains after a campaign was published matches the `parent` target written out from that reference list.
-- A part number is looked up within the brands the item names, since a part number means something only next to its maker.
+- A part number is looked up within the brands the item names, since a part number means something only next to its maker. Part numbers are compared without regard to case.
 - A category target covers the categories under it.
 
 Not covered at all yet: a target whose `status` is `resolved` or `lifted`, an item with a `url` and no `merchant`, a GS1 company prefix on a brand target, a product entry that gains a barcode after a list was published, and titles.
+
+## The other calls
+
+`resolve`, `alternatives`, `contradictions`, `changes` and the counts served beside a list have test cases too, in `conformance/`. The MoralCart spec gives each a line or two and no response shape, so `conformance/README.md` says what the cases fix and which of them are proposed. The same rule holds for all of them: they report what the lists and the registry say, and they rank nothing and choose nothing.

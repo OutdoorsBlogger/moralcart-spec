@@ -22,6 +22,9 @@ require ROOT . '/vendor/autoload.php';
 
 // Some PHP builds print floats with 100 digits. JSON written by a test must not.
 ini_set('serialize_precision', '-1');
+// Some PHP builds hide a fatal error and write it to a file. A test must show it.
+ini_set('display_errors', 'stderr');
+error_reporting(E_ALL);
 
 function readJson(string $file): mixed
 {

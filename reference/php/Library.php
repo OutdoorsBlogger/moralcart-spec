@@ -57,6 +57,28 @@ final class Library
         return $found === null ? null : $this->open($found);
     }
 
+    /**
+     * Every version published on or before a day, oldest first.
+     *
+     * @return list<array{version: string, published: string, data: stdClass}>
+     */
+    public function versions(string $url, string $asOf): array
+    {
+        $found = [];
+        foreach ($this->lists[$url]['versions'] ?? [] as $version) {
+            if ($version['published'] <= $asOf) {
+                $found[] = $this->open($version);
+            }
+        }
+        return $found;
+    }
+
+    /** @return list<string> the addresses of every list whose label starts with "@handle/" */
+    public function listsOf(string $handle): array
+    {
+        return array_keys(array_filter($this->lists, static fn(array $entry): bool => str_starts_with($entry['list'], "@$handle/")));
+    }
+
     /** @return ?array{version: string, published: string, data: stdClass} */
     public function version(string $url, string $name): ?array
     {

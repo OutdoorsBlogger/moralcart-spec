@@ -1,0 +1,94 @@
+{
+  "note": "Cases for changes: what happened to followed lists after the day in 'since', asked on the day in 'as_of'. There are two kinds of event: a new version, which is also how a list changes its status, and a list reaching its end date. An expected event is compared on the fields it gives. The shape is this repository's until the service settles its own. See README.md in this folder.",
+  "cases": [
+    {
+      "id": "CHG-001",
+      "status": "fixed",
+      "title": "A followed list has a new version",
+      "since": "2026-11-27",
+      "as_of": "2026-12-15",
+      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "expect": [
+        { "list": "@feamyng/avoid-pelopium-tuna", "type": "new_version", "version": "2026-12-10.1", "date": "2026-12-10" }
+      ]
+    },
+    {
+      "id": "CHG-002",
+      "status": "fixed",
+      "title": "Nothing has happened since the day asked about",
+      "since": "2026-12-11",
+      "as_of": "2026-12-15",
+      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-12-10.1", "mode": "enforce" }],
+      "expect": []
+    },
+    {
+      "id": "CHG-003",
+      "status": "fixed",
+      "title": "A change of status is a new version",
+      "note": "The publisher stopped the list. Its status went from active to lifted, in a new version with no targets.",
+      "since": "2026-11-27",
+      "as_of": "2026-12-31",
+      "follows": [{ "url": "https://moralcart.com/@testentry/my-first-list.json", "pin": "2026-11-25.1", "mode": "advise" }],
+      "expect": [
+        { "list": "@testentry/my-first-list", "type": "new_version", "version": "2026-12-20.1", "date": "2026-12-20", "status": { "from": "active", "to": "lifted" } }
+      ]
+    },
+    {
+      "id": "CHG-004",
+      "status": "fixed",
+      "title": "A list reaching its end date appears in the feed",
+      "note": "The date given is the list's end date, its x_expires.",
+      "since": "2027-11-01",
+      "as_of": "2027-11-20",
+      "follows": [{ "url": "https://moralcart.com/@buss-island-workers/avoid-ilmenium.json", "pin": "2026-11-10.1", "mode": "enforce" }],
+      "expect": [
+        { "list": "@buss-island-workers/avoid-ilmenium", "type": "expired", "version": "2026-11-10.1", "date": "2027-11-10" }
+      ]
+    },
+    {
+      "id": "CHG-005",
+      "status": "fixed",
+      "title": "A watch follow hears about changes",
+      "note": "No agent uses a watched list, so check leaves it out. Hearing about its changes is what a watch follow is for.",
+      "since": "2026-11-27",
+      "as_of": "2026-12-15",
+      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "mode": "watch" }],
+      "expect": [
+        { "list": "@feamyng/avoid-pelopium-tuna", "type": "new_version", "version": "2026-12-10.1", "date": "2026-12-10" }
+      ]
+    },
+    {
+      "id": "CHG-006",
+      "status": "fixed",
+      "title": "Several followed lists, oldest event first",
+      "since": "2026-11-27",
+      "as_of": "2027-03-01",
+      "follows": [
+        { "url": "https://moralcart.com/@testentry/my-first-list.json", "pin": "2026-11-25.1", "mode": "advise" },
+        { "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@abacot/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }
+      ],
+      "expect": [
+        { "list": "@feamyng/avoid-pelopium-tuna", "type": "new_version", "version": "2026-12-10.1", "date": "2026-12-10" },
+        { "list": "@testentry/my-first-list", "type": "new_version", "version": "2026-12-20.1", "date": "2026-12-20", "status": { "from": "active", "to": "lifted" } },
+        { "list": "@testentry/my-first-list", "type": "expired", "version": "2026-12-20.1", "date": "2027-02-25" }
+      ]
+    },
+    {
+      "id": "CHG-101",
+      "status": "proposed",
+      "title": "A new version says what it added and what it dropped",
+      "basis": "The spec calls changes a feed of new versions and status changes and gives it no detail. buyer.md asks agents to tell their owner what a newer version would add. Here the event names the targets that came and went, each as its type and name.",
+      "since": "2026-11-27",
+      "as_of": "2026-12-15",
+      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "expect": [
+        {
+          "list": "@feamyng/avoid-pelopium-tuna", "type": "new_version", "version": "2026-12-10.1", "date": "2026-12-10",
+          "added": ["vendor: Argleton Market"],
+          "removed": ["category: Canned seafood"]
+        }
+      ]
+    }
+  ]
+}
