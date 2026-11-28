@@ -1,90 +1,81 @@
-# buyer.md binding
+# How MoralCart uses buyer.md
 
-Status: draft.
+buyer.md is an open standard: a file a person keeps that tells a shopping agent how they buy. It is not MoralCart's, and it is not shaped around MoralCart. MoralCart adapts to it.
 
-A buyer.md file is a plain Markdown file in which a buyer tells their shopping agents what they want. This document defines one section of that file, `## Campaigns`, which names the lists the buyer follows.
+This document defines no syntax. The syntax is buyer.md's, in `SPEC.md` and `CAMPAIGN.md` of the buyer.md project (version 0.3 of the spec, format 0.2 of the campaign file). This document says how the two fit together, so that someone who knows buyer.md knows what to expect from a list on MoralCart.
 
-The binding is vendor-neutral. An entry is a URL, and any host can serve it. MoralCart is one host among many, and an agent does not need a MoralCart account or the MoralCart API to honor a buyer.md file.
+MoralCart is one host among many. A buyer.md accepts any campaign file address, and so does MoralCart.
 
-## Example
+## A buyer's file names the lists they follow
 
-```markdown
-## Campaigns
-- https://moralcart.com/@exampleoceans/avoid-tuna.json | mode: enforce | version: 2026-11-22.1
-- https://moralcart.com/@examplelocal | mode: prefer
-- https://example.org/lists/local-first.json | mode: watch
+A buyer.md lists campaigns in its front matter. A list on MoralCart is named like any other:
+
+```yaml
+campaigns:
+  - url: https://moralcart.com/@feamyng/avoid-pelopium-tuna.json
+    pin: "2026-11-22.1"
+    mode: enforce
+  - url: https://mountweazel.example/lists/atlantis-local-shops.json
+    mode: advise
 ```
 
-The first entry follows one list on MoralCart and pins a version. The second follows a MoralCart profile, which means every list that profile publishes. The third follows a list hosted somewhere else.
+Everything in an entry is buyer.md's: `url`, `pin`, `pin_url`, `sha256`, `mode` and `expires`. Only `url` is required.
 
-## Syntax
+What that means on MoralCart:
 
-The section starts at a level 2 heading whose text is `Campaigns` and ends at the next heading of level 1 or 2, or at the end of the file. Match the heading text without regard to case.
-
-Each Markdown list item in the section is one entry:
-
-```
-- <url> [ | <key>: <value> ]...
-```
-
-- Fields are separated by a vertical bar. Spaces around the bar and after the colon are optional.
-- The first field is the URL. It must be an absolute `https` URL written out in full, not a Markdown link.
-- Every later field is a `key: value` pair. Keys are lower case. The order of pairs does not matter.
-- A parser ignores keys it does not know, so that keys can be added later.
-- A parser skips an entry it cannot read, keeps going, and tells the buyer which entry was skipped.
-
-Two keys are defined.
-
-| Key | Values | When absent |
-|---|---|---|
-| `mode` | `enforce`, `prefer`, `watch` | Treated as `watch`. |
-| `version` | A list version, such as `2026-11-22.1` | The agent uses the latest version. |
-
-## The URL
-
-The URL is one of two things.
-
-**A list.** The URL returns a JSON document that validates against the list schema named in its `$schema` member (`https://moralcart.com/schema/list/v1.json`). On MoralCart a list URL ends in `.json`. A list can be a campaign or a reference list. The section is named for the common case, and both are allowed.
-
-**A profile.** A MoralCart profile URL (`https://moralcart.com/@handle`) follows every list the profile publishes, including lists it publishes later. The `version` key does not apply to a profile entry and is ignored there. Publishers on other hosts are followed list by list.
-
-An agent can tell which it has by fetching the URL as JSON and looking for the `$schema` member of a list.
-
-## Modes
-
-The mode says how much say the buyer gives a list. It is an instruction from the buyer to their own agent.
-
-| Mode | Meaning |
+| In the entry | On MoralCart |
 |---|---|
-| `enforce` | Apply the list as a rule. |
-| `prefer` | Weigh the list as a preference when choosing between options. |
-| `watch` | Report matches to the buyer. Do not change what is bought. |
+| `url` | A list's address ends in `.json` and serves the newest version. What is served there is the publisher's own file, byte for byte. Nothing of MoralCart's is added to it. |
+| `pin` | The list's `version`, such as `2026-11-22.1`. |
+| `pin_url` | Each version has an address of its own that does not change, and it stays reachable. |
+| `sha256` | Covers the file's bytes as served. A version's file does not change, so its hash does not either. The same bytes are what the publisher's signature covers (`signing.md`). |
+| `mode` | `enforce` or `advise`, as buyer.md defines them. An entry with no pin, or with a pin the agent cannot obtain, is `advise` whatever its mode says. In the example above the second entry has no pin, so it can only be `advise`. |
 
-What a match leads to depends on the list's `stance` together with the mode, and the decision stays with the agent and the buyer. A list and its host supply matches and the reasons behind them. They never supply an allow or deny verdict.
+The form of a version's own address on MoralCart is not fixed yet.
 
-A list's `weight` is a suggestion from the publisher. The mode is the buyer's own setting and takes precedence over it.
+## What an agent can rely on in a MoralCart list
 
-## Versions
+A list published on MoralCart is a valid campaign file, and it also meets the rules in `campaign-lists.md`. For an agent that knows only buyer.md, these are the ones that matter:
 
-List versions are immutable. With `version` present, the agent uses that version and nothing newer, even when the publisher has released one. With `version` absent, the agent uses the latest version each time it syncs.
+- **Every target states its `action` and carries an `expires`.** A list cannot go stale without saying so.
+- **The list has an end date, `x_expires`, at most 12 months after the version was published.** `review_by` falls on or before it. buyer.md agents treat a list past its `review_by` as advice, so a list that is not renewed fades out with no update.
+- **There are no `offers` and no `affiliate` block.**
+- **Money is disclosed twice.** In `x_compensation`, for software, and in `summary`, which every agent shows.
+- **Nothing in the file was computed by the host.** Follower counts and the like are served beside the file.
+- **`x_` fields can be ignored,** as buyer.md says. An agent that reads them gains the disclosure, the license and the end date. None of them changes what a target means.
 
-Every list has a required expiry date in `dates.expires`. An agent should stop applying a list after that date, whether or not the entry is pinned, and should tell the buyer so that they can pin a newer version or drop the entry.
+An agent applies buyer.md's own rules to a newer version: it takes up what was removed at once, and what was added waits until its owner pins again.
 
-## What an agent does with an entry
+## Following without telling anyone
 
-1. Fetch the URL. For a profile, fetch its list index and then each list.
-2. Validate each list against the schema. Skip a list that does not validate.
-3. If the list is signed, the agent can verify the signature against the publisher's public keys, as described in [signing.md](signing.md). This is what makes a mirrored or self-hosted copy trustworthy.
-4. Check `status` and `dates.expires`.
-5. Match the list against the items under consideration, then act according to the mode.
+A buyer.md entry stays with its owner. The agent holds the file, fetches the list and matches on the device. MoralCart stores no such follow and counts none: what reaches it is an ordinary request for a public file. MoralCart calls this a silent follow. It is the default, and it needs no account.
 
-An agent can do all of this on the buyer's device. Nothing in the binding requires sending the buyer's cart, or the list of lists they follow, to any service.
+A person who wants to be counted among a list's followers can store the follow on a MoralCart account instead. That is their choice each time.
 
-## Import and export on MoralCart
+## A stored follow and a buyer.md entry
 
-MoralCart will read and write this section so that a buyer can move between a buyer.md file and a MoralCart account without loss. Import and export arrive with the MoralCart private beta and are not available yet. This section defines how they behave.
+MoralCart lets an account bring a buyer.md's entries in as stored follows, and write its stored follows out as a `campaigns:` fragment. Three things a stored follow can be have no place in a buyer.md, and each has a rule:
 
-- **Import** turns each entry into a follow with the same mode and pinned version. Entries that point at other hosts are kept as they are. MoralCart accepts any list URL, not only its own.
-- **Export** writes an account's follows as a `## Campaigns` fragment in the syntax above, ready to paste into a buyer.md file.
+| On MoralCart | Written to a buyer.md as |
+|---|---|
+| A `watch` follow: the account hears about the list's changes, and no agent uses the list | Nothing. A `watch` follow is not written to a buyer.md. |
+| A follow of the newest version, whatever it becomes | An entry with the `pin` of the version that is current on that day. buyer.md has no entry that follows the newest version: without a pin an entry is `advise`. |
+| A follow of a publisher's whole profile | One entry for each of the publisher's lists. buyer.md has no entry for a whole publisher. |
 
-The MoralCart API will also accept a buyer.md URL wherever it accepts a set of follows, so an agent can pass the address of the file in place of listing the entries itself.
+## Asking MoralCart to check
+
+An agent that would rather ask than match on the device sends MoralCart the entries from its `campaigns:` list, with the items to check (`check.md`). It does not send the buyer.md itself, or its address. MoralCart does not fetch a buyer's file.
+
+## What buyer.md does not have
+
+MoralCart needs a few things the standard leaves to each host. None of them asks anything of buyer.md.
+
+| Need | How MoralCart meets it |
+|---|---|
+| A required end date for the whole list | `x_expires`, checked at publish |
+| Disclosure of money as data | `x_compensation` and `x_publisher_interests` |
+| A license on the list's content | `x_license` |
+| Topic tags | `x_tags` |
+| Lists of facts that campaigns can share | Reference lists, a separate format (`reference-lists.md`), written out as ordinary targets at publish |
+| A signature | Served beside the file (`signing.md`) |
+| Followers and other counts | Served beside the file, never in it |

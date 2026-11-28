@@ -1,0 +1,32 @@
+{
+  "campaign_version": "0.2",
+  "id": "01m7wd7tg085cza6yry195grp8",
+  "name": "Atlantis local shops",
+  "publisher": {
+    "name": "Lillian Mountweazel",
+    "url": "https://moralcart.com/@mountweazel"
+  },
+  "version": "2026-11-20.1",
+  "updated": "2026-11-20",
+  "review_by": "2027-05-20",
+  "status": "active",
+  "summary": "Shops in the lost city of Atlantis that I like to buy from. Nobody paid to be here.",
+
+  "targets": [
+    {
+      "type": "vendor",
+      "name": "Agloe General Store",
+      "identifiers": { "domains": ["agloe-general.example"] },
+      "action": "prefer",
+      "weight": 0.6,
+      "reasons": ["On the harbor, and it mends what it sells."],
+      "expires": "2027-11-20"
+    }
+  ],
+
+  "x_stance": "prefer",
+  "x_expires": "2027-11-20",
+  "x_tags": ["local"],
+  "x_compensation": { "received": false },
+  "x_license": "CC0-1.0"
+}

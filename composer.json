@@ -1,18 +1,28 @@
 {
     "name": "moralcart/spec",
-    "description": "MoralCart list schema v1, example lists, signing rules and binding docs.",
+    "description": "MoralCart list schema v1, example lists, signing rules, binding docs and fixed test cases.",
     "type": "project",
+    "license": "MIT",
     "require": {
-        "php": ">=8.1"
+        "php": ">=8.2",
+        "ext-intl": "*",
+        "ext-mbstring": "*",
+        "ext-sodium": "*"
     },
     "require-dev": {
-        "opis/json-schema": "^2.4",
-        "paragonie/sodium_compat": "^2.0"
+        "opis/json-schema": "^2.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "MoralCart\\Spec\\": "reference/php/"
+        }
     },
     "scripts": {
         "test": [
-            "@php tests/validate-examples.php",
-            "@php tests/signing.php --require-sodium"
+            "@php tests/schema.php",
+            "@php tests/reference.php",
+            "@php tests/signing.php",
+            "@php tests/conformance.php"
         ]
     },
     "config": {

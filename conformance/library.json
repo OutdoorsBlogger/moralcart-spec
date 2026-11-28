@@ -1,0 +1,96 @@
+{
+  "note": "Every list the test cases use: its address, the name a match gives it, and each version with the day it was published. A case that runs 'as of' a day sees only the versions published on or before it.",
+  "lists": [
+    {
+      "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json",
+      "list": "@feamyng/avoid-pelopium-tuna",
+      "kind": "campaign",
+      "versions": [
+        { "version": "2026-11-22.1", "published": "2026-11-22", "file": "examples/lists/feamyng/avoid-pelopium-tuna/2026-11-22.1.json" },
+        { "version": "2026-12-10.1", "published": "2026-12-10", "file": "examples/lists/feamyng/avoid-pelopium-tuna/2026-12-10.1.json" }
+      ]
+    },
+    {
+      "url": "https://moralcart.com/@abacot/support-certified-tuna.json",
+      "list": "@abacot/support-certified-tuna",
+      "kind": "campaign",
+      "versions": [
+        { "version": "2026-11-05.1", "published": "2026-11-05", "file": "examples/lists/abacot/support-certified-tuna/2026-11-05.1.json" }
+      ]
+    },
+    {
+      "url": "https://moralcart.com/@buss-island-workers/avoid-ilmenium.json",
+      "list": "@buss-island-workers/avoid-ilmenium",
+      "kind": "campaign",
+      "versions": [
+        { "version": "2026-11-10.1", "published": "2026-11-10", "file": "examples/lists/buss-island-workers/avoid-ilmenium/2026-11-10.1.json" }
+      ]
+    },
+    {
+      "url": "https://moralcart.com/@estotiland-chamber/support-ilmenium.json",
+      "list": "@estotiland-chamber/support-ilmenium",
+      "kind": "campaign",
+      "versions": [
+        { "version": "2026-11-12.1", "published": "2026-11-12", "file": "examples/lists/estotiland-chamber/support-ilmenium/2026-11-12.1.json" }
+      ]
+    },
+    {
+      "url": "https://moralcart.com/@estotiland-chamber/estotilander-owned.json",
+      "list": "@estotiland-chamber/estotilander-owned",
+      "kind": "campaign",
+      "versions": [
+        { "version": "2026-11-14.1", "published": "2026-11-14", "file": "examples/lists/estotiland-chamber/estotilander-owned/2026-11-14.1.json" }
+      ]
+    },
+    {
+      "url": "https://moralcart.com/@mountweazel/atlantis-local-shops.json",
+      "list": "@mountweazel/atlantis-local-shops",
+      "kind": "campaign",
+      "versions": [
+        { "version": "2026-11-20.1", "published": "2026-11-20", "file": "examples/lists/mountweazel/atlantis-local-shops/2026-11-20.1.json" }
+      ]
+    },
+    {
+      "url": "https://moralcart.com/@testentry/my-first-list.json",
+      "list": "@testentry/my-first-list",
+      "kind": "campaign",
+      "versions": [
+        { "version": "2026-11-25.1", "published": "2026-11-25", "file": "examples/lists/testentry/my-first-list/2026-11-25.1.json" }
+      ]
+    },
+    {
+      "url": "https://moralcart.com/@esquivalience/repairable-electronics.json",
+      "list": "@esquivalience/repairable-electronics",
+      "kind": "campaign",
+      "versions": [
+        { "version": "2026-11-18.1", "published": "2026-11-18", "file": "examples/lists/esquivalience/repairable-electronics/2026-11-18.1.json" }
+      ]
+    },
+    {
+      "url": "https://mountweazel.example/lists/atlantis-local-shops.json",
+      "list": "https://mountweazel.example/lists/atlantis-local-shops.json",
+      "kind": "campaign",
+      "hosted": "elsewhere",
+      "versions": [
+        { "version": "2026.11.1", "published": "2026-11-20", "file": "examples/elsewhere/mountweazel.example/lists/atlantis-local-shops.json" }
+      ]
+    },
+    {
+      "url": "https://moralcart.com/@ownership/ilmenium-group.json",
+      "list": "@ownership/ilmenium-group",
+      "kind": "reference",
+      "versions": [
+        { "version": "2026-11-01", "published": "2026-11-01", "file": "examples/lists/ownership/ilmenium-group/2026-11-01.json" },
+        { "version": "2026-12-01", "published": "2026-12-01", "file": "examples/lists/ownership/ilmenium-group/2026-12-01.json" }
+      ]
+    },
+    {
+      "url": "https://moralcart.com/@abacot/pole-and-line-certified.json",
+      "list": "@abacot/pole-and-line-certified",
+      "kind": "reference",
+      "versions": [
+        { "version": "2026-11-01", "published": "2026-11-01", "file": "examples/lists/abacot/pole-and-line-certified/2026-11-01.json" }
+      ]
+    }
+  ]
+}

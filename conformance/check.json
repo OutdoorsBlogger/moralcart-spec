@@ -1,0 +1,527 @@
+{
+  "note": "Cases for check and check_cart, and for a client that matches locally. See README.md in this folder for how to read them. 'fixed' follows from the MoralCart spec as written. 'proposed' is this repository's reading of a point the spec leaves open, and may change.",
+  "cases": [
+    {
+      "id": "CHK-001",
+      "status": "fixed",
+      "title": "One barcode, four targets of one list: each is its own match",
+      "note": "The product target, the brand, the category of the product entry and the parent company all match. Nothing picks between a block and an avoid.",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "items": [{ "gtin": "09521001000116" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:pelopium"], "products": ["mc:product:pelopium-chunk-light-tuna"] },
+            "matches": [
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 1, "action": "block", "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:product:pelopium-chunk-light-tuna", "product category 5813", "category targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-002",
+      "status": "fixed",
+      "title": "A brand sent as text, in capitals",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "items": [{ "brand": "PELOPIUM", "merchant": "agloe-general.example", "title": "Chunk Light Tuna 5 oz" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:pelopium"], "products": [] },
+            "matches": [
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-003",
+      "status": "fixed",
+      "title": "A GTIN sent as 13 digits is padded before it is compared",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "items": [{ "gtin": "9521001000284" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:pelopium"], "products": ["mc:product:pelopium-chunk-light-tuna"] },
+            "matches": [
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 1, "action": "block", "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:product:pelopium-chunk-light-tuna", "product category 5813", "category targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-004",
+      "status": "fixed",
+      "title": "A brand the registry knows and no followed list names",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "items": [{ "brand": "Damarium", "merchant": "agloe-general.example" }],
+      "expect": {
+        "items": [{ "resolved": { "brands": ["mc:brand:damarium"], "products": [] }, "matches": [] }]
+      }
+    },
+    {
+      "id": "CHK-005",
+      "status": "fixed",
+      "title": "An item with nothing to resolve",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "items": [{ "title": "Unbranded tin opener", "merchant": "agloe-general.example" }],
+      "expect": {
+        "items": [{ "resolved": { "brands": [], "products": [] }, "matches": [] }]
+      }
+    },
+    {
+      "id": "CHK-006",
+      "status": "fixed",
+      "title": "A GTIN that fails its check digit matches nothing",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "items": [{ "gtin": "09521001000117" }],
+      "expect": {
+        "items": [{ "resolved": { "brands": [], "products": [] }, "matches": [] }]
+      }
+    },
+    {
+      "id": "CHK-007",
+      "status": "fixed",
+      "title": "The store's domain against a vendor target, with www in front",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@mountweazel/atlantis-local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" }],
+      "items": [{ "merchant": "www.agloe-general.example", "title": "Tin opener" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": [], "products": [] },
+            "matches": [
+              { "list": "@mountweazel/atlantis-local-shops", "version": "2026-11-20.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-008",
+      "status": "fixed",
+      "title": "Two followed lists disagree about one company: both come back",
+      "note": "One says avoid and one says prefer. Opposing campaigns coexist, and the service does not choose between them.",
+      "as_of": "2026-11-27",
+      "follows": [
+        { "url": "https://moralcart.com/@buss-island-workers/avoid-ilmenium.json", "pin": "2026-11-10.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@estotiland-chamber/support-ilmenium.json", "pin": "2026-11-12.1", "mode": "advise" }
+      ],
+      "items": [{ "gtin": "09521003000190", "brand": "Vesbium" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:vesbium"], "products": ["mc:product:vesbium-hot-sauce"] },
+            "matches": [
+              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["gtin -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@estotiland-chamber/support-ilmenium", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["gtin -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://estotiland-chamber.example/members" } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-009",
+      "status": "fixed",
+      "title": "Every match repeats the list's compensation disclosure",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@abacot/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }],
+      "items": [{ "gtin": "09521002000108" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:euxenium"], "products": ["mc:product:euxenium-pole-and-line-tuna"] },
+            "matches": [
+              { "list": "@abacot/support-certified-tuna", "version": "2026-11-05.1", "target": 0, "action": "prefer", "weight": 0.8, "path": ["gtin -> mc:brand:euxenium", "brand targeted directly"], "compensation": { "received": true, "type": ["certification_fee"], "disclosure_url": "https://abacot.example/fees" } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-010",
+      "status": "fixed",
+      "title": "A product with no barcode, matched by an outside product ID the target lists",
+      "note": "A subscription has no GTIN. The item carries the maker's own ID for the plan, and the target lists the same one.",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@esquivalience/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
+      "items": [{ "ids": [{ "authority": "ostranium.example", "id": "care-plan-annual" }], "title": "Ostranium Care Plan, annual" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:ostranium"], "products": ["mc:product:ostranium-care-plan"] },
+            "matches": [
+              { "list": "@esquivalience/repairable-electronics", "version": "2026-11-18.1", "target": 1, "action": "avoid", "weight": 0.4, "path": ["product id listed on a product target"], "compensation": { "received": false, "type": [] } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-011",
+      "status": "fixed",
+      "title": "A part number, sent with the brand it belongs to",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@esquivalience/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
+      "items": [{ "brand": "Ostranium", "mpn": "OSTRANIUM-0001", "merchant": "argleton-market.example" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:ostranium"], "products": ["mc:product:ostranium-wireless-earbuds"] },
+            "matches": [
+              { "list": "@esquivalience/repairable-electronics", "version": "2026-11-18.1", "target": 0, "action": "avoid", "weight": 0.6, "path": ["part number -> mc:product:ostranium-wireless-earbuds", "product targeted by its registry id"], "compensation": { "received": false, "type": [] } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-012",
+      "status": "fixed",
+      "title": "One list, one item, an avoid and a prefer",
+      "note": "The product is on the list to avoid and the store is on it to prefer. Both targets match, so both come back.",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@esquivalience/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
+      "items": [{ "gtin": "09521005000174", "merchant": "agloe-general.example" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:ostranium"], "products": ["mc:product:ostranium-wireless-earbuds"] },
+            "matches": [
+              { "list": "@esquivalience/repairable-electronics", "version": "2026-11-18.1", "target": 0, "action": "avoid", "weight": 0.6, "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@esquivalience/repairable-electronics", "version": "2026-11-18.1", "target": 2, "action": "prefer", "weight": 0.5, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-013",
+      "status": "fixed",
+      "title": "After its review date and before its end date, a list still matches, and the match says so",
+      "note": "The name of the mark, review_passed, is this repository's until the service settles it.",
+      "as_of": "2027-06-01",
+      "follows": [{ "url": "https://moralcart.com/@buss-island-workers/avoid-ilmenium.json", "pin": "2026-11-10.1", "mode": "enforce" }],
+      "items": [{ "brand": "Vesbium" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:vesbium"], "products": [] },
+            "matches": [
+              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-014",
+      "status": "fixed",
+      "title": "After its end date a list matches nothing",
+      "as_of": "2027-11-11",
+      "follows": [{ "url": "https://moralcart.com/@buss-island-workers/avoid-ilmenium.json", "pin": "2026-11-10.1", "mode": "enforce" }],
+      "items": [{ "brand": "Vesbium" }],
+      "expect": {
+        "items": [{ "resolved": { "brands": ["mc:brand:vesbium"], "products": [] }, "matches": [] }]
+      }
+    },
+    {
+      "id": "CHK-015",
+      "status": "fixed",
+      "title": "A newer version than the pin: what it added is marked, what it dropped is gone",
+      "note": "The service matches against the newest version. The marketplace target is new since the pinned version, so its match is marked and the agent decides. The category target was dropped, so canned seafood of another brand no longer matches. The name of the mark, newer_than_pin, is this repository's until the service settles it.",
+      "as_of": "2026-12-15",
+      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "items": [
+        { "ref": "line-1", "brand": "Vesbium", "merchant": "argleton-market.example" },
+        { "ref": "line-2", "gtin": "09521002000108" }
+      ],
+      "expect": {
+        "items": [
+          {
+            "ref": "line-1",
+            "resolved": { "brands": ["mc:brand:vesbium"], "products": [] },
+            "matches": [
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 3, "action": "avoid", "weight": 0.3, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] }, "newer_than_pin": true }
+            ]
+          },
+          {
+            "ref": "line-2",
+            "resolved": { "brands": ["mc:brand:euxenium"], "products": ["mc:product:euxenium-pole-and-line-tuna"] },
+            "matches": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-016",
+      "status": "fixed",
+      "title": "A watch follow is left out",
+      "note": "A watch follow tells its owner about changes. No agent uses the list.",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "mode": "watch" }],
+      "items": [{ "gtin": "09521001000116" }],
+      "expect": {
+        "items": [{ "resolved": { "brands": ["mc:brand:pelopium"], "products": ["mc:product:pelopium-chunk-light-tuna"] }, "matches": [] }]
+      }
+    },
+    {
+      "id": "CHK-017",
+      "status": "fixed",
+      "title": "A campaign file hosted on the publisher's own site",
+      "note": "Any list address is accepted, not only MoralCart's. This file carries none of MoralCart's x_ fields, so its match has no compensation to repeat.",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://mountweazel.example/lists/atlantis-local-shops.json", "pin": "2026.11.1", "mode": "enforce" }],
+      "items": [{ "merchant": "agloe-general.example", "title": "Tin opener" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": [], "products": [] },
+            "matches": [
+              { "list": "https://mountweazel.example/lists/atlantis-local-shops.json", "version": "2026.11.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["merchant domain listed on a vendor target"] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-018",
+      "status": "fixed",
+      "title": "A cart: per-item matches and a summary of counts",
+      "note": "Each matched item has one match, so the two ways of counting by_action give the same numbers. CHK-104 is the case where they differ.",
+      "as_of": "2026-11-27",
+      "follows": [
+        { "url": "https://moralcart.com/@abacot/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@mountweazel/atlantis-local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@buss-island-workers/avoid-ilmenium.json", "pin": "2026-11-10.1", "mode": "advise" }
+      ],
+      "items": [
+        { "ref": "line-1", "gtin": "09521002000108", "merchant": "argleton-market.example" },
+        { "ref": "line-2", "title": "Tin opener", "merchant": "agloe-general.example" },
+        { "ref": "line-3", "gtin": "09521004000182", "merchant": "argleton-market.example" },
+        { "ref": "line-4", "brand": "Crodonium", "merchant": "argleton-market.example" }
+      ],
+      "expect": {
+        "items": [
+          {
+            "ref": "line-1",
+            "resolved": { "brands": ["mc:brand:euxenium"], "products": ["mc:product:euxenium-pole-and-line-tuna"] },
+            "matches": [
+              { "list": "@abacot/support-certified-tuna", "version": "2026-11-05.1", "target": 0, "action": "prefer", "weight": 0.8, "path": ["gtin -> mc:brand:euxenium", "brand targeted directly"], "compensation": { "received": true, "type": ["certification_fee"], "disclosure_url": "https://abacot.example/fees" } }
+            ]
+          },
+          {
+            "ref": "line-2",
+            "resolved": { "brands": [], "products": [] },
+            "matches": [
+              { "list": "@mountweazel/atlantis-local-shops", "version": "2026-11-20.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] } }
+            ]
+          },
+          {
+            "ref": "line-3",
+            "resolved": { "brands": ["mc:brand:idumium"], "products": ["mc:product:idumium-hand-trowel"] },
+            "matches": []
+          },
+          {
+            "ref": "line-4",
+            "resolved": { "brands": ["mc:brand:crodonium"], "products": [] },
+            "matches": [
+              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:crodonium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+            ]
+          }
+        ],
+        "summary": {
+          "items": 4,
+          "unresolved": 1,
+          "matched": 3,
+          "by_action": { "prefer": 2, "avoid": 1 },
+          "by_list": [
+            { "list": "@abacot/support-certified-tuna", "items": 1 },
+            { "list": "@mountweazel/atlantis-local-shops", "items": 1 },
+            { "list": "@buss-island-workers/avoid-ilmenium", "items": 1 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "CHK-101",
+      "status": "proposed",
+      "title": "A reference list gains a brand after the campaign was published",
+      "basis": "The spec says the service follows x_refs live and marks a match the published file does not contain. It does not say how a new brand attaches to a target. Here it attaches to the parent target that was written out from that reference list, with that target's action and weight. The name of the mark, newer_than_file, is this repository's.",
+      "as_of": "2026-12-15",
+      "follows": [{ "url": "https://moralcart.com/@buss-island-workers/avoid-ilmenium.json", "pin": "2026-11-10.1", "mode": "enforce" }],
+      "items": [{ "brand": "Damarium" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:damarium"], "products": [] },
+            "matches": [
+              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:damarium", "brand listed in @ownership/ilmenium-group 2026-12-01", "reference list of a parent target"], "compensation": { "received": false, "type": [] }, "newer_than_file": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-102",
+      "status": "proposed",
+      "title": "The store is the brand's own site",
+      "basis": "Agentic commerce catalogs carry no brand field. The registry holds each brand's own domain, so an item bought at that domain resolves to the brand. This is a working position and is not in the spec's matching order.",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "items": [{ "merchant": "pelopium.example", "title": "Chunk Light Tuna 5 oz" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:pelopium"], "products": [] },
+            "matches": [
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-103",
+      "status": "proposed",
+      "title": "A brand target that carries a name and no registry ID",
+      "basis": "The spec does not say how the service matches a target that has only a name. Here the name is compared, after normalization, with the names of the brand the item resolved to.",
+      "as_of": "2026-11-27",
+      "follows": [
+        { "url": "https://moralcart.com/@testentry/my-first-list.json", "pin": "2026-11-25.1", "mode": "enforce" },
+        { "url": "https://mountweazel.example/lists/atlantis-local-shops.json", "pin": "2026.11.1", "mode": "enforce" }
+      ],
+      "items": [
+        { "ref": "line-1", "brand": "damarium" },
+        { "ref": "line-2", "gtin": "09521004000182" }
+      ],
+      "expect": {
+        "items": [
+          {
+            "ref": "line-1",
+            "resolved": { "brands": ["mc:brand:damarium"], "products": [] },
+            "matches": [
+              { "list": "@testentry/my-first-list", "version": "2026-11-25.1", "target": 0, "action": "avoid", "path": ["brand name -> mc:brand:damarium", "brand targeted by name"], "compensation": { "received": false, "type": [] } }
+            ]
+          },
+          {
+            "ref": "line-2",
+            "resolved": { "brands": ["mc:brand:idumium"], "products": ["mc:product:idumium-hand-trowel"] },
+            "matches": [
+              { "list": "https://mountweazel.example/lists/atlantis-local-shops.json", "version": "2026.11.1", "target": 1, "action": "prefer", "path": ["gtin -> mc:brand:idumium", "brand targeted by name"] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-104",
+      "status": "proposed",
+      "title": "A cart where one item has several matches: by_action counts items",
+      "basis": "The spec's cart summary does not say whether by_action counts items or matches. Here an item counts once for each action it has at least one match with, as by_list counts items. Counted by matches, this cart would give block 1, avoid 4, prefer 3.",
+      "as_of": "2026-11-27",
+      "follows": [
+        { "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@abacot/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@mountweazel/atlantis-local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" }
+      ],
+      "items": [
+        { "ref": "line-1", "gtin": "09521001000116", "merchant": "agloe-general.example" },
+        { "ref": "line-2", "gtin": "09521002000108", "merchant": "agloe-general.example" },
+        { "ref": "line-3", "gtin": "09521004000182", "merchant": "argleton-market.example" },
+        { "ref": "line-4", "title": "Unbranded tin opener", "merchant": "argleton-market.example" },
+        { "ref": "line-5", "brand": "Ptene", "merchant": "argleton-market.example" }
+      ],
+      "expect": {
+        "summary": {
+          "items": 5,
+          "unresolved": 1,
+          "matched": 2,
+          "by_action": { "block": 1, "avoid": 2, "prefer": 2 },
+          "by_list": [
+            { "list": "@feamyng/avoid-pelopium-tuna", "items": 2 },
+            { "list": "@abacot/support-certified-tuna", "items": 1 },
+            { "list": "@mountweazel/atlantis-local-shops", "items": 2 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "CHK-105",
+      "status": "proposed",
+      "title": "A target past its own expires is left out, while the rest of the list still matches",
+      "basis": "The spec says when a whole list stops matching. For one target whose own date has passed it gives no rule for the service. buyer.md tells agents not to enforce such a target, so the service leaves it out.",
+      "as_of": "2027-06-11",
+      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-12-10.1", "mode": "enforce" }],
+      "items": [{ "brand": "Pelopium", "merchant": "argleton-market.example" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:pelopium"], "products": [] },
+            "matches": [
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] }, "review_passed": true },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-106",
+      "status": "proposed",
+      "title": "A product sent by its MoralCart product ID",
+      "basis": "The spec says an item's ids are outside product IDs and leaves open which catalogs are recognized. Here MoralCart's own product ID is accepted with the authority moralcart.com.",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@esquivalience/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
+      "items": [{ "ids": [{ "authority": "moralcart.com", "id": "mc:product:ostranium-care-plan" }] }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:ostranium"], "products": ["mc:product:ostranium-care-plan"] },
+            "matches": [
+              { "list": "@esquivalience/repairable-electronics", "version": "2026-11-18.1", "target": 1, "action": "avoid", "weight": 0.4, "path": ["product id -> mc:product:ostranium-care-plan", "product targeted by its registry id"], "compensation": { "received": false, "type": [] } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-107",
+      "status": "proposed",
+      "title": "On its end date a list still matches",
+      "basis": "The spec says a list is expired once its x_expires has passed. Here the end date itself is the last day the list matches.",
+      "as_of": "2027-11-10",
+      "follows": [{ "url": "https://moralcart.com/@buss-island-workers/avoid-ilmenium.json", "pin": "2026-11-10.1", "mode": "enforce" }],
+      "items": [{ "brand": "Vesbium" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:vesbium"], "products": [] },
+            "matches": [
+              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "note": "Cases for a figure a host computes from a list file and serves beside it. evidence_link_pct is the percent of targets that carry a source link of their own. It counts links and says nothing about what they prove. See README.md in this folder.",
+  "cases": [
+    {
+      "id": "SGN-001",
+      "status": "fixed",
+      "title": "One target of four carries a link",
+      "list": "examples/lists/feamyng/avoid-pelopium-tuna/2026-11-22.1.json",
+      "expect": { "evidence_link_pct": 25, "list_has_link": true }
+    },
+    {
+      "id": "SGN-002",
+      "status": "fixed",
+      "title": "The only target carries a link",
+      "list": "examples/lists/abacot/support-certified-tuna/2026-11-05.1.json",
+      "expect": { "evidence_link_pct": 100, "list_has_link": false }
+    },
+    {
+      "id": "SGN-003",
+      "status": "fixed",
+      "title": "No target carries a link",
+      "list": "examples/lists/estotiland-chamber/estotilander-owned/2026-11-14.1.json",
+      "expect": { "evidence_link_pct": 0, "list_has_link": false }
+    },
+    {
+      "id": "SGN-101",
+      "status": "proposed",
+      "title": "One target of three: a whole number, halves rounded up",
+      "basis": "The spec does not say how the percent is rounded. The name list_has_link, in every case of this file, is this repository's as well.",
+      "list": "examples/lists/esquivalience/repairable-electronics/2026-11-18.1.json",
+      "expect": { "evidence_link_pct": 33, "list_has_link": true }
+    }
+  ]
+}

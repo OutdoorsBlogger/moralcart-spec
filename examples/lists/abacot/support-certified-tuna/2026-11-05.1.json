@@ -1,0 +1,48 @@
+{
+  "campaign_version": "0.2",
+  "id": "01m6ns91g04vc1eyg4hpe8bbvx",
+  "name": "Tuna caught by pole and line",
+  "publisher": {
+    "name": "Abacot Certified",
+    "url": "https://moralcart.com/@abacot",
+    "contact": "standards@abacot.example"
+  },
+  "version": "2026-11-05.1",
+  "updated": "2026-11-05",
+  "review_by": "2027-05-05",
+  "status": "active",
+  "summary": "Brands whose tuna Abacot has certified as caught by pole and line. Disclosure: every brand on this list paid Abacot a certification fee. The fee is the same for every applicant and does not depend on the result.",
+  "exit_criteria": "A brand leaves this list when its certificate ends or is withdrawn.",
+
+  "targets": [
+    {
+      "type": "brand",
+      "name": "Euxenium",
+      "identifiers": {
+        "domains": ["euxenium.example"],
+        "ids": [{ "authority": "moralcart.com", "id": "mc:brand:euxenium" }]
+      },
+      "action": "prefer",
+      "weight": 0.8,
+      "reasons": ["Certified pole and line since 2025."],
+      "evidence": [
+        { "title": "Abacot certificate register", "url": "https://abacot.example/register/euxenium", "date": "2026-11-01" }
+      ],
+      "expires": "2027-11-05",
+      "x_source": { "list": "https://moralcart.com/@abacot/pole-and-line-certified.json", "version": "2026-11-01" }
+    }
+  ],
+
+  "x_stance": "prefer",
+  "x_expires": "2027-11-05",
+  "x_tags": ["environment.overfishing", "certification"],
+  "x_refs": [{ "list": "https://moralcart.com/@abacot/pole-and-line-certified.json", "version": "2026-11-01" }],
+  "x_publisher_interests": ["Abacot certifies the brands on this list and is paid by them for the audit."],
+  "x_compensation": {
+    "received": true,
+    "type": ["certification_fee"],
+    "disclosure_url": "https://abacot.example/fees"
+  },
+  "x_license": "CC-BY-4.0",
+  "x_campaign_url": "https://abacot.example/pole-and-line"
+}

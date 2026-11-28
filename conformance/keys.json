@@ -1,0 +1,83 @@
+{
+  "note": "Test keys for the example publishers. The seeds are public on purpose, so that anyone can reproduce the signatures. Never use them for anything else.",
+  "encoding": "A public key is 32 bytes as base64url without padding. A seed is 32 bytes as hex.",
+  "publishers": {
+    "feamyng": {
+      "keys": [
+        {
+          "public": "e7Rsd0evODU8QNX_Dk7m1P_fg_rRE-SY6lom4KeZFis",
+          "seed_hex": "1648f5b390233f5a80ff7ad38cf53628996c10117ae70b5b8677ee1d91f2867e",
+          "status": "current"
+        },
+        {
+          "public": "wwHYTQCf-wrgbfqGBe6818kebTrc7gnVl4BZH9gdTtk",
+          "seed_hex": "c46a1d15d4113998df8e033b91c2d033fee2e0a57a1d58da2029675397f9f3dc",
+          "status": "retired"
+        }
+      ]
+    },
+    "abacot": {
+      "keys": [
+        {
+          "public": "fe1Us4mBBOdJ-yZt7Jq65ot1aGuaAR9Q9jm4qYoHTOo",
+          "seed_hex": "fcf5b992400195ae4d8ac409932487831979942c76ee94b864ca66f945b74c06",
+          "status": "current"
+        }
+      ]
+    },
+    "ownership": {
+      "keys": [
+        {
+          "public": "deU4oXcVI11GjajjNcRWVbuOWWtvzFZz1lKM0Ej4kPU",
+          "seed_hex": "22f694e25b1385ce8175cc10f2031d735cd7db0eb72cf7007010017d08cf98ef",
+          "status": "current"
+        }
+      ]
+    },
+    "buss-island-workers": {
+      "keys": [
+        {
+          "public": "nXPgMpYDXUEhA_0W7Uhp6UsH33TNZpZjRs6T7skkZpg",
+          "seed_hex": "2e5eed4bfffe7563eef6476fbf3ee88da0b6b083f241cc98bda90d41a56e62be",
+          "status": "current"
+        }
+      ]
+    },
+    "estotiland-chamber": {
+      "keys": [
+        {
+          "public": "NYKglUf-spUKYqmbnyQjXoaRvpuZCAbBVZSqMIJHnoY",
+          "seed_hex": "9d1fae30d81af13d7b9b7208de7919aad7a860e3312ef4ea284a35994cb17378",
+          "status": "current"
+        }
+      ]
+    },
+    "mountweazel": {
+      "keys": [
+        {
+          "public": "nCRCUMh_iCOh0pUu-KztAfdxgxJBOAYyo3ZGtIDanT8",
+          "seed_hex": "0612377d9b453680e894dd839e71598ce87a00620317c480446da34771ed4872",
+          "status": "current"
+        }
+      ]
+    },
+    "testentry": {
+      "keys": [
+        {
+          "public": "nAAdvDM-SXnXLjP0np3a2u3JVXOxo6KhZgFKg8i_e4c",
+          "seed_hex": "a824f2b97a0a30d0d97c2039292f65e2f8c5e257952f040eb341f0ac7e959184",
+          "status": "current"
+        }
+      ]
+    },
+    "esquivalience": {
+      "keys": [
+        {
+          "public": "0cOzGwYE4mBVX2zSYZ06DOVoFPa0cRGt8qqtSNdHTHg",
+          "seed_hex": "6bd8d7c84f021e79b904337c35c3a446feed553452e8ea8398e841fe2b8df985",
+          "status": "current"
+        }
+      ]
+    }
+  }
+}

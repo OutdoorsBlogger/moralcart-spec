@@ -1,0 +1,10 @@
+{"product":"pelopium-chunk-light-tuna","type":"gtin","authority":null,"value":"09521001000116","label":"5 oz"}
+{"product":"pelopium-chunk-light-tuna","type":"gtin","authority":null,"value":"09521001000284","label":"12 oz"}
+{"product":"euxenium-pole-and-line-tuna","type":"gtin","authority":null,"value":"09521002000108","label":"5 oz"}
+{"product":"vesbium-hot-sauce","type":"gtin","authority":null,"value":"09521003000190","label":"150 ml"}
+{"product":"idumium-hand-trowel","type":"gtin","authority":null,"value":"09521004000182","label":null}
+{"product":"idumium-hand-trowel","type":"part_number","authority":null,"value":"IDUMIUM-0001","label":null}
+{"product":"ostranium-wireless-earbuds","type":"gtin","authority":null,"value":"09521005000174","label":null}
+{"product":"ostranium-wireless-earbuds","type":"part_number","authority":null,"value":"OSTRANIUM-0001","label":null}
+{"product":"ptene-trail-shoe","type":"gtin","authority":null,"value":"09521006000166","label":"size 9"}
+{"product":"ostranium-care-plan","type":"other","authority":"ostranium.example","value":"care-plan-annual","label":"Annual"}

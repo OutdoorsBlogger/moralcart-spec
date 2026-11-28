@@ -1,0 +1,27 @@
+{
+  "campaign_version": "0.2",
+  "id": "01M8BVM4G0JFE7V7661103TTNS",
+  "name": "Avoid Pelopium tuna",
+  "publisher": {
+    "name": "Feamyng Watch",
+    "url": "https://moralcart.com/@feamyng"
+  },
+  "version": "2026-11-26.1",
+  "updated": "2026-11-26",
+  "review_by": "2027-05-26",
+  "status": "active",
+  "targets": [
+    {
+      "type": "brand",
+      "name": "Pelopium",
+      "action": "avoid",
+      "expires": "2027-11-26"
+    }
+  ],
+  "x_stance": "avoid",
+  "x_expires": "2027-11-26",
+  "x_compensation": {
+    "received": false
+  },
+  "x_license": "CC-BY-4.0"
+}

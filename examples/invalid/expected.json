@@ -1,243 +1,673 @@
 {
-  "assertion-owner-is-free-text.json": {
-    "reason": "The object of owned_by is an organization identifier, not a display name.",
-    "fix": {
-      "assertions": [
-        {
-          "subject": "mc:brand:example-tuna-co",
-          "predicate": "owned_by",
-          "object": "mc:org:example-foods-group",
-          "since": "1992",
-          "source": "https://example.org/filings/example-foods-group-annual-report-2025"
-        },
-        {
-          "subject": "mc:brand:example-snacks",
-          "predicate": "owned_by",
-          "object": "mc:org:example-foods-group",
-          "since": "2014-03",
-          "source": "https://example.org/filings/example-foods-group-annual-report-2025"
+  "campaign-missing-x-expires.json": {
+    "reason": "Every campaign list has an end date in x_expires.",
+    "fix": [
+      {
+        "op": "add",
+        "path": "/x_expires",
+        "value": "2027-11-26"
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "campaign-missing-x-stance.json": {
+    "reason": "x_stance is required: the list's main position.",
+    "fix": [
+      {
+        "op": "add",
+        "path": "/x_stance",
+        "value": "avoid"
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "campaign-missing-x-compensation.json": {
+    "reason": "x_compensation is required. A publisher with nothing to disclose writes {\"received\": false}.",
+    "fix": [
+      {
+        "op": "add",
+        "path": "/x_compensation",
+        "value": {
+          "received": false
         }
-      ]
-    }
+      }
+    ],
+    "valid_buyer_md": true
   },
-  "assertion-unknown-predicate.json": {
-    "reason": "predicate must be owned_by, certified_as, made_in or owner_identity.",
-    "fix": {
-      "assertions": [
-        {
-          "subject": "mc:brand:example-packs",
-          "predicate": "owner_identity",
-          "object": "veteran_owned",
-          "source": "https://example.org/directory/example-packs"
-        }
-      ]
-    }
+  "campaign-missing-x-license.json": {
+    "reason": "x_license is required, so that a copy states its own terms.",
+    "fix": [
+      {
+        "op": "add",
+        "path": "/x_license",
+        "value": "CC-BY-4.0"
+      }
+    ],
+    "valid_buyer_md": true
   },
-  "brand-target-with-gtin.json": {
-    "reason": "A target carries only the identifier that belongs to its kind.",
-    "fix": {
-      "targets": [
-        {
-          "kind": "brand",
-          "id": "mc:brand:example-tuna-co"
-        }
-      ]
-    }
+  "campaign-license-not-allowed.json": {
+    "reason": "x_license is CC0-1.0 or CC-BY-4.0.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/x_license",
+        "value": "CC-BY-4.0"
+      }
+    ],
+    "valid_buyer_md": true
   },
-  "campaign-with-assertions.json": {
-    "reason": "Campaigns use targets, not assertions.",
-    "fix": {
-      "assertions": null
-    }
+  "campaign-stance-support.json": {
+    "reason": "There is no \"support\". A strong endorsement is \"prefer\" with a high weight.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/x_stance",
+        "value": "prefer"
+      }
+    ],
+    "valid_buyer_md": true
   },
-  "campaign-without-stance.json": {
-    "reason": "A campaign must state its stance.",
-    "fix": {
-      "stance": "support"
-    }
+  "campaign-with-offers.json": {
+    "reason": "Offers are refused at publish through Phase 1.",
+    "fix": [
+      {
+        "op": "remove",
+        "path": "/offers"
+      }
+    ],
+    "valid_buyer_md": true
   },
-  "campaign-without-targets.json": {
-    "reason": "A campaign needs at least one entry in targets or target_refs.",
-    "fix": {
-      "targets": [
-        {
-          "kind": "brand",
-          "id": "mc:brand:example-coffee-roasters"
-        }
-      ]
-    }
+  "campaign-with-affiliate.json": {
+    "reason": "An affiliate block is refused at publish through Phase 1.",
+    "fix": [
+      {
+        "op": "remove",
+        "path": "/affiliate"
+      }
+    ],
+    "valid_buyer_md": true
   },
-  "category-target-unknown-taxonomy.json": {
-    "reason": "Category targets use Google Product Taxonomy IDs only.",
-    "fix": {
-      "targets": [
-        {
-          "kind": "category",
-          "taxonomy": "google",
-          "id": "5813"
-        }
-      ]
-    }
+  "campaign-with-signature.json": {
+    "reason": "The file carries no signature member. The signature is served beside the file.",
+    "fix": [
+      {
+        "op": "remove",
+        "path": "/signature"
+      }
+    ],
+    "valid_buyer_md": true
   },
-  "compensation-received-without-type.json": {
-    "reason": "When compensation was received, its type must be stated.",
-    "fix": {
-      "compensation": {
-        "type": [
+  "campaign-unknown-x-field.json": {
+    "reason": "Only the x_ fields MoralCart defines are accepted. A count is computed and served beside the file, never inside it.",
+    "fix": [
+      {
+        "op": "remove",
+        "path": "/x_followers"
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "campaign-computed-field.json": {
+    "reason": "A list file holds only what its publisher wrote. buyer.md also refuses a member it does not define.",
+    "fix": [
+      {
+        "op": "remove",
+        "path": "/followers"
+      }
+    ],
+    "valid_buyer_md": false
+  },
+  "campaign-list-level-weight.json": {
+    "reason": "There is no weight on the list. A weight sits on each target.",
+    "fix": [
+      {
+        "op": "remove",
+        "path": "/weight"
+      }
+    ],
+    "valid_buyer_md": false
+  },
+  "campaign-id-with-prefix.json": {
+    "reason": "In a campaign file the ID is written without the mc:list: prefix.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/id",
+        "value": "01m8bvm4g0jfe7v7661103ttns"
+      }
+    ],
+    "valid_buyer_md": false
+  },
+  "campaign-id-upper-case.json": {
+    "reason": "The ID is written in lower case.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/id",
+        "value": "01m8bvm4g0jfe7v7661103ttns"
+      }
+    ],
+    "valid_buyer_md": false
+  },
+  "campaign-id-is-a-slug.json": {
+    "reason": "On MoralCart the ID is the list's own ID, not its slug. buyer.md accepts a slug.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/id",
+        "value": "01m8bvm4g0jfe7v7661103ttns"
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "campaign-version-not-dated.json": {
+    "reason": "A version is the day it was published, with an optional counter: 2026-11-26.1.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/version",
+        "value": "2026-11-26.1"
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "campaign-publisher-without-url.json": {
+    "reason": "publisher.url is required: the address of the publisher's profile.",
+    "fix": [
+      {
+        "op": "add",
+        "path": "/publisher/url",
+        "value": "https://moralcart.com/@feamyng"
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "campaign-publisher-url-not-https.json": {
+    "reason": "Addresses are HTTPS.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/publisher/url",
+        "value": "https://moralcart.com/@feamyng"
+      }
+    ],
+    "valid_buyer_md": false
+  },
+  "campaign-compensation-received-without-type.json": {
+    "reason": "A publisher who received something says what kind.",
+    "fix": [
+      {
+        "op": "add",
+        "path": "/x_compensation/type",
+        "value": [
           "membership"
         ]
       }
-    }
+    ],
+    "valid_buyer_md": true
   },
-  "computed-field-in-file.json": {
-    "reason": "Computed signals such as follower counts are served alongside a list, never inside the file. Unknown members are rejected.",
-    "fix": {
-      "followers": null
-    }
-  },
-  "expires-not-a-date.json": {
-    "reason": "dates.expires must be a calendar day as YYYY-MM-DD.",
-    "fix": {
-      "dates": {
-        "expires": "2027-11-22"
+  "campaign-compensation-type-without-received.json": {
+    "reason": "A type of compensation with \"received\": false contradicts itself.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/x_compensation/received",
+        "value": true
       }
-    }
+    ],
+    "valid_buyer_md": true
   },
-  "merchant-target-is-url.json": {
-    "reason": "A merchant target is a bare domain, with no scheme or path.",
-    "fix": {
-      "targets": [
-        {
-          "kind": "merchant",
-          "domain": "example.com"
-        }
-      ]
-    }
-  },
-  "missing-compensation.json": {
-    "reason": "compensation is required, even when nothing was received.",
-    "fix": {
-      "compensation": {
-        "received": false
+  "campaign-tag-with-space.json": {
+    "reason": "A tag is lower case segments joined by dots.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/x_tags/0",
+        "value": "environment.overfishing"
       }
-    }
+    ],
+    "valid_buyer_md": true
   },
-  "missing-expires.json": {
-    "reason": "dates.expires is required. A list without an expiry does not validate.",
-    "fix": {
-      "dates": {
-        "expires": "2027-11-22"
+  "campaign-evidence-without-title.json": {
+    "reason": "Evidence has a title and an address, as in buyer.md.",
+    "fix": [
+      {
+        "op": "add",
+        "path": "/x_evidence/0/title",
+        "value": "Feamyng Watch survey of tuna sourcing policies"
       }
-    }
+    ],
+    "valid_buyer_md": true
   },
-  "missing-schema-uri.json": {
-    "reason": "$schema is required so that a list found anywhere on the web says which format it uses.",
-    "fix": {
-      "$schema": "https://moralcart.com/schema/list/v1.json"
-    }
+  "campaign-ref-without-version.json": {
+    "reason": "A reference names the version its targets were written out from.",
+    "fix": [
+      {
+        "op": "add",
+        "path": "/x_refs/0/version",
+        "value": "2026-11-01"
+      }
+    ],
+    "valid_buyer_md": true
   },
-  "person-target.json": {
-    "reason": "There is no person target kind. Targets are brands, products, merchants and categories only.",
-    "fix": {
-      "targets": [
-        {
-          "kind": "brand",
-          "id": "mc:brand:example-coffee-roasters"
+  "campaign-active-without-targets.json": {
+    "reason": "An active list names at least one target. Only a resolved or lifted list may be empty.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/status",
+        "value": "lifted"
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "campaign-status-expired.json": {
+    "reason": "\"expired\" and \"draft\" are states of the service and are never written in a file.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/status",
+        "value": "active"
+      }
+    ],
+    "valid_buyer_md": false
+  },
+  "target-person.json": {
+    "reason": "There is no target type for a person.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/targets/0",
+        "value": {
+          "type": "brand",
+          "name": "Pelopium",
+          "identifiers": {
+            "ids": [
+              {
+                "authority": "moralcart.com",
+                "id": "mc:brand:pelopium"
+              }
+            ]
+          },
+          "action": "avoid",
+          "expires": "2027-11-26"
         }
-      ]
-    }
+      }
+    ],
+    "valid_buyer_md": false
   },
-  "product-target-short-gtin.json": {
-    "reason": "A GTIN is written as 14 digits, left padded with zeros.",
-    "fix": {
-      "targets": [
-        {
-          "kind": "product",
-          "gtin": "00012345678905"
+  "target-without-action.json": {
+    "reason": "Every target states its action.",
+    "fix": [
+      {
+        "op": "add",
+        "path": "/targets/0/action",
+        "value": "avoid"
+      }
+    ],
+    "valid_buyer_md": false
+  },
+  "target-weight-out-of-range.json": {
+    "reason": "A weight is between 0 and 1.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/targets/0/weight",
+        "value": 0.5
+      }
+    ],
+    "valid_buyer_md": false
+  },
+  "target-without-expires.json": {
+    "reason": "Every target carries an expires, on or before the list's x_expires.",
+    "fix": [
+      {
+        "op": "add",
+        "path": "/targets/0/expires",
+        "value": "2027-11-26"
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "target-gtin-12-digits.json": {
+    "reason": "A GTIN is written as 14 digits, padded on the left with zeros.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/targets/0/identifiers/gtins/0",
+        "value": "09521001000116"
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "target-vendor-without-domain.json": {
+    "reason": "A vendor is identified by its domains.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/targets/0",
+        "value": {
+          "type": "vendor",
+          "name": "Agloe General Store",
+          "identifiers": {
+            "domains": [
+              "agloe-general.example"
+            ]
+          },
+          "action": "prefer",
+          "expires": "2027-11-26"
         }
-      ]
-    }
+      }
+    ],
+    "valid_buyer_md": true
   },
-  "reference-with-stance.json": {
-    "reason": "A reference list states facts and takes no stance.",
-    "fix": {
-      "stance": null
-    }
+  "target-vendor-domain-is-url.json": {
+    "reason": "A domain is written bare: no scheme, no path.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/targets/0",
+        "value": {
+          "type": "vendor",
+          "name": "Agloe General Store",
+          "identifiers": {
+            "domains": [
+              "agloe-general.example"
+            ]
+          },
+          "action": "prefer",
+          "expires": "2027-11-26"
+        }
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "target-category-without-taxonomy.json": {
+    "reason": "A category target names its category by its Google Product Taxonomy ID.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/targets/0",
+        "value": {
+          "type": "category",
+          "name": "Canned seafood",
+          "identifiers": {
+            "taxonomy": [
+              {
+                "name": "google",
+                "id": "5813"
+              }
+            ]
+          },
+          "action": "avoid",
+          "expires": "2027-11-26"
+        }
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "target-category-id-not-digits.json": {
+    "reason": "A Google Product Taxonomy ID is a string of digits.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/targets/0",
+        "value": {
+          "type": "category",
+          "name": "Canned seafood",
+          "identifiers": {
+            "taxonomy": [
+              {
+                "name": "google",
+                "id": "5813"
+              }
+            ]
+          },
+          "action": "avoid",
+          "expires": "2027-11-26"
+        }
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "target-parent-without-brands.json": {
+    "reason": "A parent target is matched through the brands and domains it lists, so it lists at least one.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/targets/0",
+        "value": {
+          "type": "parent",
+          "name": "Ilmenium Group",
+          "identifiers": {
+            "brands": [
+              "Pelopium",
+              "Vesbium",
+              "Crodonium"
+            ]
+          },
+          "action": "avoid",
+          "expires": "2027-11-26"
+        }
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "target-brand-with-gtins.json": {
+    "reason": "A GTIN is one variant of a product. It belongs on a product target.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/targets/0",
+        "value": {
+          "type": "product",
+          "name": "Pelopium Chunk Light Tuna",
+          "identifiers": {
+            "gtins": [
+              "09521001000116"
+            ]
+          },
+          "action": "block",
+          "expires": "2027-11-26"
+        }
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "target-registry-id-malformed.json": {
+    "reason": "A MoralCart registry ID is written in full: mc:brand:pelopium.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/targets/0",
+        "value": {
+          "type": "brand",
+          "name": "Pelopium",
+          "identifiers": {
+            "ids": [
+              {
+                "authority": "moralcart.com",
+                "id": "mc:brand:pelopium"
+              }
+            ]
+          },
+          "action": "avoid",
+          "expires": "2027-11-26"
+        }
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "target-brand-with-product-id.json": {
+    "reason": "A brand target carries a brand ID, not a product ID.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/targets/0",
+        "value": {
+          "type": "brand",
+          "name": "Pelopium",
+          "identifiers": {
+            "ids": [
+              {
+                "authority": "moralcart.com",
+                "id": "mc:brand:pelopium"
+              }
+            ]
+          },
+          "action": "avoid",
+          "expires": "2027-11-26"
+        }
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "target-unknown-identifier.json": {
+    "reason": "Only the identifiers buyer.md names are accepted at publish.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/targets/0",
+        "value": {
+          "type": "brand",
+          "name": "Pelopium",
+          "identifiers": {
+            "ids": [
+              {
+                "authority": "moralcart.com",
+                "id": "mc:brand:pelopium"
+              }
+            ]
+          },
+          "action": "avoid",
+          "expires": "2027-11-26"
+        }
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "target-unknown-x-field.json": {
+    "reason": "x_source is the only x_ field MoralCart defines on a target.",
+    "fix": [
+      {
+        "op": "remove",
+        "path": "/targets/0/x_score"
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "target-source-without-version.json": {
+    "reason": "x_source names the reference list and the version the target was taken from.",
+    "fix": [
+      {
+        "op": "add",
+        "path": "/targets/0/x_source/version",
+        "value": "2026-11-01"
+      }
+    ],
+    "valid_buyer_md": true
+  },
+  "reference-missing-expires.json": {
+    "reason": "Every list has an end date. On a reference list it is dates.expires.",
+    "fix": [
+      {
+        "op": "add",
+        "path": "/dates/expires",
+        "value": "2027-11-26"
+      }
+    ]
+  },
+  "reference-missing-compensation.json": {
+    "reason": "compensation is required. A publisher with nothing to disclose writes {\"received\": false}.",
+    "fix": [
+      {
+        "op": "add",
+        "path": "/compensation",
+        "value": {
+          "received": false
+        }
+      }
+    ]
+  },
+  "reference-with-signature.json": {
+    "reason": "The file carries no signature member. The signature is served beside the file.",
+    "fix": [
+      {
+        "op": "remove",
+        "path": "/signature"
+      }
+    ]
+  },
+  "reference-id-upper-case.json": {
+    "reason": "The ID is written in lower case.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/id",
+        "value": "mc:list:01m8bvm4g0nje55q36973thk0k"
+      }
+    ]
   },
   "reference-with-targets.json": {
-    "reason": "Reference lists use assertions, not targets.",
-    "fix": {
-      "targets": null
-    }
+    "reason": "A reference list states facts and takes no position, so it has no targets.",
+    "fix": [
+      {
+        "op": "remove",
+        "path": "/targets"
+      }
+    ]
+  },
+  "reference-with-stance.json": {
+    "reason": "A reference list takes no position.",
+    "fix": [
+      {
+        "op": "remove",
+        "path": "/x_stance"
+      }
+    ]
   },
   "reference-without-assertions.json": {
-    "reason": "A reference list must carry at least one assertion.",
-    "fix": {
-      "assertions": [
-        {
-          "subject": "mc:brand:example-packs",
-          "predicate": "owner_identity",
-          "object": "veteran_owned",
-          "source": "https://example.org/directory/example-packs"
+    "reason": "A reference list states at least one fact.",
+    "fix": [
+      {
+        "op": "add",
+        "path": "/assertions/0",
+        "value": {
+          "subject": "mc:brand:pelopium",
+          "predicate": "owned_by",
+          "object": "mc:org:ilmenium-group"
         }
-      ]
-    }
-  },
-  "signature-key-with-padding.json": {
-    "reason": "Keys and signatures are base64url without padding.",
-    "fix": {
-      "signature": {
-        "key": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
       }
-    }
+    ]
   },
-  "signature-sig-loose-bits.json": {
-    "reason": "The last character of a key or signature must leave the unused bits at zero, so each value has one spelling.",
-    "fix": {
-      "signature": {
-        "sig": "1sAcHRoNYx0FoidFutSYEISEn-s0THSSxP6LsFgWLL8PKC2a0Y59MmqIlCWdd4_kcbtpBzrkMqmGOpF4i6U-Dg"
+  "reference-unknown-predicate.json": {
+    "reason": "The predicates are owned_by, certified_as, made_in and owner_identity.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/assertions/0/predicate",
+        "value": "owned_by"
       }
-    }
+    ]
   },
-  "signature-unsupported-alg.json": {
-    "reason": "Signatures use Ed25519.",
-    "fix": {
-      "signature": null
-    }
+  "reference-owner-is-free-text.json": {
+    "reason": "The owner in an owned_by statement is an ID, not free text.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/assertions/0/object",
+        "value": "mc:org:ilmenium-group"
+      }
+    ]
   },
-  "target-ref-without-version.json": {
-    "reason": "A target_refs entry must pin the version of the reference list it uses.",
-    "fix": {
-      "target_refs": [
-        {
-          "list": "https://moralcart.com/@exampledata/example-foods-group.json",
-          "version": "2026-11-01"
-        }
-      ]
-    }
-  },
-  "unknown-stance.json": {
-    "reason": "stance must be exclude, avoid, prefer or support.",
-    "fix": {
-      "stance": "exclude"
-    }
-  },
-  "unknown-status.json": {
-    "reason": "status must be draft, active, negotiating, resolved, lifted or expired.",
-    "fix": {
-      "status": "active"
-    }
-  },
-  "version-not-dated.json": {
-    "reason": "version is a date with an optional counter, such as 2026-11-22 or 2026-11-22.1.",
-    "fix": {
-      "version": "2026-11-22.2"
-    }
-  },
-  "weight-out-of-range.json": {
-    "reason": "weight is a number from 0 to 1.",
-    "fix": {
-      "weight": 1
-    }
+  "reference-license-not-allowed.json": {
+    "reason": "license is CC0-1.0 or CC-BY-4.0.",
+    "fix": [
+      {
+        "op": "replace",
+        "path": "/license",
+        "value": "CC0-1.0"
+      }
+    ]
   }
 }

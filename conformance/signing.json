@@ -1,0 +1,130 @@
+{
+  "note": "Cases for checking a list's signature. 'file' is the list as served, 'sig' is the document served beside it, and 'publisher' names whose keys in keys.json the check may use. The result is one of: ok, bad_signature, unknown_key, malformed. See docs/signing.md and README.md in this folder. Besides these cases, every list under examples/lists/ has a .sig beside it that must verify with its publisher's keys.",
+  "cases": [
+    {
+      "id": "SIG-001",
+      "status": "fixed",
+      "title": "A list and the signature served beside it",
+      "file": "examples/lists/feamyng/avoid-pelopium-tuna/2026-11-22.1.json",
+      "sig": "examples/lists/feamyng/avoid-pelopium-tuna/2026-11-22.1.json.sig",
+      "publisher": "feamyng",
+      "expect": "ok"
+    },
+    {
+      "id": "SIG-002",
+      "status": "fixed",
+      "title": "The same list written out again by a JSON library does not verify",
+      "note": "The data is equal and the bytes are not. There is no canonical form: what is signed is the file as served.",
+      "file": "conformance/signing/reformatted.json",
+      "sig": "conformance/signing/reformatted.json.sig",
+      "publisher": "feamyng",
+      "expect": "bad_signature"
+    },
+    {
+      "id": "SIG-003",
+      "status": "fixed",
+      "title": "One space added at the end of the file",
+      "file": "conformance/signing/trailing-space.json",
+      "sig": "conformance/signing/trailing-space.json.sig",
+      "publisher": "feamyng",
+      "expect": "bad_signature"
+    },
+    {
+      "id": "SIG-004",
+      "status": "fixed",
+      "title": "One action changed from block to avoid",
+      "file": "conformance/signing/one-word-changed.json",
+      "sig": "conformance/signing/one-word-changed.json.sig",
+      "publisher": "feamyng",
+      "expect": "bad_signature"
+    },
+    {
+      "id": "SIG-005",
+      "status": "fixed",
+      "title": "A reference list is signed the same way",
+      "file": "examples/lists/ownership/ilmenium-group/2026-11-01.json",
+      "sig": "examples/lists/ownership/ilmenium-group/2026-11-01.json.sig",
+      "publisher": "ownership",
+      "expect": "ok"
+    },
+    {
+      "id": "SIG-006",
+      "status": "fixed",
+      "title": "One version's signature does not fit another version",
+      "file": "examples/lists/feamyng/avoid-pelopium-tuna/2026-12-10.1.json",
+      "sig": "examples/lists/feamyng/avoid-pelopium-tuna/2026-11-22.1.json.sig",
+      "publisher": "feamyng",
+      "expect": "bad_signature"
+    },
+    {
+      "id": "SIG-101",
+      "status": "proposed",
+      "title": "Signed by a key that is not one of the publisher's",
+      "basis": "What the .sig document holds is this repository's proposal: the algorithm, the public key and the signature. The spec says only that the signature is served beside the file.",
+      "file": "examples/lists/feamyng/avoid-pelopium-tuna/2026-11-22.1.json",
+      "sig": "conformance/signing/signed-by-another.json.sig",
+      "publisher": "feamyng",
+      "expect": "unknown_key"
+    },
+    {
+      "id": "SIG-102",
+      "status": "proposed",
+      "title": "Names the publisher's key, but another key made the signature",
+      "basis": "As SIG-101.",
+      "file": "examples/lists/feamyng/avoid-pelopium-tuna/2026-11-22.1.json",
+      "sig": "conformance/signing/key-swapped.json.sig",
+      "publisher": "feamyng",
+      "expect": "bad_signature"
+    },
+    {
+      "id": "SIG-103",
+      "status": "proposed",
+      "title": "Signed with a key the publisher has since retired",
+      "basis": "Here a retired key stays listed, marked as retired, so that a version signed with it can still be checked.",
+      "file": "examples/lists/feamyng/avoid-pelopium-tuna/2026-11-22.1.json",
+      "sig": "conformance/signing/signed-with-retired-key.json.sig",
+      "publisher": "feamyng",
+      "expect": "ok"
+    },
+    {
+      "id": "SIG-104",
+      "status": "proposed",
+      "title": "A key written with padding",
+      "basis": "Here a key has one spelling, base64url without padding, so that keys can be compared as text.",
+      "file": "examples/lists/feamyng/avoid-pelopium-tuna/2026-11-22.1.json",
+      "sig": "conformance/signing/padded-key.json.sig",
+      "publisher": "feamyng",
+      "expect": "malformed"
+    },
+    {
+      "id": "SIG-105",
+      "status": "proposed",
+      "title": "Another algorithm",
+      "basis": "As SIG-101. The only algorithm is ed25519.",
+      "file": "examples/lists/feamyng/avoid-pelopium-tuna/2026-11-22.1.json",
+      "sig": "conformance/signing/other-algorithm.json.sig",
+      "publisher": "feamyng",
+      "expect": "malformed"
+    },
+    {
+      "id": "SIG-106",
+      "status": "proposed",
+      "title": "A .sig that is not a JSON document",
+      "basis": "As SIG-101.",
+      "file": "examples/lists/feamyng/avoid-pelopium-tuna/2026-11-22.1.json",
+      "sig": "conformance/signing/not-json.json.sig",
+      "publisher": "feamyng",
+      "expect": "malformed"
+    },
+    {
+      "id": "SIG-107",
+      "status": "proposed",
+      "title": "A signature that is too short",
+      "basis": "As SIG-101.",
+      "file": "examples/lists/feamyng/avoid-pelopium-tuna/2026-11-22.1.json",
+      "sig": "conformance/signing/short-signature.json.sig",
+      "publisher": "feamyng",
+      "expect": "malformed"
+    }
+  ]
+}

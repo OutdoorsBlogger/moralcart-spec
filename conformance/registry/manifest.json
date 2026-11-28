@@ -1,0 +1,86 @@
+{
+    "format": 2,
+    "what": "Example entries only. Every name is made up, every domain ends in .example and every GTIN starts 952. None of this is in the real registry.",
+    "license": "CC0-1.0",
+    "normalizer_version": 1,
+    "fetched": "2026-11-27",
+    "files": {
+        "categories.ndjson": {
+            "table": "categories",
+            "rows": 19,
+            "bytes": 1639,
+            "sha256": "0b3f0f7d9bdf4f9a8dc29ec496c527e0ad18ddc3cd5efb271691ae74f21d9f52"
+        },
+        "brands.ndjson": {
+            "table": "brands",
+            "rows": 8,
+            "bytes": 1082,
+            "sha256": "1e66dd7cecab502bfdf4db4db042a6a98c16423069ccf7084e35251784b95075"
+        },
+        "brand_aliases.ndjson": {
+            "table": "brand_aliases",
+            "rows": 9,
+            "bytes": 964,
+            "sha256": "8367d4dab52b886c6e0a335a1814541ca2873adbf3d4ff5e9fec124f2c011568"
+        },
+        "brand_identifiers.ndjson": {
+            "table": "brand_identifiers",
+            "rows": 8,
+            "bytes": 922,
+            "sha256": "19b9421af3a47ec315c42886e60e0095b8f1f767cb3a8e1a479e46ae54b2f559"
+        },
+        "products.ndjson": {
+            "table": "products",
+            "rows": 7,
+            "bytes": 1008,
+            "sha256": "19e6e02334aa69838d1d77254ca64866c34556786233b8f84126c1ea7c111acf"
+        },
+        "product_aliases.ndjson": {
+            "table": "product_aliases",
+            "rows": 7,
+            "bytes": 741,
+            "sha256": "4623da4817333a4570b408300f4d0a265b7b7188682ecd39f392f30df3629d4d"
+        },
+        "product_identifiers.ndjson": {
+            "table": "product_identifiers",
+            "rows": 10,
+            "bytes": 1108,
+            "sha256": "281833c0de2dddd39fa0322075569ff591d0bac91cd539ef697783eceb348f0d"
+        }
+    },
+    "reserved": {
+        "brand_slugs": [
+            "pelopium",
+            "euxenium",
+            "vesbium",
+            "idumium",
+            "ostranium",
+            "ptene",
+            "crodonium",
+            "damarium",
+            "ilmenium-group",
+            "praedicium-holdings",
+            "barytium",
+            "denebium",
+            "dubhium",
+            "glaucodymium",
+            "gourium",
+            "junonium",
+            "melinium",
+            "metacerium",
+            "offium",
+            "panormium",
+            "pluranium",
+            "vestaeium"
+        ],
+        "product_slugs": [
+            "pelopium-chunk-light-tuna",
+            "euxenium-pole-and-line-tuna",
+            "vesbium-hot-sauce",
+            "idumium-hand-trowel",
+            "ostranium-wireless-earbuds",
+            "ptene-trail-shoe",
+            "ostranium-care-plan"
+        ]
+    }
+}

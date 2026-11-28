@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OutdoorsBlogger/buyer.md/main/schema/campaign-0.2.schema.json",
+  "title": "buyer.md campaign file",
+  "description": "A machine-readable boycott/buycott list that buyer.md files can subscribe to. See CAMPAIGN.md.",
+  "type": "object",
+  "required": ["campaign_version", "id", "name", "publisher", "version", "updated", "review_by", "status", "targets"],
+  "properties": {
+    "campaign_version": { "const": "0.2" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$", "description": "Stable slug. Never changes across versions." },
+    "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "publisher": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "contact": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "version": { "type": "string", "minLength": 1, "maxLength": 64, "description": "Publisher's revision string. Opaque; compared for equality. This is what a buyer.md pins." },
+    "version_url": { "type": "string", "format": "uri", "pattern": "^https://", "description": "Address that serves exactly this version and never changes. For people and for tools that write a pin. Agents MUST NOT fetch it to decide anything." },
+    "updated": { "$ref": "#/$defs/date" },
+    "review_by": { "$ref": "#/$defs/date" },
+    "status": { "$ref": "#/$defs/status" },
+    "summary": { "type": "string", "maxLength": 2000 },
+    "exit_criteria": { "type": "string", "maxLength": 2000 },
+    "targets": { "type": "array", "items": { "$ref": "#/$defs/target" } },
+    "offers": { "type": "array", "items": { "$ref": "#/$defs/offer" } },
+    "affiliate": {
+      "type": "object",
+      "properties": {
+        "tag": { "type": "string" },
+        "programs": { "type": "array", "items": { "type": "string" } },
+        "policy_url": { "type": "string", "format": "uri", "pattern": "^https://" }
+      },
+      "additionalProperties": true
+    },
+    "signature": { "description": "Reserved. Agents MUST ignore in 0.2." }
+  },
+  "patternProperties": { "^x_": {} },
+  "additionalProperties": false,
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "status": { "type": "string", "enum": ["active", "negotiating", "resolved", "lifted"] },
+    "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+    "target": {
+      "type": "object",
+      "required": ["type", "name", "action"],
+      "properties": {
+        "type": { "type": "string", "enum": ["brand", "parent", "vendor", "category", "product"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "identifiers": {
+          "type": "object",
+          "properties": {
+            "domains": { "type": "array", "items": { "type": "string" } },
+            "brands": { "type": "array", "items": { "type": "string" } },
+            "gtins": { "type": "array", "items": { "type": "string", "pattern": "^\\d{8,14}$" } },
+            "gs1_prefix": { "type": "string" },
+            "parent": { "type": "string" },
+            "ids": {
+              "type": "array",
+              "description": "Identifiers issued by a registry. The registry is named by its domain.",
+              "items": {
+                "type": "object",
+                "required": ["authority", "id"],
+                "properties": {
+                  "authority": { "type": "string", "minLength": 1, "description": "The registry's domain, for example wikidata.org." },
+                  "id": { "type": "string", "minLength": 1 }
+                },
+                "additionalProperties": true
+              }
+            },
+            "taxonomy": {
+              "type": "array",
+              "description": "For a category target: the category's ID in a published product taxonomy. Suggested names: google, gs1_gpc.",
+              "items": {
+                "type": "object",
+                "required": ["name", "id"],
+                "properties": {
+                  "name": { "type": "string", "minLength": 1 },
+                  "id": { "type": "string", "minLength": 1 }
+                },
+                "additionalProperties": true
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "action": { "type": "string", "enum": ["block", "avoid", "prefer"] },
+        "weight": { "$ref": "#/$defs/weight" },
+        "reasons": { "type": "array", "items": { "type": "string", "maxLength": 500 } },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "url"],
+            "properties": {
+              "title": { "type": "string" },
+              "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+              "date": { "$ref": "#/$defs/date" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string" },
+              "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+              "note": { "type": "string", "maxLength": 500 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "status": { "$ref": "#/$defs/status" },
+        "expires": { "$ref": "#/$defs/date" }
+      },
+      "patternProperties": { "^x_": {} },
+      "additionalProperties": false
+    },
+    "offer": {
+      "type": "object",
+      "required": ["target", "description"],
+      "properties": {
+        "target": { "type": "string", "description": "Must match the name of a target with action: prefer." },
+        "code": { "type": "string" },
+        "description": { "type": "string", "maxLength": 500 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "expires": { "$ref": "#/$defs/date" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

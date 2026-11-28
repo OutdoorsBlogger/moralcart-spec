@@ -1,2 +1,5 @@
-# Signing inputs are exact bytes. No line ending conversion, no added final newline.
-*.jcs -text
+# List files and their signatures are exact bytes: a signature covers the file as served.
+# No line ending conversion, ever.
+*.json -text
+*.sig -text
+*.ndjson -text

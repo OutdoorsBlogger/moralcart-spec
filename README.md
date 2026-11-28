@@ -1,55 +1,58 @@
 # MoralCart list spec
 
-MoralCart lists are machine-readable boycott, buycott, endorsement and reference lists that people and shopping agents can follow. Anyone can publish one, and a list can live at any URL. The purchaser's agent decides what to do with a match.
+MoralCart lists are machine-readable lists that people and shopping agents can follow: avoid this, prefer that, and here is why. Anyone can publish one, a list can live at any address, and the buyer's own agent decides what to do with a match.
 
-Status: draft. Version 1 is not frozen yet.
+This repository holds the format, example lists, the rules for signing, and fixed test cases.
+
+Status: a working draft. Version 1 is not frozen.
+
+## Two kinds of list
+
+- A **campaign list** takes a position on targets: brands, parent companies, sellers, product categories and products. **It is a buyer.md campaign file, format 0.2.** buyer.md is an open standard with its own project. MoralCart adds a few `x_` fields and some rules it checks when a list is published. `docs/campaign-lists.md` has both.
+- A **reference list** states facts, such as which brands a company owns, and takes no position. **Its format is a draft: it may change, and nobody should build against it yet.** `docs/reference-lists.md`.
 
 ## What is here
 
 | Path | What it is |
 |---|---|
-| `schema/list/v1.json` | The list format as a JSON Schema (draft 2020-12). Its public address is `https://moralcart.com/schema/list/v1.json`. |
-| `examples/valid/` | Lists that validate: campaigns and reference lists. |
-| `examples/invalid/` | Lists that must not validate. `expected.json` gives the reason for each one and the change that repairs it. |
-| `examples/signed/` | Signed lists and the exact bytes their signatures cover. `expected.json` says which signatures verify and which do not. |
-| `docs/signing.md` | How a list is signed and verified: Ed25519 over the RFC 8785 (JCS) canonical form. |
-| `docs/buyer-md-binding.md` | How a buyer.md file names the lists a buyer follows. |
-| `reference/php/` | Reference code for canonicalization and signatures, in plain PHP. |
-| `tests/validate-examples.php` | Checks every example against the schema. |
-| `tests/signing.php` | Checks the canonicalizer against `tests/jcs-vectors.json` and the signatures in `examples/signed/`. |
+| `schema/list/v1.json` | The JSON Schema (draft 2020-12) that a list published on MoralCart must pass. Its public address is `https://moralcart.com/schema/list/v1.json`. |
+| `schema/buyer-md/` | buyer.md's own campaign schema 0.2, copied unchanged, with its license. |
+| `examples/lists/` | Example lists, laid out as their addresses are: publisher, list, version. Each has its signature beside it. |
+| `examples/elsewhere/` | A campaign file as a person hosts it on their own site: valid buyer.md, with none of MoralCart's additions. |
+| `examples/invalid/` | Lists that must not validate. `expected.json` gives the reason for each and the change that repairs it. |
+| `docs/campaign-lists.md` | What MoralCart adds to a buyer.md campaign file, and what it checks at publish. |
+| `docs/reference-lists.md` | The reference list format. Draft. |
+| `docs/signing.md` | How a list is signed and checked: Ed25519 over the bytes of the file as served, with the signature beside the file. |
+| `docs/buyer-md-binding.md` | How MoralCart fits with buyer.md. It defines no syntax of its own. |
+| `docs/check.md` | The item an agent sends, how matching works, and what comes back. |
+| `docs/platform-mapping.md` | How to fill an item from a platform's data, starting with UCP. |
+| `conformance/` | Fixed test cases with stable IDs: lists, carts and the expected result for each. |
+| `reference/php/` | Small reference code for the publish rules, signing and matching. It exists to prove the test cases. |
+| `tests/` | The scripts that check all of the above. |
 
-All names, brands, handles and identifiers in the examples are made up.
+Every name in the examples is fiction. See `NOTICE.md`.
 
-## The format in brief
+## The ideas behind the format
 
-One envelope serves two kinds of list.
+- **Data, not decisions.** A match says which list names an item, what that list's publisher asks for, and how the match was reached. Nothing in the format or in any result says allow or deny.
+- **A list file holds only what its publisher wrote.** Follower counts, badges and the like are computed by a host and served beside the file.
+- **A version never changes.** A correction, a renewal or a new status is a new version, and a buyer pins the version they accepted.
+- **Every list has an end date,** at most 12 months after its version was published. A claim that nobody renews fades out.
+- **Money is disclosed.** Every list says whether its publisher received anything from those it names.
+- **No people as targets.** A target is a brand, a parent company, a seller, a category or a product.
+- **Any address.** A campaign file on a publisher's own site is as followable as one on MoralCart.
 
-- A **campaign** takes a stance (`exclude`, `avoid`, `prefer` or `support`) on targets. A target is a brand, a product, a merchant or a category. There is no target kind for people.
-- A **reference** list states facts as assertions (`owned_by`, `certified_as`, `made_in`, `owner_identity`) and takes no stance. A campaign can point at a pinned version of a reference list with `target_refs` to take its subjects as targets.
+## How the schema takes in buyer.md
 
-Rules the schema enforces:
+`schema/list/v1.json` checks a campaign list in two steps: against buyer.md's campaign schema 0.2, and then against MoralCart's own rules. buyer.md's schema is embedded in the file unchanged, so one file is enough and nothing is fetched while validating. A test proves that the embedded copy and the copy in `schema/buyer-md/` are the same schema, and that the latter is the file buyer.md published.
 
-- `dates.expires` is required. A list without an expiry does not validate.
-- `compensation` is required. A publisher with nothing to disclose writes `{"received": false}`.
-- `stance` is required on campaigns and rejected on reference lists.
-- Campaigns carry `targets` or `target_refs`. Reference lists carry `assertions`.
-- A list file holds only what its publisher wrote. Counts, badges and other computed signals are served next to a list by its host, never inside it, so unknown members are rejected.
+MoralCart's rules only narrow the standard. Every example campaign list here is checked against both, and `examples/invalid/expected.json` says for each invalid example whether it is still a valid buyer.md file. That shows whose rule it breaks.
 
-A list can carry its publisher's signature, so that a mirrored or self-hosted copy can still be checked. The signature is Ed25519 over the canonical JSON form (RFC 8785) of the list without its `signature` member. `docs/signing.md` has the rules and test vectors.
-
-What a schema cannot check, and a host or agent has to check for itself:
-
-- the check digit of a GTIN
-- whether a merchant domain is a registrable domain
-- whether the dates are in order
-- whether a brand or category ID exists
-- whether the signature verifies, and whether its key belongs to the publisher (see `docs/signing.md`)
-
-The `format` keyword is an annotation by default in JSON Schema 2020-12, so every formatted value in the schema also has a `pattern`. A validator that does not assert formats still checks the shape of dates and URLs. It will not catch an impossible calendar day such as 2027-13-45.
+What a schema cannot check is listed by name in `docs/campaign-lists.md`: the 12 month limit, the order of the dates, GTIN check digits.
 
 ## Running the tests
 
-Requires PHP 8.1 or later and Composer.
+Requires PHP 8.2 or later with the `intl`, `mbstring` and `sodium` extensions, and Composer.
 
 ```bash
 composer install
@@ -59,16 +62,17 @@ composer install
 composer test
 ```
 
-`composer test` runs two scripts.
+Four scripts run:
 
-The schema test passes when every file in `examples/valid/` and `examples/signed/` validates, every file in `examples/invalid/` fails, and every invalid file validates once the repair recorded in `expected.json` is applied. The last step proves each invalid example fails for its stated reason and no other.
+| Script | What passes |
+|---|---|
+| `tests/schema.php` | Every example list validates, every invalid example fails and validates once repaired, and buyer.md's schema is taken in unchanged. |
+| `tests/reference.php` | The reference code's handling of barcodes, domains, names and dates. |
+| `tests/signing.php` | The signature beside every example list verifies, and is the signature of the file as it is now. |
+| `tests/conformance.php` | Every fixed test case gives its expected result when run against the reference code. |
 
-The signing test passes when the reference canonicalizer gives the expected form for every case in `tests/jcs-vectors.json`, the signing input of each signed example equals its `.jcs` file byte for byte, and each signature verifies or fails as `examples/signed/expected.json` says.
-
-The validator is [opis/json-schema](https://opis.io/json-schema/), chosen because it supports draft 2020-12 and has no dependencies outside its own project. Any draft 2020-12 validator should give the same results.
-
-Signature checks use PHP's sodium functions. On a PHP build without the sodium extension they come from [paragonie/sodium_compat](https://github.com/paragonie/sodium_compat), which `composer install` brings in as a development dependency. The canonicalizer itself needs neither.
+The validator is [opis/json-schema](https://opis.io/json-schema/), which supports draft 2020-12. Any validator for that draft should agree.
 
 ## License
 
-Not chosen yet. A `LICENSE` file will be added before the first public release.
+The schema, the examples, the test cases and the code are under the MIT license (`LICENSE`). The prose is under CC BY 4.0 (`LICENSE-CC-BY-4.0`). Neither covers the MoralCart name. `NOTICE.md` has the details, and `CONTRIBUTING.md` says how to contribute.

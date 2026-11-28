@@ -1,0 +1,29 @@
+{
+  "$schema": "https://moralcart.com/schema/list/v1.json",
+  "id": "mc:list:01m8bvm4g0nje55q36973thk0k",
+  "type": "reference",
+  "publisher": "moralcart.com/@ownership",
+  "version": "2026-11-26",
+  "title": "Brands owned by Ilmenium Group",
+  "assertions": [
+    {
+      "subject": "mc:brand:pelopium",
+      "predicate": "owned_by",
+      "object": "mc:org:ilmenium-group"
+    }
+  ],
+  "status": "active",
+  "dates": {
+    "created": "2026-11-26",
+    "expires": "2027-11-26"
+  },
+  "compensation": {
+    "received": false
+  },
+  "license": "CC0-1.0",
+  "signature": {
+    "alg": "ed25519",
+    "key": "deU4oXcVI11GjajjNcRWVbuOWWtvzFZz1lKM0Ej4kPU",
+    "sig": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  }
+}

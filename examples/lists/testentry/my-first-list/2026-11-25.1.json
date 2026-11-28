@@ -1,0 +1,25 @@
+{
+  "campaign_version": "0.2",
+  "id": "01m8997dg08byttbz5gjdcc7b6",
+  "name": "My first list",
+  "publisher": {
+    "name": "Testentry",
+    "url": "https://moralcart.com/@testentry"
+  },
+  "version": "2026-11-25.1",
+  "updated": "2026-11-25",
+  "review_by": "2027-02-25",
+  "status": "active",
+  "targets": [
+    {
+      "type": "brand",
+      "name": "Damarium",
+      "action": "avoid",
+      "expires": "2027-02-25"
+    }
+  ],
+  "x_stance": "avoid",
+  "x_expires": "2027-02-25",
+  "x_compensation": { "received": false },
+  "x_license": "CC0-1.0"
+}
