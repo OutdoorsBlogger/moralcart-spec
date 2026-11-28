@@ -16,8 +16,8 @@
             "matches": [
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 1, "action": "block", "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> product entry", "product entry in category 5813", "category targeted"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] } }
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:product:pelopium-chunk-light-tuna", "product category 5813", "category targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -36,7 +36,7 @@
             "resolved": { "brands": ["mc:brand:pelopium"], "products": [] },
             "matches": [
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] } }
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -56,8 +56,8 @@
             "matches": [
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 1, "action": "block", "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> product entry", "product entry in category 5813", "category targeted"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] } }
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:product:pelopium-chunk-light-tuna", "product category 5813", "category targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -130,8 +130,8 @@
           {
             "resolved": { "brands": ["mc:brand:vesbium"], "products": ["mc:product:vesbium-hot-sauce"] },
             "matches": [
-              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["gtin -> mc:brand:vesbium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] } },
-              { "list": "@estotiland-chamber/support-ilmenium", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["gtin -> mc:brand:vesbium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://estotiland-chamber.example/members" } }
+              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["gtin -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "status": "negotiating" },
+              { "list": "@estotiland-chamber/support-ilmenium", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["gtin -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://estotiland-chamber.example/members" } }
             ]
           }
         ]
@@ -225,7 +225,7 @@
           {
             "resolved": { "brands": ["mc:brand:vesbium"], "products": [] },
             "matches": [
-              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:vesbium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] }, "review_passed": true }
+              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "status": "negotiating", "review_passed": true }
             ]
           }
         ]
@@ -259,7 +259,7 @@
             "ref": "line-1",
             "resolved": { "brands": ["mc:brand:vesbium"], "products": [] },
             "matches": [
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:vesbium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } },
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 3, "action": "avoid", "weight": 0.3, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] }, "newer_than_pin": true }
             ]
           },
@@ -287,7 +287,8 @@
       "id": "CHK-017",
       "status": "fixed",
       "title": "A campaign file hosted on the publisher's own site",
-      "note": "Any list address is accepted, not only MoralCart's. This file carries none of MoralCart's x_ fields, so its match has no compensation to repeat.",
+      "applies_to": "local",
+      "note": "Any list address is accepted, not only MoralCart's. This file carries none of MoralCart's x_ fields, so its match has no compensation to repeat. The case holds for a matcher that has the file. Whether the service itself reads a list hosted elsewhere is not decided.",
       "as_of": "2026-11-27",
       "follows": [{ "url": "https://mountweazel.example/lists/atlantis-local-shops.json", "pin": "2026.11.1", "mode": "enforce" }],
       "items": [{ "merchant": "agloe-general.example", "title": "Tin opener" }],
@@ -344,7 +345,7 @@
             "ref": "line-4",
             "resolved": { "brands": ["mc:brand:crodonium"], "products": [] },
             "matches": [
-              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:crodonium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] } }
+              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:crodonium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "status": "negotiating" }
             ]
           }
         ],
@@ -374,7 +375,7 @@
           {
             "resolved": { "brands": ["mc:brand:damarium"], "products": [] },
             "matches": [
-              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:damarium", "brand listed in @ownership/ilmenium-group 2026-12-01", "reference list of the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] }, "newer_than_file": true }
+              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:damarium", "brand listed in @ownership/ilmenium-group 2026-12-01", "reference list of a parent target"], "compensation": { "received": false, "type": [] }, "status": "negotiating", "newer_than_file": true }
             ]
           }
         ]
@@ -394,7 +395,7 @@
             "resolved": { "brands": ["mc:brand:pelopium"], "products": [] },
             "matches": [
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:pelopium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] } }
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -404,30 +405,16 @@
       "id": "CHK-103",
       "status": "proposed",
       "title": "A brand target that carries a name and no registry ID",
-      "basis": "The spec does not say how the service matches a target that has only a name. Here the name is compared, after normalization, with the names of the brand the item resolved to.",
+      "basis": "The spec does not say how the service matches a target that has only a name. Here the name is compared exactly, after normalization, with the names of the brand the item resolved to. This is not title matching. Until 2026-11-28 this case had a second item, on a list hosted elsewhere. That item is now CHK-108.",
       "as_of": "2026-11-27",
-      "follows": [
-        { "url": "https://moralcart.com/@testentry/my-first-list.json", "pin": "2026-11-25.1", "mode": "enforce" },
-        { "url": "https://mountweazel.example/lists/atlantis-local-shops.json", "pin": "2026.11.1", "mode": "enforce" }
-      ],
-      "items": [
-        { "ref": "line-1", "brand": "damarium" },
-        { "ref": "line-2", "gtin": "09521004000182" }
-      ],
+      "follows": [{ "url": "https://moralcart.com/@testentry/my-first-list.json", "pin": "2026-11-25.1", "mode": "enforce" }],
+      "items": [{ "brand": "damarium" }],
       "expect": {
         "items": [
           {
-            "ref": "line-1",
             "resolved": { "brands": ["mc:brand:damarium"], "products": [] },
             "matches": [
               { "list": "@testentry/my-first-list", "version": "2026-11-25.1", "target": 0, "action": "avoid", "path": ["brand name -> mc:brand:damarium", "brand targeted by name"], "compensation": { "received": false, "type": [] } }
-            ]
-          },
-          {
-            "ref": "line-2",
-            "resolved": { "brands": ["mc:brand:idumium"], "products": ["mc:product:idumium-hand-trowel"] },
-            "matches": [
-              { "list": "https://mountweazel.example/lists/atlantis-local-shops.json", "version": "2026.11.1", "target": 1, "action": "prefer", "path": ["gtin -> mc:brand:idumium", "brand targeted by name"] }
             ]
           }
         ]
@@ -479,7 +466,7 @@
             "resolved": { "brands": ["mc:brand:pelopium"], "products": [] },
             "matches": [
               { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] }, "review_passed": true },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] }, "review_passed": true }
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
             ]
           }
         ]
@@ -517,7 +504,217 @@
           {
             "resolved": { "brands": ["mc:brand:vesbium"], "products": [] },
             "matches": [
-              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:vesbium", "brand listed under the parent target Ilmenium Group"], "compensation": { "received": false, "type": [] }, "review_passed": true }
+              { "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "status": "negotiating", "review_passed": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-019",
+      "status": "fixed",
+      "title": "A pinned follower of a list that has since been lifted gets no match",
+      "note": "The service matches against the newest version. The publisher lifted the list in a new version with no targets, and a removal is taken up at once.",
+      "as_of": "2026-12-31",
+      "follows": [{ "url": "https://moralcart.com/@testentry/my-first-list.json", "pin": "2026-11-25.1", "mode": "enforce" }],
+      "items": [{ "brand": "Damarium" }],
+      "expect": {
+        "items": [{ "resolved": { "brands": ["mc:brand:damarium"], "products": [] }, "matches": [] }]
+      }
+    },
+    {
+      "id": "CHK-020",
+      "status": "fixed",
+      "title": "A positive list by owner identity matches like any other list",
+      "as_of": "2027-02-20",
+      "follows": [{ "url": "https://moralcart.com/@estotiland-chamber/estotilander-owned.json", "pin": "2026-11-14.1", "mode": "enforce" }],
+      "items": [{ "brand": "Idumium" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:idumium"], "products": [] },
+            "matches": [
+              { "list": "@estotiland-chamber/estotilander-owned", "version": "2026-11-14.1", "target": 0, "action": "prefer", "weight": 0.5, "path": ["brand name -> mc:brand:idumium", "brand targeted directly"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://estotiland-chamber.example/members" } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-108",
+      "status": "proposed",
+      "title": "A brand target by name, on a list hosted on the publisher's own site",
+      "applies_to": "local",
+      "basis": "As CHK-103, for a campaign file that MoralCart does not host. The case holds for a matcher that has the file. Whether the service itself reads a list hosted elsewhere is not decided.",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://mountweazel.example/lists/atlantis-local-shops.json", "pin": "2026.11.1", "mode": "enforce" }],
+      "items": [{ "gtin": "09521004000182" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:idumium"], "products": ["mc:product:idumium-hand-trowel"] },
+            "matches": [
+              { "list": "https://mountweazel.example/lists/atlantis-local-shops.json", "version": "2026.11.1", "target": 1, "action": "prefer", "path": ["gtin -> mc:brand:idumium", "brand targeted by name"] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-109",
+      "status": "proposed",
+      "title": "A target marked resolved is left out, and the rest of its list still matches",
+      "basis": "The spec defines the statuses as buyer.md does and gives no rule for the service. buyer.md says a resolved or lifted target is not enforced, and that a target's own status wins over the list's. Here the service leaves such a target out. The item is a subscription with no barcode. Its own target is resolved, and the company that owns the brand is still on the list, in a target the pinned version did not have.",
+      "as_of": "2027-01-20",
+      "follows": [{ "url": "https://moralcart.com/@esquivalience/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
+      "items": [{ "ids": [{ "authority": "ostranium.example", "id": "care-plan-annual" }] }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:ostranium"], "products": ["mc:product:ostranium-care-plan"] },
+            "matches": [
+              { "list": "@esquivalience/repairable-electronics", "version": "2027-01-15.1", "target": 4, "action": "avoid", "weight": 0.2, "path": ["product id -> mc:brand:ostranium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "newer_than_pin": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-110",
+      "status": "proposed",
+      "title": "A category target covers the categories under it",
+      "basis": "The spec says 'category from product record' and does not say whether a category target covers the categories below it. This case reads it as yes: a list that names headphones and headsets means every kind of them. The product's own category is 543626, which sits under the targeted 505771. A matcher that reads it the other way returns the other two matches and not the one on target 3.",
+      "as_of": "2027-01-20",
+      "follows": [{ "url": "https://moralcart.com/@esquivalience/repairable-electronics.json", "pin": "2027-01-15.1", "mode": "enforce" }],
+      "items": [{ "gtin": "09521005000174" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:ostranium"], "products": ["mc:product:ostranium-wireless-earbuds"] },
+            "matches": [
+              { "list": "@esquivalience/repairable-electronics", "version": "2027-01-15.1", "target": 0, "action": "avoid", "weight": 0.6, "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@esquivalience/repairable-electronics", "version": "2027-01-15.1", "target": 3, "action": "avoid", "weight": 0.2, "path": ["gtin -> mc:product:ostranium-wireless-earbuds", "product category 543626", "category under a targeted category 505771"], "compensation": { "received": false, "type": [] } },
+              { "list": "@esquivalience/repairable-electronics", "version": "2027-01-15.1", "target": 4, "action": "avoid", "weight": 0.2, "path": ["gtin -> mc:brand:ostranium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-111",
+      "status": "proposed",
+      "title": "A part number listed on a product target",
+      "basis": "The spec has not decided where a part number goes in a list file. Here it sits in the target's ids under the maker's own domain, which buyer.md 0.2 already allows. It matches an item of that maker that carries the same number, compared without regard to case. The target lists no barcode and no registry ID, so the part number is the only way to it.",
+      "as_of": "2026-11-27",
+      "follows": [{ "url": "https://moralcart.com/@phantomnation/things-that-last.json", "pin": "2026-11-24.1", "mode": "enforce" }],
+      "items": [{ "brand": "Idumium", "mpn": "idumium-0001" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:idumium"], "products": ["mc:product:idumium-hand-trowel"] },
+            "matches": [
+              { "list": "@phantomnation/things-that-last", "version": "2026-11-24.1", "target": 0, "action": "prefer", "weight": 0.7, "path": ["brand name -> mc:brand:idumium", "part number listed on a product target"], "compensation": { "received": false, "type": [] } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-112",
+      "status": "proposed",
+      "title": "The store's domain is one a parent target lists",
+      "basis": "The spec says a parent target is matched through the brands and domains it lists. Here a store at one of those domains matches the target, whatever it sells.",
+      "as_of": "2027-01-20",
+      "follows": [{ "url": "https://moralcart.com/@esquivalience/repairable-electronics.json", "pin": "2027-01-15.1", "mode": "enforce" }],
+      "items": [{ "merchant": "praedicium.example", "title": "Refurbished earbuds" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": [], "products": [] },
+            "matches": [
+              { "list": "@esquivalience/repairable-electronics", "version": "2027-01-15.1", "target": 4, "action": "avoid", "weight": 0.2, "path": ["domain listed on a parent target"], "compensation": { "received": false, "type": [] } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-113",
+      "status": "proposed",
+      "title": "A withdrawn list matches nothing",
+      "basis": "The spec says a withdrawn version keeps its place in the record and is no longer served. It does not say what check does with it. Here it matches nothing from the day it was withdrawn. CHK-020 is the same follow and item ten days earlier.",
+      "as_of": "2027-03-02",
+      "follows": [{ "url": "https://moralcart.com/@estotiland-chamber/estotilander-owned.json", "pin": "2026-11-14.1", "mode": "enforce" }],
+      "items": [{ "brand": "Idumium" }],
+      "expect": {
+        "items": [{ "resolved": { "brands": ["mc:brand:idumium"], "products": [] }, "matches": [] }]
+      }
+    },
+    {
+      "id": "CHK-114",
+      "status": "proposed",
+      "title": "The newest version was withdrawn: the newest one still served is used",
+      "basis": "As CHK-113, for one version of a list and not the whole list. The version of 2026-12-10 was withdrawn on 2027-08-01, so the version of 2026-11-22 is the newest still served. Its review date has passed and its end date has not.",
+      "as_of": "2027-08-05",
+      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-12-10.1", "mode": "enforce" }],
+      "items": [{ "brand": "Pelopium", "merchant": "argleton-market.example" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:pelopium"], "products": [] },
+            "matches": [
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] }, "review_passed": true },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-115",
+      "status": "proposed",
+      "title": "A follow of a publisher's profile",
+      "basis": "The spec says a follow of a profile stands for a follow of each of its lists. The form of the entry, { profile }, is the Application's proposal. Here each campaign list of the publisher is matched, and nothing is marked, because an entry with no pin has nothing to compare with.",
+      "as_of": "2026-11-27",
+      "follows": [{ "profile": "@estotiland-chamber", "mode": "advise" }],
+      "items": [
+        { "ref": "line-1", "brand": "Vesbium" },
+        { "ref": "line-2", "brand": "Ptene" }
+      ],
+      "expect": {
+        "items": [
+          {
+            "ref": "line-1",
+            "resolved": { "brands": ["mc:brand:vesbium"], "products": [] },
+            "matches": [
+              { "list": "@estotiland-chamber/support-ilmenium", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["brand name -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://estotiland-chamber.example/members" } }
+            ]
+          },
+          {
+            "ref": "line-2",
+            "resolved": { "brands": ["mc:brand:ptene"], "products": [] },
+            "matches": [
+              { "list": "@estotiland-chamber/estotilander-owned", "version": "2026-11-14.1", "target": 1, "action": "prefer", "weight": 0.5, "path": ["brand name -> mc:brand:ptene", "brand targeted directly"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://estotiland-chamber.example/members" } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CHK-116",
+      "status": "proposed",
+      "title": "An account's handle: its public follows, one of which follows the newest version",
+      "basis": "The spec says an account handle expands to that account's public follows, and that for a follow of the newest version the mark compares with the version recorded when the follow was made. The form of the entry, { account }, is the Application's proposal. This account follows one list at its newest version, recorded at 2026-11-22.1, so what the list added since is marked. Its private follow of a third list is left out: that list names this brand and gives no match here.",
+      "as_of": "2026-12-15",
+      "follows": [{ "account": "@mountweazel" }],
+      "items": [{ "brand": "Vesbium", "merchant": "argleton-market.example" }],
+      "expect": {
+        "items": [
+          {
+            "resolved": { "brands": ["mc:brand:vesbium"], "products": [] },
+            "matches": [
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 3, "action": "avoid", "weight": 0.3, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] }, "newer_than_pin": true }
             ]
           }
         ]

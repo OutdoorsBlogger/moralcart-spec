@@ -113,7 +113,7 @@ $matcher = new Matcher($registry, Library::load("$folder/library.json", $folder)
 $follows = [(object) ['url' => 'https://moralcart.com/@testentry/my-first-list.json', 'pin' => '2026-11-25.1', 'mode' => 'enforce']];
 $result = $matcher->check([(object) ['gtin' => '09521001000116'], (object) ['gtin' => '09521004000182']], $follows, '2026-11-27');
 $report->same(
-    ['gtin -> product entry', 'product entry in category 5813', 'category 422 is above it', 'category targeted'],
+    ['gtin -> mc:product:pelopium-chunk-light-tuna', 'product category 5813', 'category under a targeted category 422'],
     $result['items'][0]['matches'][0]['path'] ?? null,
     'a product matches a category target two levels above its own category'
 );

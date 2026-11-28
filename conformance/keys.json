@@ -78,6 +78,15 @@
           "status": "current"
         }
       ]
+    },
+    "phantomnation": {
+      "keys": [
+        {
+          "public": "hUN77nbdZE3XeVggB3p3h1FDuH3BQBBGI8jP1DS8g_0",
+          "seed_hex": "1e8623d67fa7daf3b764d10e4e55d319e00c4f53c9ecd064e228f8298cc4df02",
+          "status": "current"
+        }
+      ]
     }
   }
 }

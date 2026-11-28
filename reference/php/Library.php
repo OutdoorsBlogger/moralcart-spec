@@ -15,7 +15,7 @@ use stdClass;
  */
 final class Library
 {
-    /** @var array<string, array{list: string, versions: list<array{version: string, published: string, file: string}>}> */
+    /** @var array<string, array{list: string, kind: string, versions: list<array{version: string, published: string, file: string, withdrawn?: string}>}> */
     private array $lists = [];
     /** @var array<string, stdClass> */
     private array $loaded = [];
@@ -30,7 +30,7 @@ final class Library
         $index = json_decode(file_get_contents($indexFile), true, 512, JSON_THROW_ON_ERROR);
         foreach ($index['lists'] as $entry) {
             usort($entry['versions'], static fn(array $a, array $b): int => [$a['published'], $a['version']] <=> [$b['published'], $b['version']]);
-            $library->lists[$entry['url']] = ['list' => $entry['list'], 'versions' => $entry['versions']];
+            $library->lists[$entry['url']] = ['list' => $entry['list'], 'kind' => $entry['kind'] ?? 'campaign', 'versions' => $entry['versions']];
         }
         return $library;
     }
@@ -42,7 +42,8 @@ final class Library
     }
 
     /**
-     * The newest version published on or before a day.
+     * The newest version published on or before a day and still served on it. A version
+     * that was withdrawn keeps its place in the record and is no longer served.
      *
      * @return ?array{version: string, published: string, data: stdClass}
      */
@@ -50,7 +51,7 @@ final class Library
     {
         $found = null;
         foreach ($this->lists[$url]['versions'] ?? [] as $version) {
-            if ($version['published'] <= $asOf) {
+            if ($version['published'] <= $asOf && !self::withdrawn($version, $asOf)) {
                 $found = $version;
             }
         }
@@ -58,7 +59,7 @@ final class Library
     }
 
     /**
-     * Every version published on or before a day, oldest first.
+     * Every version published on or before a day and still served on it, oldest first.
      *
      * @return list<array{version: string, published: string, data: stdClass}>
      */
@@ -66,17 +67,30 @@ final class Library
     {
         $found = [];
         foreach ($this->lists[$url]['versions'] ?? [] as $version) {
-            if ($version['published'] <= $asOf) {
+            if ($version['published'] <= $asOf && !self::withdrawn($version, $asOf)) {
                 $found[] = $this->open($version);
             }
         }
         return $found;
     }
 
-    /** @return list<string> the addresses of every list whose label starts with "@handle/" */
-    public function listsOf(string $handle): array
+    /**
+     * The addresses of a publisher's lists: every list whose label starts with "@handle/".
+     *
+     * @param ?string $kind "campaign" or "reference" to have only that kind
+     * @return list<string>
+     */
+    public function listsOf(string $handle, ?string $kind = null): array
     {
-        return array_keys(array_filter($this->lists, static fn(array $entry): bool => str_starts_with($entry['list'], "@$handle/")));
+        return array_keys(array_filter(
+            $this->lists,
+            static fn(array $entry): bool => str_starts_with($entry['list'], "@$handle/") && ($kind === null || $entry['kind'] === $kind)
+        ));
+    }
+
+    private static function withdrawn(array $version, string $asOf): bool
+    {
+        return isset($version['withdrawn']) && $version['withdrawn'] <= $asOf;
     }
 
     /** @return ?array{version: string, published: string, data: stdClass} */

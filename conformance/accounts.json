@@ -1,5 +1,5 @@
 {
-  "note": "Stored follows and co-signs for the counting cases. Accounts are numbers and have no names, because the counts are about how many, split by how each account is verified. A silent follow is not here: it lives in the buyer's own file and reaches no host. 'private' is a counted follow that is not shown on a profile. 'public' is shown.",
+  "note": "Stored follows and co-signs. The numbered accounts are for the counting cases. 'by_handle' holds the stored follows of one named account, for a check that follows an account by its handle: such a request sees the public follows only. Accounts are numbers and have no names, because the counts are about how many, split by how each account is verified. A silent follow is not here: it lives in the buyer's own file and reaches no host. 'private' is a counted follow that is not shown on a profile. 'public' is shown.",
   "accounts": [
     { "id": 101, "type": "human", "level": "email" },
     { "id": 102, "type": "human", "level": "email" },
@@ -51,5 +51,12 @@
   "cosigns": [
     { "account": 110, "list": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json" },
     { "account": 120, "list": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json" }
-  ]
+  ],
+  "by_handle": {
+    "mountweazel": [
+      { "target": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "mode": "enforce", "visibility": "public", "follow_latest": true, "version_at_follow": "2026-11-22.1" },
+      { "target": "https://moralcart.com/@abacot/support-certified-tuna.json", "mode": "enforce", "visibility": "public", "follow_latest": false, "pin": "2026-11-05.1" },
+      { "target": "https://moralcart.com/@buss-island-workers/avoid-ilmenium.json", "mode": "advise", "visibility": "private", "follow_latest": false, "pin": "2026-11-10.1" }
+    ]
+  }
 }

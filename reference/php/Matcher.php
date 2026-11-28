@@ -16,23 +16,35 @@ use stdClass;
  * Matching here is exact: a domain, a GTIN, a part number, a product ID, a brand name
  * after normalization. It scores no near match and judges no title.
  *
- * This is a reference for the fixed test cases in conformance/, written to be read. It is
- * not the service's code.
+ * This is a local matcher: it holds every list file it is asked about, wherever the list
+ * is hosted. It is a reference for the fixed test cases in conformance/, written to be
+ * read. It is not the service's code.
+ *
+ * Every step of a path is one of the fixed phrases listed in docs/check.md. A step may
+ * carry a registry ID, a category ID or a list with its version. It never repeats words a
+ * publisher wrote, such as a target's name: a match says which target it means by the
+ * target's place in the file.
  */
 final class Matcher
 {
-    public function __construct(private Registry $registry, private Library $library)
+    /**
+     * @param array<string, list<array<string, mixed>>> $storedFollows the stored follows of
+     *     accounts, by handle, for a follow written as { account: "@handle" }
+     */
+    public function __construct(private Registry $registry, private Library $library, private array $storedFollows = [])
     {
     }
 
     /**
      * @param list<stdClass> $items
-     * @param list<stdClass> $follows entries as a buyer.md writes them: { url, pin, mode }
+     * @param list<stdClass> $follows a list as a buyer.md writes it, { url, pin, mode }, or
+     *     one of two forms of the service's own: { profile: "@handle" } and { account: "@handle" }
      * @param string $asOf the day the check runs, YYYY-MM-DD
      * @return array{items: list<array<string, mixed>>, summary: array<string, mixed>}
      */
     public function check(array $items, array $follows, string $asOf): array
     {
+        $follows = $this->expand($follows);
         $results = [];
         foreach ($items as $item) {
             $facts = $this->resolve($item);
@@ -55,9 +67,44 @@ final class Matcher
     }
 
     /**
+     * Turns the service's own two forms of follow into plain list entries.
+     *
+     * @param list<stdClass> $follows
+     * @return list<stdClass> each with url, and mode and pin where known
+     */
+    private function expand(array $follows): array
+    {
+        $entries = [];
+        foreach ($follows as $follow) {
+            if (isset($follow->profile)) {
+                // A follow of a profile stands for a follow of each of its campaign lists.
+                foreach ($this->library->listsOf(ltrim($follow->profile, '@'), 'campaign') as $url) {
+                    $entries[] = (object) ['url' => $url, 'mode' => $follow->mode ?? 'advise'];
+                }
+            } elseif (isset($follow->account)) {
+                // An account's handle stands for its public follows. Private ones are left
+                // out: they are used only when the request is made as that account.
+                foreach ($this->storedFollows[ltrim($follow->account, '@')] ?? [] as $stored) {
+                    if ($stored['visibility'] !== 'public') {
+                        continue;
+                    }
+                    $entry = ['url' => $stored['target'], 'mode' => $stored['mode']];
+                    // A follow of the newest version has no pin. The version recorded when
+                    // the follow was made stands in for one, so that an addition can be told.
+                    $pin = $stored['pin'] ?? $stored['version_at_follow'] ?? null;
+                    $entries[] = (object) ($pin === null ? $entry : $entry + ['pin' => $pin]);
+                }
+            } else {
+                $entries[] = $follow;
+            }
+        }
+        return $entries;
+    }
+
+    /**
      * What the identifiers on an item lead to.
      *
-     * @return array{domain: ?string, gtin: ?string, ids: list<string>, brandText: ?string,
+     * @return array{domain: ?string, gtin: ?string, ids: list<string>, mpn: ?string, brandText: ?string, named: list<string>,
      *     brands: array<string, string>, products: array<string, string>, categories: array<string, array{string, string, int}>}
      *     brands and products map a slug to the identifier that led to it
      */
@@ -67,7 +114,9 @@ final class Matcher
             'domain' => isset($item->merchant) ? Domain::registrable($item->merchant) : null,
             'gtin' => isset($item->gtin) ? Gtin::normalize($item->gtin) : null,
             'ids' => [],
+            'mpn' => isset($item->mpn) ? mb_strtolower($item->mpn, 'UTF-8') : null,
             'brandText' => null,
+            'named' => [],
             'brands' => [],
             'products' => [],
             'categories' => [],
@@ -101,6 +150,7 @@ final class Matcher
         if (isset($item->brand) && NameNormalizer::normalize($item->brand) !== '') {
             $facts['brandText'] = NameNormalizer::normalize($item->brand);
             $named = $this->registry->brandsNamed($item->brand);
+            $facts['named'] = $named;
         }
 
         // A part number, within the brands the item names.
@@ -121,10 +171,11 @@ final class Matcher
             $facts['brands'][$brand] ??= 'brand name';
         }
 
-        // The store is a brand's own site.
-        if ($facts['domain'] !== null) {
+        // The store is a brand's own site. A last step only: a brand's shop may sell other
+        // makers' goods, so a brand or a product code on the item wins over the domain.
+        if ($facts['brands'] === [] && $facts['domain'] !== null) {
             foreach ($this->registry->brandsAtDomain($facts['domain']) as $brand) {
-                $facts['brands'][$brand] ??= 'merchant domain';
+                $facts['brands'][$brand] = 'merchant domain';
             }
         }
         return $facts;
@@ -137,6 +188,7 @@ final class Matcher
         if (($follow->mode ?? 'advise') === 'watch') {
             return [];
         }
+        // The newest version still served. A withdrawn version is not.
         $current = $this->library->newest($follow->url, $asOf);
         if ($current === null) {
             return [];
@@ -167,6 +219,11 @@ final class Matcher
             if (isset($target->expires) && $asOf > $target->expires) {
                 continue;
             }
+            // A target's own status wins over the list's. Resolved and lifted are not matched.
+            $status = $target->status ?? $list->status ?? 'active';
+            if ($status === 'resolved' || $status === 'lifted') {
+                continue;
+            }
             $found = $this->matchTarget($target, $facts, $asOf);
             if ($found === null) {
                 continue;
@@ -183,6 +240,9 @@ final class Matcher
             $match['path'] = $found['path'];
             if (isset($list->x_compensation)) {
                 $match['compensation'] = self::compensation($list->x_compensation);
+            }
+            if ($status === 'negotiating') {
+                $match['status'] = 'negotiating';
             }
             if ($pinned !== null && !isset($pinned[self::targetKey($target)])) {
                 $match['newer_than_pin'] = true;
@@ -226,7 +286,7 @@ final class Matcher
         return self::listsDomain($ids, $facts) ? ['merchant domain listed on a vendor target'] : null;
     }
 
-    /** Step 2: a GTIN or a product ID against product targets. */
+    /** Step 2: a GTIN, a part number or a product ID against product targets. */
     private function product(stdClass $ids, array $facts): ?array
     {
         if ($facts['gtin'] !== null) {
@@ -239,6 +299,21 @@ final class Matcher
         foreach ($ids->ids ?? [] as $id) {
             if ($id->authority !== 'moralcart.com' && in_array($id->authority . ' ' . $id->id, $facts['ids'], true)) {
                 return ['product id listed on a product target'];
+            }
+        }
+        // A maker's part number is listed under the maker's own domain. It matches an item
+        // of that maker that carries the same number.
+        if ($facts['mpn'] !== null) {
+            foreach ($ids->ids ?? [] as $id) {
+                if (mb_strtolower($id->id, 'UTF-8') !== $facts['mpn']) {
+                    continue;
+                }
+                foreach ($facts['brands'] as $brand => $route) {
+                    if (in_array(Domain::registrable($id->authority), $this->registry->domainsOf($brand), true)) {
+                        $route = in_array($brand, $facts['named'], true) ? 'brand name' : $route;
+                        return [$route . ' -> mc:brand:' . $brand, 'part number listed on a product target'];
+                    }
+                }
             }
         }
         foreach ($ids->ids ?? [] as $id) {
@@ -266,7 +341,7 @@ final class Matcher
                 return [$facts['brands'][$brand] . ' -> mc:brand:' . $brand, 'brand targeted directly'];
             }
         }
-        // A target with no registry ID is matched by its name.
+        // A target with no registry ID is matched by its name, exactly, after the name steps.
         if ($registryIds === []) {
             $name = NameNormalizer::normalize($target->name);
             foreach ($facts['brands'] as $brand => $route) {
@@ -275,12 +350,8 @@ final class Matcher
                 }
             }
             if ($name !== '' && $name === $facts['brandText']) {
-                return ['brand name is the name of a brand target'];
+                return ['brand targeted by name'];
             }
-        }
-        // The store is the brand's own.
-        if (self::listsDomain($ids, $facts)) {
-            return ['merchant domain listed on a brand target'];
         }
         return null;
     }
@@ -293,13 +364,11 @@ final class Matcher
                 continue;
             }
             [$route, $product, $depth] = $facts['categories'][$entry->id];
-            $own = $this->registry->categoriesOf($product)[0];
-            $path = ["$route -> product entry", "product entry in category $own"];
-            if ($depth > 0) {
-                $path[] = "category {$entry->id} is above it";
-            }
-            $path[] = 'category targeted';
-            return $path;
+            return [
+                "$route -> mc:product:$product",
+                'product category ' . $this->registry->categoriesOf($product)[0],
+                $depth === 0 ? 'category targeted directly' : "category under a targeted category {$entry->id}",
+            ];
         }
         return null;
     }
@@ -321,21 +390,21 @@ final class Matcher
                 continue;
             }
             if (array_intersect($this->registry->namesOf($brand), $listed) !== []) {
-                return ['path' => [$route . ' -> mc:brand:' . $brand, 'brand listed under the parent target ' . $target->name], 'newerThanFile' => false];
+                return ['path' => [$route . ' -> mc:brand:' . $brand, 'brand listed on a parent target'], 'newerThanFile' => false];
             }
         }
         if ($facts['brands'] === [] && $facts['brandText'] !== null && in_array($facts['brandText'], $listed, true)) {
-            return ['path' => ['brand name listed under the parent target ' . $target->name], 'newerThanFile' => false];
+            return ['path' => ['brand listed on a parent target'], 'newerThanFile' => false];
         }
         if (self::listsDomain($ids, $facts)) {
-            return ['path' => ['merchant domain listed under the parent target ' . $target->name], 'newerThanFile' => false];
+            return ['path' => ['domain listed on a parent target'], 'newerThanFile' => false];
         }
         // The reference list has gained this brand since the campaign was published.
         if ($live !== null) {
             foreach ($facts['brands'] as $brand => $route) {
                 if (in_array($brand, $live['added'], true)) {
                     return [
-                        'path' => [$route . ' -> mc:brand:' . $brand, 'brand listed in ' . $live['label'], 'reference list of the parent target ' . $target->name],
+                        'path' => [$route . ' -> mc:brand:' . $brand, 'brand listed in ' . $live['label'], 'reference list of a parent target'],
                         'newerThanFile' => true,
                     ];
                 }

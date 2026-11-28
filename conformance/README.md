@@ -49,14 +49,15 @@ An ID is never reused. A case that turns out wrong is withdrawn and its number r
 ```
 
 - `as_of` is the day the check runs. A list's newest version is the newest one published on or before that day (`library.json`), and expiry is judged against it.
-- `follows` are entries as a buyer.md writes them.
+- `follows` are entries as a buyer.md writes them. Two more forms are proposed for the service: `{ "profile": "@handle" }` for every campaign list of a publisher, and `{ "account": "@handle" }` for an account's public follows, which are in `accounts.json` under `by_handle`.
+- `applies_to`, when it says `local`, marks a case that holds for a matcher that has the list file, such as an agent or an extension. It follows a list that MoralCart does not host, and whether the service reads such a list is not decided. A case without it holds for both.
 - `items` are items as `docs/check.md` describes them.
 - `expect.items` has one entry for each item, in the same order.
 - `expect.summary`, when present, is the cart summary.
 
 In an expected item:
 
-- `resolved.brands` and `resolved.products` are the registry IDs the item's identifiers lead to. They are lists, because a name can belong to more than one brand. No case fixes a confidence number.
+- `resolved.brands` and `resolved.products` are the registry IDs the item's identifiers lead to. They are lists, because a name can belong to more than one brand. A service may return each entry as an object with an `id` and a confidence: compare the IDs. No case fixes a confidence number.
 - `matches` is a set. Its order means nothing, and a result is right when it holds the same matches in any order.
 
 In an expected match:
@@ -66,8 +67,9 @@ In an expected match:
 | `list`, `version`, `action`, `weight` | Yes. `weight` is absent when the target has none. |
 | `compensation` | Yes: `received` and `type`, and `disclosure_url` when the list gives one. Absent when the list carries no disclosure, as a file hosted elsewhere may not. |
 | `newer_than_pin`, `newer_than_file`, `review_passed` | Yes, by meaning. Absent means false. The names are this repository's until the service settles its own. |
+| `status` | Yes. Present as `negotiating` when that is the status of the target, or of its list where the target has none. Absent otherwise. |
 | `target` | The index of the target in the list file. It is there for a matcher that works from the file, and for people. The service's response does not have to carry it. |
-| `path` | The steps from the item to the target. The spec shows four paths, in its `check` example, and the wording of the rest is proposed here. Compare paths if you adopt the wording. The number of matches and everything above does not depend on it. |
+| `path` | The steps from the item to the target, each a fixed phrase from the list in `docs/check.md`. The wording is proposed and is being settled with the service. Compare paths if you adopt it. The number of matches and everything above does not depend on it. |
 
 Two more things every result must satisfy, whatever the case:
 
@@ -105,6 +107,18 @@ The MoralCart spec gives each of these calls a line or two and no response shape
 | `product_aliases.ndjson` | `product`, `alias`, `normalized`. |
 | `product_identifiers.ndjson` | `product`, `type` (`gtin`, `part_number`, `upid` or `other`), `authority`, `value`, `label`. A variant is a row here: one size, one color. |
 | `categories.ndjson` | `id`, `parent_id`. IDs of the Google Product Taxonomy, without its names. |
+
+## Changes to cases
+
+An ID keeps its meaning. When a case has to change, it is written down here.
+
+| Day | Case | What changed |
+|---|---|---|
+| 2026-11-28 | CHK-103 | Its second item, on a list hosted elsewhere, moved to the new case CHK-108. |
+| 2026-11-28 | CHK-017 | Marked `"applies_to": "local"`. Its expected result did not change. |
+| 2026-11-28 | CHK-008, CHK-013, CHK-018, CHK-101, CHK-107 | Each match from a list whose status is `negotiating` now carries `"status": "negotiating"`. |
+| 2026-11-28 | CHK-102 | The same result, read more narrowly: the store's domain leads to a brand only when the item names no brand and no product code that resolves. |
+| 2026-11-28 | Paths | The steps follow one list of fixed phrases, in `docs/check.md`. |
 
 ## Running them here
 

@@ -24,6 +24,8 @@ final class Registry
     private array $namesByBrand = [];
     /** @var array<string, list<string>> registrable domain => brand slugs */
     private array $brandsByDomain = [];
+    /** @var array<string, list<string>> brand slug => registrable domains */
+    private array $domainsByBrand = [];
     /** @var array<string, array{brand: string, category: ?string, name: string}> product slug => entry */
     private array $products = [];
     /** @var array<string, list<string>> "type|authority|value" => product slugs */
@@ -46,6 +48,7 @@ final class Registry
         foreach (self::rows("$folder/brand_identifiers.ndjson") as $row) {
             if ($row['type'] === 'domain') {
                 $registry->brandsByDomain[$row['value']][] = $row['brand'];
+                $registry->domainsByBrand[$row['brand']][] = $row['value'];
             }
         }
         foreach (self::rows("$folder/products.ndjson") as $row) {
@@ -87,6 +90,12 @@ final class Registry
     public function brandsAtDomain(string $domain): array
     {
         return $this->brandsByDomain[$domain] ?? [];
+    }
+
+    /** @return list<string> the registrable domains of a brand's own sites */
+    public function domainsOf(string $brand): array
+    {
+        return $this->domainsByBrand[$brand] ?? [];
     }
 
     /** @return list<string> every normalized name of a brand */

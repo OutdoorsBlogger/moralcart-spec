@@ -98,7 +98,7 @@ Matching today is exact. Judging whether a title names a product is left to the 
       "version": "2026-11-22.1",
       "action": "avoid",
       "weight": 0.7,
-      "path": ["gtin -> product entry", "product entry in category 5813", "category targeted"],
+      "path": ["gtin -> mc:product:pelopium-chunk-light-tuna", "product category 5813", "category targeted directly"],
       "evidence_link_pct": 25,
       "publisher_tier": "verified_org",
       "compensation": { "received": false, "type": [] }
@@ -108,7 +108,7 @@ Matching today is exact. Judging whether a title names a product is left to the 
       "version": "2026-11-22.1",
       "action": "avoid",
       "weight": 0.7,
-      "path": ["gtin -> mc:brand:pelopium", "brand listed under the parent target Ilmenium Group"],
+      "path": ["gtin -> mc:brand:pelopium", "brand listed on a parent target"],
       "evidence_link_pct": 25,
       "publisher_tier": "verified_org",
       "compensation": { "received": false, "type": [] }
@@ -119,11 +119,14 @@ Matching today is exact. Judging whether a title names a product is left to the 
 
 All four targets of the example list match this barcode, so four matches come back. This is case CHK-001 in `conformance/check.json`.
 
+The cases give `resolved` as two lists of IDs, `brands` and `products`, because a name can belong to more than one brand. The single brand shown above is the MoralCart spec's own example.
+
 | In a match | Meaning |
 |---|---|
 | `list`, `version` | The list and the version that was matched. |
 | `action`, `weight` | The action and weight of the target that matched. They are the publisher's words, passed on. |
-| `path` | The steps from the item to the target, in order. |
+| `path` | The steps from the item to the target, in order. See "The steps of a path" below. |
+| `target` | Proposed: the place of the target in the version's file, counted from 0. A path repeats no word a publisher wrote, so this is how an agent finds the target's name and reasons. |
 | `compensation` | The list's own disclosure, repeated in every match so that an agent can show it beside the recommendation. |
 | `evidence_link_pct` | The percent of the list's targets that carry a source link of their own. It counts links and says nothing about what they prove. |
 | `publisher_tier` | How the publisher's account is verified. |
@@ -135,12 +138,60 @@ A match can also carry a mark. The names of these marks are proposed and not set
 | `newer_than_pin` | The service matches against the newest version of a list. When the caller's pinned version does not hold this target, the match is marked, and the agent decides. buyer.md's rule is to take up a removal at once and to treat an addition as advice until the owner pins again. |
 | `newer_than_file` | The match comes from a newer version of a reference list than the one the campaign's targets were written out from, so the published file does not contain it. |
 | `review_passed` | The list's `review_by` has passed and its end date has not. |
+| `status` | Present, as `negotiating`, when the publisher is in talks with the target. The match still comes back, and the agent decides. |
 
-After its end date a list matches nothing.
+What does not come back at all:
+
+- anything from a list after its end date. The end date itself is the last day it matches.
+- a target after its own `expires`.
+- a target whose status is `resolved` or `lifted`. A target's own status wins over its list's.
+- anything from a version that was withdrawn. The newest version still served is used.
+
+## The steps of a path
+
+A path is a list of steps, from what the caller sent to the target that matched. Each step is one of the fixed phrases below. A step may carry one registry ID, one category ID, or one list with its version. It repeats no word a publisher wrote, such as a target's name: what a publisher said and what MoralCart worked out stay apart.
+
+The wording is proposed. It is being settled between this repository and the service, and until it is, compare paths only if you adopt it. The MoralCart spec's own example words two of these steps differently.
+
+How the item was resolved:
+
+| Step | When |
+|---|---|
+| `gtin -> mc:product:<slug>` | The barcode belongs to a product entry. |
+| `gtin -> mc:brand:<slug>` | The barcode leads to a brand, through its product entry. |
+| `part number -> mc:product:<slug>` | The part number, within the brand the item names. |
+| `product id -> mc:product:<slug>` | An ID in the item's `ids`. |
+| `part number -> mc:brand:<slug>`, `product id -> mc:brand:<slug>` | As for a barcode: the brand of the product entry that was reached. |
+| `brand name -> mc:brand:<slug>` | The item's brand, after the name steps. |
+| `brand id -> mc:brand:<slug>` | The item named the brand by its MoralCart ID. |
+| `merchant domain -> mc:brand:<slug>` | The store is the brand's own site. |
+| `product category <id>` | The category of the product entry. |
+| `brand listed in <list> <version>` | The brand is in the newest version of a reference list. |
+
+How the target holds it:
+
+| Step | Target |
+|---|---|
+| `gtin listed on a product target` | product |
+| `part number listed on a product target` | product |
+| `product id listed on a product target` | product |
+| `product targeted by its registry id` | product |
+| `brand targeted directly` | brand, by its registry ID |
+| `brand targeted by name` | brand, with a name and no ID |
+| `brand listed on a parent target` | parent |
+| `domain listed on a parent target` | parent |
+| `merchant domain listed on a vendor target` | vendor |
+| `category targeted directly` | category, the product's own |
+| `category under a targeted category <id>` | category, one above the product's own |
+| `reference list of a parent target` | parent, for a brand its reference list gained later |
 
 ## What `follows` holds
 
-The lists to check against. An agent that holds a buyer.md sends the entries of its `campaigns:` list as they are: `url`, `pin` and `mode`. A list address can be anywhere on the web. A follow in `watch` mode is left out of matching.
+The lists to check against. An agent that holds a buyer.md sends the entries of its `campaigns:` list as they are: `url`, `pin` and `mode`. A follow in `watch` mode is left out of matching.
+
+Two more forms are proposed for the service, which buyer.md does not have. `{ "profile": "@handle" }` stands for every campaign list of that publisher. `{ "account": "@handle" }` stands for that account's public follows.
+
+A list address can be anywhere on the web, and a matcher that holds the file matches it like any other. Whether the service itself reads a list it does not host is not decided. The test cases that depend on it say `"applies_to": "local"`.
 
 ## The cart summary
 
@@ -174,14 +225,16 @@ A match is MoralCart's own statement that an item and a target meet, and it can 
 
 The reference matcher does these, and the test cases that rest on them are marked `proposed`:
 
-- An item bought at a brand's own domain resolves to that brand.
+- An item bought at a brand's own domain resolves to that brand. This is a last step: it applies only when the item names no brand and carries no product code that resolves, because a brand's own shop may sell other makers' goods.
 - A brand target that carries only a name is matched by that name.
-- A target past its own `expires` is left out while the rest of its list still matches.
+- A target past its own `expires` is left out while the rest of its list still matches. So is a target whose status is `resolved` or `lifted`, and so is everything from a withdrawn version.
 - A brand that a reference list gains after a campaign was published matches the `parent` target written out from that reference list.
 - A part number is looked up within the brands the item names, since a part number means something only next to its maker. Part numbers are compared without regard to case.
-- A category target covers the categories under it.
+- A list file has no place for a part number yet. Until it has, a target lists one in `ids` under the maker's own domain, such as `{ "authority": "idumium.example", "id": "IDUMIUM-0001" }`, and it matches an item of that maker with the same number.
+- A store at a domain that a `parent` target lists matches that target.
+- A category target covers the categories under it. The spec does not say so. Case CHK-110 reads it this way and says what the other reading returns.
 
-Not covered at all yet: a target whose `status` is `resolved` or `lifted`, an item with a `url` and no `merchant`, a GS1 company prefix on a brand target, a product entry that gains a barcode after a list was published, and titles.
+Not covered at all yet: an item with a `url` and no `merchant`, a GS1 company prefix on a brand target, a product entry that gains a barcode after a list was published, a brand that a reference list of another kind of fact gains later, what the answer says about a follow that did nothing, and titles.
 
 ## The other calls
 

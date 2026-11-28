@@ -166,7 +166,7 @@ A version never changes once it is published. A list is renewed, corrected or gi
 
 ## Not decided yet
 
-- Where a target's other names and part numbers go in the file. That is a question for the buyer.md project.
+- Where a target's other names and part numbers go in the file. That is a question for the buyer.md project. Until it is answered, a part number can sit in `identifiers.ids` under the maker's own domain, which buyer.md 0.2 already allows (proposed).
 - Whether a published file should carry buyer.md's optional `version_url`. The schema allows it.
 - The core list of tags. The schema checks only how a tag is written.
 - The suggested values of `x_compensation.type` are suggestions. The vocabulary is open.

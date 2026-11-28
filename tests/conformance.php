@@ -56,7 +56,8 @@ $cases = function (string $file, string $prefix) use ($report, $onlyFixed, &$see
 };
 
 // ---- check and check_cart ----
-$matcher = new Matcher(Registry::load(ROOT . '/conformance/registry'), Library::load(ROOT . '/conformance/library.json', ROOT));
+$storedFollows = json_decode(file_get_contents(ROOT . '/conformance/accounts.json'), true)['by_handle'];
+$matcher = new Matcher(Registry::load(ROOT . '/conformance/registry'), Library::load(ROOT . '/conformance/library.json', ROOT), $storedFollows);
 
 /** A match as the cases compare it: every field, with a missing mark read as false. */
 $normalMatch = static function (array $match): string {
@@ -85,6 +86,12 @@ $fieldNames = static function (mixed $value) use (&$fieldNames): array {
     return $names;
 };
 
+$pathStep = '/^(?:(?:gtin|part number|product id|brand id|brand name|merchant domain) -> mc:(?:brand|product):[a-z0-9-]+'
+    . '|product category [0-9]+|brand listed in \\S+ \\S+|category under a targeted category [0-9]+'
+    . '|gtin listed on a product target|part number listed on a product target|product id listed on a product target'
+    . '|product targeted by its registry id|brand targeted directly|brand targeted by name|brand listed on a parent target'
+    . '|domain listed on a parent target|merchant domain listed on a vendor target|category targeted directly'
+    . '|reference list of a parent target)$/';
 foreach ($cases('check.json', 'CHK') as $case) {
     $actual = $matcher->check($case->items, $case->follows, $case->as_of);
     if ($show === $case->id) {
@@ -126,10 +133,27 @@ foreach ($cases('check.json', 'CHK') as $case) {
         );
     }
     $report->check(array_intersect($fieldNames($actual), $verdictWords) === [], "{$case->id} no field reads as a verdict");
-    // Every list a case follows is in the library.
-    foreach ($case->follows as $follow) {
-        $report->check(Library::load(ROOT . '/conformance/library.json', ROOT)->newest($follow->url, '9999-12-31') !== null, "{$case->id} follows a list the library holds");
+    // Every step of every path is one of the fixed phrases listed in docs/check.md.
+    foreach ($actual['items'] as $item) {
+        foreach ($item['matches'] as $match) {
+            foreach ($match['path'] as $step) {
+                $report->check(preg_match($pathStep, $step) === 1, "{$case->id} path step is a listed phrase", $step);
+            }
+        }
     }
+    // Every follow of a case is one of the three forms, and names something the fixtures hold.
+    $all = Library::load(ROOT . '/conformance/library.json', ROOT);
+    foreach ($case->follows as $follow) {
+        if (isset($follow->url)) {
+            $report->check($all->version($follow->url, $follow->pin ?? $all->versions($follow->url, '9999-12-31')[0]['version'] ?? '') !== null || $all->label($follow->url) !== $follow->url, "{$case->id} follows a list the library holds");
+        } elseif (isset($follow->profile)) {
+            $report->check($all->listsOf(ltrim($follow->profile, '@'), 'campaign') !== [], "{$case->id} follows a profile that has lists");
+        } else {
+            $report->check(isset($follow->account, $storedFollows[ltrim($follow->account, '@')]), "{$case->id} follows an account whose stored follows are in accounts.json");
+        }
+    }
+    // A case says so when it holds only for a matcher that has the list file.
+    $report->check(in_array($case->applies_to ?? 'both', ['both', 'local'], true), "{$case->id} applies to both kinds of matcher, or says local");
 }
 
 // ---- publish ----

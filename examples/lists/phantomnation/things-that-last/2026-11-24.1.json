@@ -1,0 +1,39 @@
+{
+  "campaign_version": "0.2",
+  "id": "01m86ptpg0h38xdkncvd79jr4t",
+  "name": "Things that last",
+  "publisher": {
+    "name": "Phantomnation Press",
+    "url": "https://moralcart.com/@phantomnation",
+    "contact": "letters@phantomnation.example"
+  },
+  "version": "2026-11-24.1",
+  "updated": "2026-11-24",
+  "review_by": "2027-05-24",
+  "status": "active",
+  "summary": "Tools our reviewers have used for a year and would buy again. We bought each one ourselves. Nobody paid to be here, and we take no commission.",
+
+  "targets": [
+    {
+      "type": "product",
+      "name": "Idumium Hand Trowel",
+      "identifiers": {
+        "ids": [{ "authority": "idumium.example", "id": "IDUMIUM-0001" }]
+      },
+      "action": "prefer",
+      "weight": 0.7,
+      "reasons": ["One piece of steel, and the handle can be replaced."],
+      "evidence": [
+        { "title": "A year with five trowels", "url": "https://phantomnation.example/reviews/trowels", "date": "2026-11-20" }
+      ],
+      "expires": "2027-11-24"
+    }
+  ],
+
+  "x_stance": "prefer",
+  "x_expires": "2027-11-24",
+  "x_tags": ["environment.repair", "buying_guide"],
+  "x_publisher_interests": [],
+  "x_compensation": { "received": false },
+  "x_license": "CC-BY-4.0"
+}
