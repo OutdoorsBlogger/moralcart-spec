@@ -674,7 +674,7 @@
       "id": "CHK-115",
       "status": "proposed",
       "title": "A follow of a publisher's profile",
-      "basis": "The spec says a follow of a profile stands for a follow of each of its lists. The form of the entry, { profile }, is the Application's proposal. Here each campaign list of the publisher is matched, and nothing is marked, because an entry with no pin has nothing to compare with.",
+      "basis": "The spec says a follow of a profile stands for a follow of each of its lists. The form of the entry, { profile }, is a proposal made while building the service. Here each campaign list of the publisher is matched, and nothing is marked, because an entry with no pin has nothing to compare with.",
       "as_of": "2026-11-27",
       "follows": [{ "profile": "@estotiland-chamber", "mode": "advise" }],
       "items": [
@@ -704,7 +704,7 @@
       "id": "CHK-116",
       "status": "proposed",
       "title": "An account's handle: its public follows, one of which follows the newest version",
-      "basis": "The spec says an account handle expands to that account's public follows, and that for a follow of the newest version the mark compares with the version recorded when the follow was made. The form of the entry, { account }, is the Application's proposal. This account follows one list at its newest version, recorded at 2026-11-22.1, so what the list added since is marked. Its private follow of a third list is left out: that list names this brand and gives no match here.",
+      "basis": "The spec says an account handle expands to that account's public follows, and that for a follow of the newest version the mark compares with the version recorded when the follow was made. The form of the entry, { account }, is a proposal made while building the service. This account follows one list at its newest version, recorded at 2026-11-22.1, so what the list added since is marked. Its private follow of a third list is left out: that list names this brand and gives no match here.",
       "as_of": "2026-12-15",
       "follows": [{ "account": "@mountweazel" }],
       "items": [{ "brand": "Vesbium", "merchant": "argleton-market.example" }],

@@ -117,11 +117,11 @@
           }
         },
         "offers": {
-          "description": "Refused at publish through Phase 1.",
+          "description": "Refused at publish for now.",
           "not": {}
         },
         "affiliate": {
-          "description": "Refused at publish through Phase 1.",
+          "description": "Refused at publish for now.",
           "not": {}
         },
         "signature": {

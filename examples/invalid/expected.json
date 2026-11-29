@@ -68,7 +68,7 @@
     "valid_buyer_md": true
   },
   "campaign-with-offers.json": {
-    "reason": "Offers are refused at publish through Phase 1.",
+    "reason": "Offers are refused at publish for now.",
     "fix": [
       {
         "op": "remove",
@@ -78,7 +78,7 @@
     "valid_buyer_md": true
   },
   "campaign-with-affiliate.json": {
-    "reason": "An affiliate block is refused at publish through Phase 1.",
+    "reason": "An affiliate block is refused at publish for now.",
     "fix": [
       {
         "op": "remove",

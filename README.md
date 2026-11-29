@@ -6,6 +6,8 @@ This repository holds the format, example lists, the rules for signing, and fixe
 
 Status: a working draft. Version 1 is not frozen.
 
+Where these files say "the MoralCart spec", they mean the service's own specification. Everything it says about lists, signing and matching is restated in `docs/`, so you need nothing else to build against this repository.
+
 ## Two kinds of list
 
 - A **campaign list** takes a position on targets: brands, parent companies, sellers, product categories and products. **It is a buyer.md campaign file, format 0.2.** buyer.md is an open standard with its own project. MoralCart adds a few `x_` fields and some rules it checks when a list is published. `docs/campaign-lists.md` has both.
@@ -72,6 +74,10 @@ Four scripts run:
 | `tests/conformance.php` | Every fixed test case gives its expected result when run against the reference code. |
 
 The validator is [opis/json-schema](https://opis.io/json-schema/), which supports draft 2020-12. Any validator for that draft should agree.
+
+## History
+
+The format changed before the first public release. The first two commits hold an earlier design, with its own list envelope and signatures over a canonical form of the JSON (RFC 8785). On 2026-11-27 the repository was rebuilt on buyer.md's campaign format 0.2, with signatures over the bytes of the file as served. The early commits are kept as a record. Nothing in them is current.
 
 ## License
 
