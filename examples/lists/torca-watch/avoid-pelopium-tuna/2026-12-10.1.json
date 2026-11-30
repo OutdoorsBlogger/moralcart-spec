@@ -3,15 +3,15 @@
   "id": "01m81j18g0bwfvtt5d6gkhk8wv",
   "name": "Avoid Pelopium tuna",
   "publisher": {
-    "name": "Feamyng Watch",
-    "url": "https://moralcart.com/@feamyng",
-    "contact": "corrections@feamyng.example"
+    "name": "Torca Island Watch",
+    "url": "https://moralcart.com/@torca-watch",
+    "contact": "corrections@torca-watch.example"
   },
-  "version": "2026-11-22.1",
-  "updated": "2026-11-22",
-  "review_by": "2027-05-22",
+  "version": "2026-12-10.1",
+  "updated": "2026-12-10",
+  "review_by": "2027-06-10",
   "status": "active",
-  "summary": "Pelopium has not said where or how its tuna is caught. We ask shoppers to choose other tuna until it does. Feamyng Watch has taken nothing from anyone named in this list.",
+  "summary": "Pelopium has not said where or how its tuna is caught. We ask shoppers to choose other tuna until it does. This version no longer lists canned seafood as a whole, and it adds one marketplace that promotes Pelopium tuna. Torca Island Watch has taken nothing from anyone named in this list.",
   "exit_criteria": "Pelopium publishes a sourcing policy that a third party has audited.",
 
   "targets": [
@@ -26,25 +26,17 @@
       "weight": 0.7,
       "reasons": ["No published sourcing policy for its tuna."],
       "evidence": [
-        { "title": "Feamyng Watch survey of tuna sourcing policies", "url": "https://feamyng.example/evidence/tuna-sourcing-2026", "date": "2026-10-03" }
+        { "title": "Torca Island Watch survey of tuna sourcing policies", "url": "https://torca-watch.example/evidence/tuna-sourcing-2026", "date": "2026-10-03" }
       ],
       "alternatives": [{ "name": "Euxenium", "note": "Pole-and-line tuna." }],
-      "expires": "2027-11-22"
+      "expires": "2027-12-10"
     },
     {
       "type": "product",
       "name": "Pelopium Chunk Light Tuna",
       "identifiers": { "gtins": ["09521001000116", "09521001000284"] },
       "action": "block",
-      "expires": "2027-11-22"
-    },
-    {
-      "type": "category",
-      "name": "Canned seafood",
-      "identifiers": { "taxonomy": [{ "name": "google", "id": "5813" }] },
-      "action": "avoid",
-      "weight": 0.7,
-      "expires": "2027-11-22"
+      "expires": "2027-12-10"
     },
     {
       "type": "parent",
@@ -52,16 +44,26 @@
       "identifiers": { "brands": ["Pelopium", "Vesbium", "Crodonium"] },
       "action": "avoid",
       "weight": 0.7,
-      "expires": "2027-11-22",
+      "expires": "2027-12-10",
       "x_source": { "list": "https://moralcart.com/@ownership/ilmenium-group.json", "version": "2026-11-01" }
+    },
+    {
+      "type": "vendor",
+      "name": "Argleton Market",
+      "identifiers": { "domains": ["argleton-market.example"] },
+      "action": "avoid",
+      "weight": 0.3,
+      "reasons": ["Promotes Pelopium tuna on its front page."],
+      "alternatives": [{ "name": "Agloe General Store" }],
+      "expires": "2027-06-10"
     }
   ],
 
   "x_stance": "avoid",
-  "x_expires": "2027-11-22",
+  "x_expires": "2027-12-10",
   "x_tags": ["environment.overfishing", "labor"],
   "x_evidence": [
-    { "title": "Feamyng Watch survey of tuna sourcing policies", "url": "https://feamyng.example/evidence/tuna-sourcing-2026", "date": "2026-10-03" }
+    { "title": "Torca Island Watch survey of tuna sourcing policies", "url": "https://torca-watch.example/evidence/tuna-sourcing-2026", "date": "2026-10-03" }
   ],
   "x_refs": [{ "list": "https://moralcart.com/@ownership/ilmenium-group.json", "version": "2026-11-01" }],
   "x_publisher_interests": [],

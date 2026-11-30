@@ -14,7 +14,7 @@ A campaign file hosted anywhere else only has to be a valid buyer.md campaign fi
 
 ## An example
 
-`examples/lists/feamyng/avoid-pelopium-tuna/2026-11-22.1.json`, shortened:
+`examples/lists/torca-watch/avoid-pelopium-tuna/2026-11-22.1.json`, shortened:
 
 ```json
 {
@@ -22,9 +22,9 @@ A campaign file hosted anywhere else only has to be a valid buyer.md campaign fi
   "id": "01m81j18g0bwfvtt5d6gkhk8wv",
   "name": "Avoid Pelopium tuna",
   "publisher": {
-    "name": "Feamyng Watch",
-    "url": "https://moralcart.com/@feamyng",
-    "contact": "corrections@feamyng.example"
+    "name": "Torca Island Watch",
+    "url": "https://moralcart.com/@torca-watch",
+    "contact": "corrections@torca-watch.example"
   },
   "version": "2026-11-22.1",
   "updated": "2026-11-22",
@@ -44,7 +44,7 @@ A campaign file hosted anywhere else only has to be a valid buyer.md campaign fi
       "action": "avoid",
       "weight": 0.7,
       "reasons": ["No published sourcing policy for its tuna."],
-      "evidence": [{ "title": "...", "url": "https://feamyng.example/evidence/tuna-sourcing-2026", "date": "2026-10-03" }],
+      "evidence": [{ "title": "...", "url": "https://torca-watch.example/evidence/tuna-sourcing-2026", "date": "2026-10-03" }],
       "alternatives": [{ "name": "Euxenium", "note": "Pole-and-line tuna." }],
       "expires": "2027-11-22"
     },

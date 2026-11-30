@@ -27,7 +27,7 @@
       "title": "Two lists that name different things do not disagree",
       "as_of": "2026-11-27",
       "follows": [
-        { "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
         { "url": "https://moralcart.com/@mountweazel/atlantis-local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" }
       ],
       "expect": []
@@ -59,22 +59,22 @@
       "basis": "The spec says 'the same target'. Here a brand named directly on one list and reached through a parent target on another is the same target too, and the position says what it came through. A brand that both lists reach only through the parent is covered by the entry for the parent.",
       "as_of": "2026-11-27",
       "follows": [
-        { "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
         { "url": "https://moralcart.com/@estotiland-chamber/support-ilmenium.json", "pin": "2026-11-12.1", "mode": "advise" }
       ],
       "expect": [
         {
           "about": { "type": "brand", "id": "mc:brand:pelopium" },
           "positions": [
-            { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7 },
-            { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "through": "parent target Ilmenium Group" },
+            { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7 },
+            { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "through": "parent target Ilmenium Group" },
             { "list": "@estotiland-chamber/support-ilmenium", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6, "through": "parent target Ilmenium Group" }
           ]
         },
         {
           "about": { "type": "parent", "name": "Ilmenium Group" },
           "positions": [
-            { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7 },
+            { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7 },
             { "list": "@estotiland-chamber/support-ilmenium", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6 }
           ]
         }
@@ -87,7 +87,7 @@
       "basis": "One list asks to avoid canned seafood and another to prefer a brand of tuna. A tin of that brand matches both, and check shows that for the item. Here a contradiction is about targets, so this is not one.",
       "as_of": "2026-11-27",
       "follows": [
-        { "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
         { "url": "https://moralcart.com/@abacot/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }
       ],
       "expect": []

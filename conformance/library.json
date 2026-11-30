@@ -2,12 +2,12 @@
   "note": "Every list the test cases use: its address, the name a match gives it, and each version with the day it was published. A case that runs 'as of' a day sees only the versions published on or before it. A version with 'withdrawn' was taken down on that day: it keeps its place in the record and is no longer served from that day on.",
   "lists": [
     {
-      "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json",
-      "list": "@feamyng/avoid-pelopium-tuna",
+      "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json",
+      "list": "@torca-watch/avoid-pelopium-tuna",
       "kind": "campaign",
       "versions": [
-        { "version": "2026-11-22.1", "published": "2026-11-22", "file": "examples/lists/feamyng/avoid-pelopium-tuna/2026-11-22.1.json" },
-        { "version": "2026-12-10.1", "published": "2026-12-10", "withdrawn": "2027-08-01", "file": "examples/lists/feamyng/avoid-pelopium-tuna/2026-12-10.1.json" }
+        { "version": "2026-11-22.1", "published": "2026-11-22", "file": "examples/lists/torca-watch/avoid-pelopium-tuna/2026-11-22.1.json" },
+        { "version": "2026-12-10.1", "published": "2026-12-10", "withdrawn": "2027-08-01", "file": "examples/lists/torca-watch/avoid-pelopium-tuna/2026-12-10.1.json" }
       ]
     },
     {

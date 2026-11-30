@@ -6,7 +6,7 @@
       "status": "fixed",
       "title": "Followers split by level, small figures shown as 'fewer than 5', watch follows left out",
       "note": "Ten accounts follow this list by email level. Three of them only watch it, so seven are followers. Two paid accounts and one organization follow it, and each of those figures is below 5.",
-      "list": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json",
+      "list": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json",
       "expect": { "followers": { "email": 7, "paid": "fewer than 5", "verified_org": "fewer than 5" } }
     },
     {
@@ -30,7 +30,7 @@
       "status": "proposed",
       "title": "Co-signers split by level, as plain numbers",
       "basis": "The spec splits co-signers by level and states the 'fewer than 5' rule for followers. A co-sign is public and shown by name on the list, so here its counts are not masked.",
-      "list": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json",
+      "list": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json",
       "expect": { "cosigners": { "email": 0, "paid": 0, "verified_org": 2 } }
     }
   ]

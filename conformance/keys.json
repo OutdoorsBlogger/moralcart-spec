@@ -2,16 +2,16 @@
   "note": "Test keys for the example publishers. The seeds are public on purpose, so that anyone can reproduce the signatures. Never use them for anything else.",
   "encoding": "A public key is 32 bytes as base64url without padding. A seed is 32 bytes as hex.",
   "publishers": {
-    "feamyng": {
+    "torca-watch": {
       "keys": [
         {
-          "public": "e7Rsd0evODU8QNX_Dk7m1P_fg_rRE-SY6lom4KeZFis",
-          "seed_hex": "1648f5b390233f5a80ff7ad38cf53628996c10117ae70b5b8677ee1d91f2867e",
+          "public": "KPyoZ8tAreOYL-f4RO4gPAg03_wizXuqdyaGBpj2Ncw",
+          "seed_hex": "60d0c6ce82156c0dec19b211d6f43b398aff7cda154117e0075a1f6546ec2e77",
           "status": "current"
         },
         {
-          "public": "wwHYTQCf-wrgbfqGBe6818kebTrc7gnVl4BZH9gdTtk",
-          "seed_hex": "c46a1d15d4113998df8e033b91c2d033fee2e0a57a1d58da2029675397f9f3dc",
+          "public": "b5OCJE1qZwR8eCM9Aj1pYMOe2MNS8HXTQY-fGCxwkP8",
+          "seed_hex": "82062cdf651dbfc71cb397962eed4cb6d3702f1fd3b80a382ddba678031724ff",
           "status": "retired"
         }
       ]

@@ -75,7 +75,7 @@ Matching today is exact. Judging whether a title names a product is left to the 
   "resolved": { "brand": "mc:brand:pelopium", "confidence": 0.97 },
   "matches": [
     {
-      "list": "@feamyng/avoid-pelopium-tuna",
+      "list": "@torca-watch/avoid-pelopium-tuna",
       "version": "2026-11-22.1",
       "action": "block",
       "path": ["gtin listed on a product target"],
@@ -84,7 +84,7 @@ Matching today is exact. Judging whether a title names a product is left to the 
       "compensation": { "received": false, "type": [] }
     },
     {
-      "list": "@feamyng/avoid-pelopium-tuna",
+      "list": "@torca-watch/avoid-pelopium-tuna",
       "version": "2026-11-22.1",
       "action": "avoid",
       "weight": 0.7,
@@ -94,7 +94,7 @@ Matching today is exact. Judging whether a title names a product is left to the 
       "compensation": { "received": false, "type": [] }
     },
     {
-      "list": "@feamyng/avoid-pelopium-tuna",
+      "list": "@torca-watch/avoid-pelopium-tuna",
       "version": "2026-11-22.1",
       "action": "avoid",
       "weight": 0.7,
@@ -104,7 +104,7 @@ Matching today is exact. Judging whether a title names a product is left to the 
       "compensation": { "received": false, "type": [] }
     },
     {
-      "list": "@feamyng/avoid-pelopium-tuna",
+      "list": "@torca-watch/avoid-pelopium-tuna",
       "version": "2026-11-22.1",
       "action": "avoid",
       "weight": 0.7,

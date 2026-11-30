@@ -177,7 +177,7 @@
       {
         "op": "add",
         "path": "/publisher/url",
-        "value": "https://moralcart.com/@feamyng"
+        "value": "https://moralcart.com/@torca-watch"
       }
     ],
     "valid_buyer_md": true
@@ -188,7 +188,7 @@
       {
         "op": "replace",
         "path": "/publisher/url",
-        "value": "https://moralcart.com/@feamyng"
+        "value": "https://moralcart.com/@torca-watch"
       }
     ],
     "valid_buyer_md": false
@@ -234,7 +234,7 @@
       {
         "op": "add",
         "path": "/x_evidence/0/title",
-        "value": "Feamyng Watch survey of tuna sourcing policies"
+        "value": "Torca Island Watch survey of tuna sourcing policies"
       }
     ],
     "valid_buyer_md": true

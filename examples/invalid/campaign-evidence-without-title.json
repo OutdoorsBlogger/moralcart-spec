@@ -3,8 +3,8 @@
   "id": "01m8bvm4g0jfe7v7661103ttns",
   "name": "Avoid Pelopium tuna",
   "publisher": {
-    "name": "Feamyng Watch",
-    "url": "https://moralcart.com/@feamyng"
+    "name": "Torca Island Watch",
+    "url": "https://moralcart.com/@torca-watch"
   },
   "version": "2026-11-26.1",
   "updated": "2026-11-26",
@@ -26,7 +26,7 @@
   "x_license": "CC-BY-4.0",
   "x_evidence": [
     {
-      "url": "https://feamyng.example/evidence/tuna-sourcing-2026"
+      "url": "https://torca-watch.example/evidence/tuna-sourcing-2026"
     }
   ]
 }

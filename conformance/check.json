@@ -7,17 +7,17 @@
       "title": "One barcode, four targets of one list: each is its own match",
       "note": "The product target, the brand, the category of the product entry and the parent company all match. Nothing picks between a block and an avoid.",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
       "items": [{ "gtin": "09521001000116" }],
       "expect": {
         "items": [
           {
             "resolved": { "brands": ["mc:brand:pelopium"], "products": ["mc:product:pelopium-chunk-light-tuna"] },
             "matches": [
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 1, "action": "block", "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:product:pelopium-chunk-light-tuna", "product category 5813", "category targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 1, "action": "block", "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:product:pelopium-chunk-light-tuna", "product category 5813", "category targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -28,15 +28,15 @@
       "status": "fixed",
       "title": "A brand sent as text, in capitals",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
       "items": [{ "brand": "PELOPIUM", "merchant": "agloe-general.example", "title": "Chunk Light Tuna 5 oz" }],
       "expect": {
         "items": [
           {
             "resolved": { "brands": ["mc:brand:pelopium"], "products": [] },
             "matches": [
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -47,17 +47,17 @@
       "status": "fixed",
       "title": "A GTIN sent as 13 digits is padded before it is compared",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
       "items": [{ "gtin": "9521001000284" }],
       "expect": {
         "items": [
           {
             "resolved": { "brands": ["mc:brand:pelopium"], "products": ["mc:product:pelopium-chunk-light-tuna"] },
             "matches": [
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 1, "action": "block", "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:product:pelopium-chunk-light-tuna", "product category 5813", "category targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 1, "action": "block", "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:product:pelopium-chunk-light-tuna", "product category 5813", "category targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -68,7 +68,7 @@
       "status": "fixed",
       "title": "A brand the registry knows and no followed list names",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
       "items": [{ "brand": "Damarium", "merchant": "agloe-general.example" }],
       "expect": {
         "items": [{ "resolved": { "brands": ["mc:brand:damarium"], "products": [] }, "matches": [] }]
@@ -79,7 +79,7 @@
       "status": "fixed",
       "title": "An item with nothing to resolve",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
       "items": [{ "title": "Unbranded tin opener", "merchant": "agloe-general.example" }],
       "expect": {
         "items": [{ "resolved": { "brands": [], "products": [] }, "matches": [] }]
@@ -90,7 +90,7 @@
       "status": "fixed",
       "title": "A GTIN that fails its check digit matches nothing",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
       "items": [{ "gtin": "09521001000117" }],
       "expect": {
         "items": [{ "resolved": { "brands": [], "products": [] }, "matches": [] }]
@@ -248,7 +248,7 @@
       "title": "A newer version than the pin: what it added is marked, what it dropped is gone",
       "note": "The service matches against the newest version. The marketplace target is new since the pinned version, so its match is marked and the agent decides. The category target was dropped, so canned seafood of another brand no longer matches. The name of the mark, newer_than_pin, is this repository's until the service settles it.",
       "as_of": "2026-12-15",
-      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
       "items": [
         { "ref": "line-1", "brand": "Vesbium", "merchant": "argleton-market.example" },
         { "ref": "line-2", "gtin": "09521002000108" }
@@ -259,8 +259,8 @@
             "ref": "line-1",
             "resolved": { "brands": ["mc:brand:vesbium"], "products": [] },
             "matches": [
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 3, "action": "avoid", "weight": 0.3, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] }, "newer_than_pin": true }
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 3, "action": "avoid", "weight": 0.3, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] }, "newer_than_pin": true }
             ]
           },
           {
@@ -277,7 +277,7 @@
       "title": "A watch follow is left out",
       "note": "A watch follow tells its owner about changes. No agent uses the list.",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "mode": "watch" }],
+      "follows": [{ "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "mode": "watch" }],
       "items": [{ "gtin": "09521001000116" }],
       "expect": {
         "items": [{ "resolved": { "brands": ["mc:brand:pelopium"], "products": ["mc:product:pelopium-chunk-light-tuna"] }, "matches": [] }]
@@ -387,15 +387,15 @@
       "title": "The store is the brand's own site",
       "basis": "Agentic commerce catalogs carry no brand field. The registry holds each brand's own domain, so an item bought at that domain resolves to the brand. This is a working position and is not in the spec's matching order.",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
       "items": [{ "merchant": "pelopium.example", "title": "Chunk Light Tuna 5 oz" }],
       "expect": {
         "items": [
           {
             "resolved": { "brands": ["mc:brand:pelopium"], "products": [] },
             "matches": [
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -427,7 +427,7 @@
       "basis": "The spec's cart summary does not say whether by_action counts items or matches. Here an item counts once for each action it has at least one match with, as by_list counts items. Counted by matches, this cart would give block 1, avoid 4, prefer 3.",
       "as_of": "2026-11-27",
       "follows": [
-        { "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
         { "url": "https://moralcart.com/@abacot/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" },
         { "url": "https://moralcart.com/@mountweazel/atlantis-local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" }
       ],
@@ -445,7 +445,7 @@
           "matched": 2,
           "by_action": { "block": 1, "avoid": 2, "prefer": 2 },
           "by_list": [
-            { "list": "@feamyng/avoid-pelopium-tuna", "items": 2 },
+            { "list": "@torca-watch/avoid-pelopium-tuna", "items": 2 },
             { "list": "@abacot/support-certified-tuna", "items": 1 },
             { "list": "@mountweazel/atlantis-local-shops", "items": 2 }
           ]
@@ -458,15 +458,15 @@
       "title": "A target past its own expires is left out, while the rest of the list still matches",
       "basis": "The spec says when a whole list stops matching. For one target whose own date has passed it gives no rule for the service. buyer.md tells agents not to enforce such a target, so the service leaves it out.",
       "as_of": "2027-06-11",
-      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-12-10.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-12-10.1", "mode": "enforce" }],
       "items": [{ "brand": "Pelopium", "merchant": "argleton-market.example" }],
       "expect": {
         "items": [
           {
             "resolved": { "brands": ["mc:brand:pelopium"], "products": [] },
             "matches": [
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] }, "review_passed": true },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] }, "review_passed": true },
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
             ]
           }
         ]
@@ -656,15 +656,15 @@
       "title": "The newest version was withdrawn: the newest one still served is used",
       "basis": "As CHK-113, for one version of a list and not the whole list. The version of 2026-12-10 was withdrawn on 2027-08-01, so the version of 2026-11-22 is the newest still served. Its review date has passed and its end date has not.",
       "as_of": "2027-08-05",
-      "follows": [{ "url": "https://moralcart.com/@feamyng/avoid-pelopium-tuna.json", "pin": "2026-12-10.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-12-10.1", "mode": "enforce" }],
       "items": [{ "brand": "Pelopium", "merchant": "argleton-market.example" }],
       "expect": {
         "items": [
           {
             "resolved": { "brands": ["mc:brand:pelopium"], "products": [] },
             "matches": [
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] }, "review_passed": true },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand targeted directly"], "compensation": { "received": false, "type": [] }, "review_passed": true },
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pelopium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
             ]
           }
         ]
@@ -713,8 +713,8 @@
           {
             "resolved": { "brands": ["mc:brand:vesbium"], "products": [] },
             "matches": [
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } },
-              { "list": "@feamyng/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 3, "action": "avoid", "weight": 0.3, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] }, "newer_than_pin": true }
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:vesbium", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 3, "action": "avoid", "weight": 0.3, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] }, "newer_than_pin": true }
             ]
           }
         ]
