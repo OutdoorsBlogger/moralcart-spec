@@ -1,0 +1,41 @@
+{
+  "campaign_version": "0.2",
+  "id": "01m72n8mg0wtn6sdyezq3m96nm",
+  "name": "Example Foods left Example Bay",
+  "publisher": {
+    "name": "Example Cannery Workers' Union",
+    "url": "https://moralcart.com/@example-cannery-workers",
+    "contact": "office@example-cannery-workers.example"
+  },
+  "version": "2026-11-10.1",
+  "updated": "2026-11-10",
+  "review_by": "2027-05-10",
+  "status": "negotiating",
+  "summary": "Example Foods Group closed its cannery at Example Bay and moved the work to Example Island. We ask shoppers to buy other brands while we talk with the company about the people who lost their jobs. The union has taken nothing from anyone named here. Its members worked at the cannery.",
+  "exit_criteria": "Example Foods Group signs the closure agreement the union has proposed.",
+
+  "targets": [
+    {
+      "type": "parent",
+      "name": "Example Foods Group",
+      "identifiers": { "brands": ["Example Tuna", "Example Hot Sauce", "Example Cleaning"] },
+      "action": "avoid",
+      "weight": 0.9,
+      "reasons": ["Closed the Example Bay cannery in 2026 with no agreement for its workers."],
+      "evidence": [
+        { "title": "Notice of closure, Example Bay cannery", "url": "https://example-cannery-workers.example/closure-notice", "date": "2026-09-15" }
+      ],
+      "alternatives": [{ "name": "Better Example Tuna", "note": "For tuna." }],
+      "expires": "2027-11-10",
+      "x_source": { "list": "https://moralcart.com/@ownership/example-foods-group.json", "version": "2026-11-01" }
+    }
+  ],
+
+  "x_stance": "avoid",
+  "x_expires": "2027-11-10",
+  "x_tags": ["labor", "local"],
+  "x_refs": [{ "list": "https://moralcart.com/@ownership/example-foods-group.json", "version": "2026-11-01" }],
+  "x_publisher_interests": ["The union's members worked at the cannery that Example Foods Group closed."],
+  "x_compensation": { "received": false },
+  "x_license": "CC0-1.0"
+}

@@ -1,9 +1,9 @@
-{"brand":"pelopium","alias":"Pelopium","normalized":"pelopium","source":"examples","fetched":"2026-11-27"}
-{"brand":"pelopium","alias":"Pelopium Tuna","normalized":"pelopium tuna","source":"examples","fetched":"2026-11-27"}
-{"brand":"euxenium","alias":"Euxenium","normalized":"euxenium","source":"examples","fetched":"2026-11-27"}
-{"brand":"vesbium","alias":"Vesbium","normalized":"vesbium","source":"examples","fetched":"2026-11-27"}
-{"brand":"idumium","alias":"Idumium","normalized":"idumium","source":"examples","fetched":"2026-11-27"}
-{"brand":"ostranium","alias":"Ostranium","normalized":"ostranium","source":"examples","fetched":"2026-11-27"}
-{"brand":"ptene","alias":"Ptene","normalized":"ptene","source":"examples","fetched":"2026-11-27"}
-{"brand":"crodonium","alias":"Crodonium","normalized":"crodonium","source":"examples","fetched":"2026-11-27"}
-{"brand":"damarium","alias":"Damarium","normalized":"damarium","source":"examples","fetched":"2026-11-27"}
+{"brand":"example-tuna","alias":"Example Tuna","normalized":"example tuna","source":"examples","fetched":"2026-12-06"}
+{"brand":"example-tuna","alias":"Example Tuna Company","normalized":"example tuna company","source":"examples","fetched":"2026-12-06"}
+{"brand":"better-example-tuna","alias":"Better Example Tuna","normalized":"better example tuna","source":"examples","fetched":"2026-12-06"}
+{"brand":"example-hot-sauce","alias":"Example Hot Sauce","normalized":"example hot sauce","source":"examples","fetched":"2026-12-06"}
+{"brand":"example-garden-tools","alias":"Example Garden Tools","normalized":"example garden tools","source":"examples","fetched":"2026-12-06"}
+{"brand":"example-electronics","alias":"Example Electronics","normalized":"example electronics","source":"examples","fetched":"2026-12-06"}
+{"brand":"example-apparel","alias":"Example Apparel","normalized":"example apparel","source":"examples","fetched":"2026-12-06"}
+{"brand":"example-cleaning","alias":"Example Cleaning","normalized":"example cleaning","source":"examples","fetched":"2026-12-06"}
+{"brand":"example-cosmetics","alias":"Example Cosmetics","normalized":"example cosmetics","source":"examples","fetched":"2026-12-06"}

@@ -1,10 +1,10 @@
 {
   "campaign_version": "0.2",
-  "id": "avoid-pelopium-tuna",
-  "name": "Avoid Pelopium tuna",
+  "id": "avoid-example-tuna",
+  "name": "Avoid Example Tuna",
   "publisher": {
-    "name": "Torca Island Watch",
-    "url": "https://moralcart.com/@torca-watch"
+    "name": "Example Ocean Watch",
+    "url": "https://moralcart.com/@example-ocean-watch"
   },
   "version": "2026-11-26.1",
   "updated": "2026-11-26",
@@ -13,7 +13,7 @@
   "targets": [
     {
       "type": "brand",
-      "name": "Pelopium",
+      "name": "Example Tuna",
       "action": "avoid",
       "expires": "2027-11-26"
     }

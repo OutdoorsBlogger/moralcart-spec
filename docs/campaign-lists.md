@@ -14,43 +14,43 @@ A campaign file hosted anywhere else only has to be a valid buyer.md campaign fi
 
 ## An example
 
-`examples/lists/torca-watch/avoid-pelopium-tuna/2026-11-22.1.json`, shortened:
+`examples/lists/example-ocean-watch/avoid-example-tuna/2026-11-22.1.json`, shortened:
 
 ```json
 {
   "campaign_version": "0.2",
   "id": "01m81j18g0bwfvtt5d6gkhk8wv",
-  "name": "Avoid Pelopium tuna",
+  "name": "Avoid Example Tuna",
   "publisher": {
-    "name": "Torca Island Watch",
-    "url": "https://moralcart.com/@torca-watch",
-    "contact": "corrections@torca-watch.example"
+    "name": "Example Ocean Watch",
+    "url": "https://moralcart.com/@example-ocean-watch",
+    "contact": "corrections@example-ocean-watch.example"
   },
   "version": "2026-11-22.1",
   "updated": "2026-11-22",
   "review_by": "2027-05-22",
   "status": "active",
-  "summary": "Pelopium has not said where or how its tuna is caught. ...",
-  "exit_criteria": "Pelopium publishes a sourcing policy that a third party has audited.",
+  "summary": "Example Tuna has not said where or how its tuna is caught. ...",
+  "exit_criteria": "Example Tuna publishes a sourcing policy that a third party has audited.",
 
   "targets": [
     {
       "type": "brand",
-      "name": "Pelopium",
+      "name": "Example Tuna",
       "identifiers": {
-        "domains": ["pelopium.example"],
-        "ids": [{ "authority": "moralcart.com", "id": "mc:brand:pelopium" }]
+        "domains": ["example-tuna.example"],
+        "ids": [{ "authority": "moralcart.com", "id": "mc:brand:example-tuna" }]
       },
       "action": "avoid",
       "weight": 0.7,
       "reasons": ["No published sourcing policy for its tuna."],
-      "evidence": [{ "title": "...", "url": "https://torca-watch.example/evidence/tuna-sourcing-2026", "date": "2026-10-03" }],
-      "alternatives": [{ "name": "Euxenium", "note": "Pole-and-line tuna." }],
+      "evidence": [{ "title": "...", "url": "https://example-ocean-watch.example/evidence/tuna-sourcing-2026", "date": "2026-10-03" }],
+      "alternatives": [{ "name": "Better Example Tuna", "note": "Pole-and-line tuna." }],
       "expires": "2027-11-22"
     },
     {
       "type": "product",
-      "name": "Pelopium Chunk Light Tuna",
+      "name": "Example Tuna Chunk Light",
       "identifiers": { "gtins": ["09521001000116", "09521001000284"] },
       "action": "block",
       "expires": "2027-11-22"
@@ -121,7 +121,7 @@ Identifiers sit where buyer.md puts them, inside `identifiers`. Only the keys bu
 
 A GTIN is written as 14 digits, padded on the left with zeros, with a valid check digit. buyer.md allows 8 to 14 digits, and MoralCart checks the stricter form.
 
-A domain is written bare and in lower case: `agloe-general.example`, with no scheme, path or port.
+A domain is written bare and in lower case: `example-general-store.example`, with no scheme, path or port.
 
 ## Rules checked at publish that a schema cannot express
 
@@ -136,7 +136,7 @@ A domain is written bare and in lower case: `agloe-general.example`, with no sch
 | `date-invalid` | Every date is a real calendar day. | decided |
 | `expires-past` | `x_expires` is after the day the version is published. | proposed |
 | `updated-day`, `version-day` | `updated` is the day the version is published, and `version` starts with it. | proposed |
-| `domain-not-registrable` | A domain is written as a registrable domain, such as `agloe-general.example` and not `shop.agloe-general.example`. | proposed |
+| `domain-not-registrable` | A domain is written as a registrable domain, such as `example-general-store.example` and not `shop.example-general-store.example`. | proposed |
 | `source-not-in-refs` | Every `x_source` on a target is one of the list's `x_refs`, at the same version. | proposed |
 | (no name yet) | A registry ID and a category ID exist. A referenced list exists at the version named. The publisher's address is the publisher's own. The file is at most 1 MB, and no member name appears twice in one object. | proposed |
 
@@ -144,7 +144,7 @@ A domain is written bare and in lower case: `agloe-general.example`, with no sch
 
 "12 months after" means the same day one year on. For a version published on 29 February it means 28 February of the next year (proposed).
 
-MoralCart also applies content rules that no program settles alone: no private individuals, no personal details, and no negative list keyed to the protected characteristics of a business's owners. A positive identity list is allowed, and `examples/lists/estotiland-chamber/estotilander-owned/` is one.
+MoralCart also applies content rules that no program settles alone: no private individuals, no personal details, and no negative list keyed to the protected characteristics of a business's owners. A positive identity list is allowed, and `examples/lists/example-chamber/example-islander-owned/` is one.
 
 ## What the host writes when a version is published
 

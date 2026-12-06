@@ -12,10 +12,10 @@ A buyer.md lists campaigns in its front matter. A list on MoralCart is named lik
 
 ```yaml
 campaigns:
-  - url: https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json
+  - url: https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json
     pin: "2026-11-22.1"
     mode: enforce
-  - url: https://mountweazel.example/lists/atlantis-local-shops.json
+  - url: https://example-mia.example/lists/local-shops.json
     mode: advise
 ```
 

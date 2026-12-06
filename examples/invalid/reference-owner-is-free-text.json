@@ -4,12 +4,12 @@
   "type": "reference",
   "publisher": "moralcart.com/@ownership",
   "version": "2026-11-26",
-  "title": "Brands owned by Ilmenium Group",
+  "title": "Brands owned by Example Foods Group",
   "assertions": [
     {
-      "subject": "mc:brand:pelopium",
+      "subject": "mc:brand:example-tuna",
       "predicate": "owned_by",
-      "object": "Ilmenium Group"
+      "object": "Example Foods Group"
     }
   ],
   "status": "active",

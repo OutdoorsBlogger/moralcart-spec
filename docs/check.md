@@ -15,13 +15,13 @@ An item is a set of optional identifiers. The caller sends what it has and nothi
 ```json
 {
   "ref": "gid://shopify/ProductVariant/123",
-  "merchant": "agloe-general.example",
-  "brand": "Pelopium",
+  "merchant": "example-general-store.example",
+  "brand": "Example Tuna",
   "gtin": "09521001000116",
-  "mpn": "PELOPIUM-0001",
-  "ids": [{ "authority": "pelopium.example", "id": "chunk-light-5oz" }],
-  "title": "Pelopium Chunk Light Tuna 5 oz",
-  "url": "https://agloe-general.example/products/pelopium-chunk-light-tuna-5oz"
+  "mpn": "EXAMPLE-TN-0001",
+  "ids": [{ "authority": "example-tuna.example", "id": "chunk-light-5oz" }],
+  "title": "Example Tuna Chunk Light 5 oz",
+  "url": "https://example-general-store.example/products/example-tuna-chunk-light-5oz"
 }
 ```
 
@@ -40,7 +40,7 @@ An item is a set of optional identifiers. The caller sends what it has and nothi
 ## How identifiers are compared
 
 - **GTIN.** Digits only, padded on the left to 14, and the check digit must be valid. A number that fails its check digit matches nothing.
-- **Domain.** Lower case, and reduced to the registrable domain by the Public Suffix List, with both of its sections. `www.agloe-general.example` and `agloe-general.example` are the same store.
+- **Domain.** Lower case, and reduced to the registrable domain by the Public Suffix List, with both of its sections. `www.example-general-store.example` and `example-general-store.example` are the same store.
 - **Name.** A brand name is compared after these steps, in this order (normalizer version 1):
   1. Replace the trade mark sign (U+2122) and the service mark sign (U+2120) with a space.
   2. Apply Unicode normalization form NFKC.
@@ -52,7 +52,7 @@ An item is a set of optional identifiers. The caller sends what it has and nothi
   8. Replace every run of characters that are not letters, digits or marks with one space.
   9. Trim spaces from both ends.
 
-  `Buss Island Cannery Workers' Union` becomes `buss island cannery workers union`, and `PELOPIUM`, `Pélopium` and `pelopium` all become `pelopium`. Matching by name is exact after these steps. Nothing here scores a near match.
+  `Example Cannery Workers' Union` becomes `example cannery workers union`, and `EXAMPLE TUNA`, `Éxample Tuna` and `Example-Tuna` all become `example tuna`. Matching by name is exact after these steps. Nothing here scores a near match.
 
 ## The matching order
 
@@ -72,10 +72,10 @@ Matching today is exact. Judging whether a title names a product is left to the 
 ```json
 {
   "item": { "gtin": "09521001000116" },
-  "resolved": { "brand": "mc:brand:pelopium", "confidence": 0.97 },
+  "resolved": { "brand": "mc:brand:example-tuna", "confidence": 0.97 },
   "matches": [
     {
-      "list": "@torca-watch/avoid-pelopium-tuna",
+      "list": "@example-ocean-watch/avoid-example-tuna",
       "version": "2026-11-22.1",
       "action": "block",
       "path": ["gtin listed on a product target"],
@@ -84,31 +84,31 @@ Matching today is exact. Judging whether a title names a product is left to the 
       "compensation": { "received": false, "type": [] }
     },
     {
-      "list": "@torca-watch/avoid-pelopium-tuna",
+      "list": "@example-ocean-watch/avoid-example-tuna",
       "version": "2026-11-22.1",
       "action": "avoid",
       "weight": 0.7,
-      "path": ["gtin -> mc:brand:pelopium", "brand targeted directly"],
+      "path": ["gtin -> mc:brand:example-tuna", "brand targeted directly"],
       "evidence_link_pct": 25,
       "publisher_tier": "verified_org",
       "compensation": { "received": false, "type": [] }
     },
     {
-      "list": "@torca-watch/avoid-pelopium-tuna",
+      "list": "@example-ocean-watch/avoid-example-tuna",
       "version": "2026-11-22.1",
       "action": "avoid",
       "weight": 0.7,
-      "path": ["gtin -> mc:product:pelopium-chunk-light-tuna", "product category 5813", "category targeted directly"],
+      "path": ["gtin -> mc:product:example-tuna-chunk-light", "product category 5813", "category targeted directly"],
       "evidence_link_pct": 25,
       "publisher_tier": "verified_org",
       "compensation": { "received": false, "type": [] }
     },
     {
-      "list": "@torca-watch/avoid-pelopium-tuna",
+      "list": "@example-ocean-watch/avoid-example-tuna",
       "version": "2026-11-22.1",
       "action": "avoid",
       "weight": 0.7,
-      "path": ["gtin -> mc:brand:pelopium", "brand listed on a parent target"],
+      "path": ["gtin -> mc:brand:example-tuna", "brand listed on a parent target"],
       "evidence_link_pct": 25,
       "publisher_tier": "verified_org",
       "compensation": { "received": false, "type": [] }
@@ -204,9 +204,9 @@ A list address can be anywhere on the web, and a matcher that holds the file mat
   "matched": 3,
   "by_action": { "prefer": 2, "avoid": 1 },
   "by_list": [
-    { "list": "@abacot/support-certified-tuna", "items": 1 },
-    { "list": "@mountweazel/atlantis-local-shops", "items": 1 },
-    { "list": "@buss-island-workers/avoid-ilmenium", "items": 1 }
+    { "list": "@example-certified/support-certified-tuna", "items": 1 },
+    { "list": "@example-mia/local-shops", "items": 1 },
+    { "list": "@example-cannery-workers/avoid-example-foods", "items": 1 }
   ]
 }
 ```
@@ -230,7 +230,7 @@ The reference matcher does these, and the test cases that rest on them are marke
 - A target past its own `expires` is left out while the rest of its list still matches. So is a target whose status is `resolved` or `lifted`, and so is everything from a withdrawn version.
 - A brand that a reference list gains after a campaign was published matches the `parent` target written out from that reference list.
 - A part number is looked up within the brands the item names, since a part number means something only next to its maker. Part numbers are compared without regard to case.
-- A list file has no place for a part number yet. Until it has, a target lists one in `ids` under the maker's own domain, such as `{ "authority": "idumium.example", "id": "IDUMIUM-0001" }`, and it matches an item of that maker with the same number.
+- A list file has no place for a part number yet. Until it has, a target lists one in `ids` under the maker's own domain, such as `{ "authority": "example-garden-tools.example", "id": "EXAMPLE-GT-0001" }`, and it matches an item of that maker with the same number.
 - A store at a domain that a `parent` target lists matches that target.
 - A category target covers the categories under it. The spec does not say so. Case CHK-110 reads it this way and says what the other reading returns.
 

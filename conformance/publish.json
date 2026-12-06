@@ -5,7 +5,7 @@
       "id": "PUB-001",
       "status": "fixed",
       "title": "The standard campaign list is accepted on its own day",
-      "list": "examples/lists/torca-watch/avoid-pelopium-tuna/2026-11-22.1.json",
+      "list": "examples/lists/example-ocean-watch/avoid-example-tuna/2026-11-22.1.json",
       "published": "2026-11-22",
       "expect": { "accepted": true }
     },
@@ -13,7 +13,7 @@
       "id": "PUB-002",
       "status": "fixed",
       "title": "A reference list is accepted on its own day",
-      "list": "examples/lists/ownership/ilmenium-group/2026-11-01.json",
+      "list": "examples/lists/ownership/example-foods-group/2026-11-01.json",
       "published": "2026-11-01",
       "expect": { "accepted": true }
     },
@@ -21,7 +21,7 @@
       "id": "PUB-003",
       "status": "fixed",
       "title": "An end date exactly 12 months after the publish day is accepted",
-      "list": "examples/lists/testentry/my-first-list/2026-11-25.1.json",
+      "list": "examples/lists/example-newcomer/my-first-list/2026-11-25.1.json",
       "patch": [{ "op": "replace", "path": "/x_expires", "value": "2027-11-25" }],
       "published": "2026-11-25",
       "expect": { "accepted": true }
@@ -30,7 +30,7 @@
       "id": "PUB-004",
       "status": "fixed",
       "title": "An end date one day past 12 months is refused",
-      "list": "examples/lists/testentry/my-first-list/2026-11-25.1.json",
+      "list": "examples/lists/example-newcomer/my-first-list/2026-11-25.1.json",
       "patch": [{ "op": "replace", "path": "/x_expires", "value": "2027-11-26" }],
       "published": "2026-11-25",
       "expect": { "refused": ["expires-max"] }
@@ -39,7 +39,7 @@
       "id": "PUB-005",
       "status": "fixed",
       "title": "A reference list's end date one day past 12 months is refused",
-      "list": "examples/lists/ownership/ilmenium-group/2026-11-01.json",
+      "list": "examples/lists/ownership/example-foods-group/2026-11-01.json",
       "patch": [{ "op": "replace", "path": "/dates/expires", "value": "2027-11-02" }],
       "published": "2026-11-01",
       "expect": { "refused": ["expires-max"] }
@@ -48,7 +48,7 @@
       "id": "PUB-006",
       "status": "fixed",
       "title": "review_by after the end date is refused",
-      "list": "examples/lists/testentry/my-first-list/2026-11-25.1.json",
+      "list": "examples/lists/example-newcomer/my-first-list/2026-11-25.1.json",
       "patch": [{ "op": "replace", "path": "/review_by", "value": "2027-03-01" }],
       "published": "2026-11-25",
       "expect": { "refused": ["review-by-order"] }
@@ -57,7 +57,7 @@
       "id": "PUB-007",
       "status": "fixed",
       "title": "A target that expires after the list does is refused",
-      "list": "examples/lists/testentry/my-first-list/2026-11-25.1.json",
+      "list": "examples/lists/example-newcomer/my-first-list/2026-11-25.1.json",
       "patch": [{ "op": "replace", "path": "/targets/0/expires", "value": "2027-03-01" }],
       "published": "2026-11-25",
       "expect": { "refused": ["target-expires-order"] }
@@ -66,7 +66,7 @@
       "id": "PUB-008",
       "status": "fixed",
       "title": "A GTIN with a wrong check digit is refused",
-      "list": "examples/lists/torca-watch/avoid-pelopium-tuna/2026-11-22.1.json",
+      "list": "examples/lists/example-ocean-watch/avoid-example-tuna/2026-11-22.1.json",
       "patch": [{ "op": "replace", "path": "/targets/1/identifiers/gtins/0", "value": "09521001000117" }],
       "published": "2026-11-22",
       "expect": { "refused": ["gtin-check-digit"] }
@@ -75,7 +75,7 @@
       "id": "PUB-009",
       "status": "fixed",
       "title": "A list with no end date is refused",
-      "list": "examples/lists/testentry/my-first-list/2026-11-25.1.json",
+      "list": "examples/lists/example-newcomer/my-first-list/2026-11-25.1.json",
       "patch": [{ "op": "remove", "path": "/x_expires" }],
       "published": "2026-11-25",
       "expect": { "refused": ["schema"] }
@@ -84,8 +84,8 @@
       "id": "PUB-010",
       "status": "fixed",
       "title": "A list with an offer is refused",
-      "list": "examples/lists/abacot/support-certified-tuna/2026-11-05.1.json",
-      "patch": [{ "op": "add", "path": "/offers", "value": [{ "target": "Euxenium", "description": "Ten percent off a first order." }] }],
+      "list": "examples/lists/example-certified/support-certified-tuna/2026-11-05.1.json",
+      "patch": [{ "op": "add", "path": "/offers", "value": [{ "target": "Better Example Tuna", "description": "Ten percent off a first order." }] }],
       "published": "2026-11-05",
       "expect": { "refused": ["schema"] }
     },
@@ -93,8 +93,8 @@
       "id": "PUB-011",
       "status": "fixed",
       "title": "A list with an affiliate block is refused",
-      "list": "examples/lists/abacot/support-certified-tuna/2026-11-05.1.json",
-      "patch": [{ "op": "add", "path": "/affiliate", "value": { "tag": "abacot" } }],
+      "list": "examples/lists/example-certified/support-certified-tuna/2026-11-05.1.json",
+      "patch": [{ "op": "add", "path": "/affiliate", "value": { "tag": "example-certified" } }],
       "published": "2026-11-05",
       "expect": { "refused": ["schema"] }
     },
@@ -102,7 +102,7 @@
       "id": "PUB-012",
       "status": "fixed",
       "title": "A target of type person is refused",
-      "list": "examples/lists/testentry/my-first-list/2026-11-25.1.json",
+      "list": "examples/lists/example-newcomer/my-first-list/2026-11-25.1.json",
       "patch": [{ "op": "replace", "path": "/targets/0/type", "value": "person" }],
       "published": "2026-11-25",
       "expect": { "refused": ["schema"] }
@@ -111,7 +111,7 @@
       "id": "PUB-013",
       "status": "fixed",
       "title": "A list without a compensation disclosure is refused",
-      "list": "examples/lists/testentry/my-first-list/2026-11-25.1.json",
+      "list": "examples/lists/example-newcomer/my-first-list/2026-11-25.1.json",
       "patch": [{ "op": "remove", "path": "/x_compensation" }],
       "published": "2026-11-25",
       "expect": { "refused": ["schema"] }
@@ -121,7 +121,7 @@
       "status": "fixed",
       "title": "A day that does not exist is refused",
       "note": "A validator that checks the date format refuses this at the schema. One that does not leaves it to the date rule.",
-      "list": "examples/lists/testentry/my-first-list/2026-11-25.1.json",
+      "list": "examples/lists/example-newcomer/my-first-list/2026-11-25.1.json",
       "patch": [{ "op": "replace", "path": "/review_by", "value": "2027-02-30" }],
       "published": "2026-11-25",
       "expect": { "refused": ["schema", "date-invalid"], "match": "any" }
@@ -131,7 +131,7 @@
       "status": "fixed",
       "title": "A campaign file from elsewhere is not a list MoralCart publishes as it stands",
       "note": "It is still a valid buyer.md campaign file, and anyone may follow it at its own address.",
-      "list": "examples/elsewhere/mountweazel.example/lists/atlantis-local-shops.json",
+      "list": "examples/elsewhere/example-mia.example/lists/local-shops.json",
       "published": "2026-11-20",
       "expect": { "refused": ["schema"] }
     },
@@ -140,7 +140,7 @@
       "status": "proposed",
       "title": "An end date on the publish day itself is refused",
       "basis": "The spec sets only the latest end date. Here the end date must also be after the day of publication.",
-      "list": "examples/lists/testentry/my-first-list/2026-11-25.1.json",
+      "list": "examples/lists/example-newcomer/my-first-list/2026-11-25.1.json",
       "patch": [
         { "op": "replace", "path": "/x_expires", "value": "2026-11-25" },
         { "op": "replace", "path": "/review_by", "value": "2026-11-25" },
@@ -154,7 +154,7 @@
       "status": "proposed",
       "title": "A file dated the day before it is published is refused",
       "basis": "The host writes 'updated' and the version on the day of publication. Here a file that states another day is refused, on both counts.",
-      "list": "examples/lists/testentry/my-first-list/2026-11-25.1.json",
+      "list": "examples/lists/example-newcomer/my-first-list/2026-11-25.1.json",
       "published": "2026-11-26",
       "expect": { "refused": ["updated-day", "version-day"] }
     },
@@ -163,7 +163,7 @@
       "status": "proposed",
       "title": "Published on 29 February: 28 February of the next year is the last end date",
       "basis": "The spec says 12 months and does not say what that means for a leap day.",
-      "list": "examples/lists/testentry/my-first-list/2026-11-25.1.json",
+      "list": "examples/lists/example-newcomer/my-first-list/2026-11-25.1.json",
       "patch": [
         { "op": "replace", "path": "/version", "value": "2028-02-29.1" },
         { "op": "replace", "path": "/updated", "value": "2028-02-29" },
@@ -179,7 +179,7 @@
       "status": "proposed",
       "title": "Published on 29 February: 1 March of the next year is too late",
       "basis": "As PUB-103.",
-      "list": "examples/lists/testentry/my-first-list/2026-11-25.1.json",
+      "list": "examples/lists/example-newcomer/my-first-list/2026-11-25.1.json",
       "patch": [
         { "op": "replace", "path": "/version", "value": "2028-02-29.1" },
         { "op": "replace", "path": "/updated", "value": "2028-02-29" },
@@ -195,8 +195,8 @@
       "status": "proposed",
       "title": "A vendor's domain written as a host under the domain is refused",
       "basis": "Domains are compared as registrable domains. Here a published file must already write them that way, so that a reader of the file alone compares the same thing.",
-      "list": "examples/lists/mountweazel/atlantis-local-shops/2026-11-20.1.json",
-      "patch": [{ "op": "replace", "path": "/targets/0/identifiers/domains/0", "value": "shop.agloe-general.example" }],
+      "list": "examples/lists/example-mia/local-shops/2026-11-20.1.json",
+      "patch": [{ "op": "replace", "path": "/targets/0/identifiers/domains/0", "value": "shop.example-general-store.example" }],
       "published": "2026-11-20",
       "expect": { "refused": ["domain-not-registrable"] }
     },
@@ -205,7 +205,7 @@
       "status": "proposed",
       "title": "A target that names a source the list does not lean on is refused",
       "basis": "Here every x_source on a target must be one of the list's x_refs, at the same version.",
-      "list": "examples/lists/abacot/support-certified-tuna/2026-11-05.1.json",
+      "list": "examples/lists/example-certified/support-certified-tuna/2026-11-05.1.json",
       "patch": [{ "op": "remove", "path": "/x_refs" }],
       "published": "2026-11-05",
       "expect": { "refused": ["source-not-in-refs"] }

@@ -1,0 +1,44 @@
+{
+  "campaign_version": "0.2",
+  "id": "01m77t22g0fdw2mp70djse9t0w",
+  "name": "Example Foods came to Example Island",
+  "publisher": {
+    "name": "Example Chamber of Commerce",
+    "url": "https://moralcart.com/@example-chamber",
+    "contact": "hello@example-chamber.example"
+  },
+  "version": "2026-11-12.1",
+  "updated": "2026-11-12",
+  "review_by": "2027-05-12",
+  "status": "active",
+  "summary": "Example Foods Group opened a cannery in Example Island in 2026 and hired here. We ask shoppers who want to back that choice to pick its brands. Disclosure: Example Foods Group is a paying member of the Chamber.",
+  "exit_criteria": "This list ends if the Example Island cannery closes.",
+
+  "targets": [
+    {
+      "type": "parent",
+      "name": "Example Foods Group",
+      "identifiers": { "brands": ["Example Tuna", "Example Hot Sauce", "Example Cleaning"] },
+      "action": "prefer",
+      "weight": 0.6,
+      "reasons": ["Opened a cannery in Example Island in 2026."],
+      "evidence": [
+        { "title": "Chamber announcement of the new cannery", "url": "https://example-chamber.example/news/cannery", "date": "2026-10-20" }
+      ],
+      "expires": "2027-11-12",
+      "x_source": { "list": "https://moralcart.com/@ownership/example-foods-group.json", "version": "2026-11-01" }
+    }
+  ],
+
+  "x_stance": "prefer",
+  "x_expires": "2027-11-12",
+  "x_tags": ["local", "labor"],
+  "x_refs": [{ "list": "https://moralcart.com/@ownership/example-foods-group.json", "version": "2026-11-01" }],
+  "x_publisher_interests": ["Example Foods Group is a member of the Example Chamber of Commerce."],
+  "x_compensation": {
+    "received": true,
+    "type": ["membership"],
+    "disclosure_url": "https://example-chamber.example/members"
+  },
+  "x_license": "CC-BY-4.0"
+}

@@ -8,19 +8,19 @@
       "basis": "The spec's one line, read as above. The preferred entry repeats its list's compensation disclosure, as a match does.",
       "as_of": "2026-11-27",
       "follows": [
-        { "url": "https://moralcart.com/@buss-island-workers/avoid-ilmenium.json", "pin": "2026-11-10.1", "mode": "enforce" },
-        { "url": "https://moralcart.com/@abacot/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }
+        { "url": "https://moralcart.com/@example-cannery-workers/avoid-example-foods.json", "pin": "2026-11-10.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@example-certified/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }
       ],
       "item": { "gtin": "09521001000116" },
       "expect": {
         "named": [
-          { "name": "Euxenium", "note": "For tuna.", "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0 }
+          { "name": "Better Example Tuna", "note": "For tuna.", "list": "@example-cannery-workers/avoid-example-foods", "version": "2026-11-10.1", "target": 0 }
         ],
         "preferred": [
           {
-            "brand": "mc:brand:euxenium", "name": "Euxenium", "category": "5813",
-            "list": "@abacot/support-certified-tuna", "version": "2026-11-05.1", "target": 0, "action": "prefer", "weight": 0.8,
-            "compensation": { "received": true, "type": ["certification_fee"], "disclosure_url": "https://abacot.example/fees" }
+            "brand": "mc:brand:better-example-tuna", "name": "Better Example Tuna", "category": "5813",
+            "list": "@example-certified/support-certified-tuna", "version": "2026-11-05.1", "target": 0, "action": "prefer", "weight": 0.8,
+            "compensation": { "received": true, "type": ["certification_fee"], "disclosure_url": "https://example-certified.example/fees" }
           }
         ]
       }
@@ -32,13 +32,13 @@
       "basis": "As ALT-101. A named alternative is the publisher's own words about the target and is passed on as written, even when it suits another product. A preferred brand is offered only when one of its products is in the item's own category.",
       "as_of": "2026-11-27",
       "follows": [
-        { "url": "https://moralcart.com/@buss-island-workers/avoid-ilmenium.json", "pin": "2026-11-10.1", "mode": "enforce" },
-        { "url": "https://moralcart.com/@abacot/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }
+        { "url": "https://moralcart.com/@example-cannery-workers/avoid-example-foods.json", "pin": "2026-11-10.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@example-certified/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }
       ],
       "item": { "gtin": "09521003000190" },
       "expect": {
         "named": [
-          { "name": "Euxenium", "note": "For tuna.", "list": "@buss-island-workers/avoid-ilmenium", "version": "2026-11-10.1", "target": 0 }
+          { "name": "Better Example Tuna", "note": "For tuna.", "list": "@example-cannery-workers/avoid-example-foods", "version": "2026-11-10.1", "target": 0 }
         ],
         "preferred": []
       }
@@ -50,8 +50,8 @@
       "basis": "As ALT-101. The item is the preferred brand's own product, so that brand is not offered in place of itself.",
       "as_of": "2026-11-27",
       "follows": [
-        { "url": "https://moralcart.com/@buss-island-workers/avoid-ilmenium.json", "pin": "2026-11-10.1", "mode": "enforce" },
-        { "url": "https://moralcart.com/@abacot/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }
+        { "url": "https://moralcart.com/@example-cannery-workers/avoid-example-foods.json", "pin": "2026-11-10.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@example-certified/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }
       ],
       "item": { "gtin": "09521002000108" },
       "expect": { "named": [], "preferred": [] }
@@ -63,13 +63,13 @@
       "basis": "As ALT-101. A store has no category, so nothing is offered as preferred.",
       "as_of": "2026-12-15",
       "follows": [
-        { "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-12-10.1", "mode": "enforce" },
-        { "url": "https://moralcart.com/@mountweazel/atlantis-local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" }
+        { "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-12-10.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@example-mia/local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" }
       ],
-      "item": { "merchant": "argleton-market.example", "title": "Tin opener" },
+      "item": { "merchant": "example-market.example", "title": "Tin opener" },
       "expect": {
         "named": [
-          { "name": "Agloe General Store", "list": "@torca-watch/avoid-pelopium-tuna", "version": "2026-12-10.1", "target": 3 }
+          { "name": "Example General Store", "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-12-10.1", "target": 3 }
         ],
         "preferred": []
       }

@@ -1,0 +1,90 @@
+{
+  "campaign_version": "0.2",
+  "id": "01m7q8ecg0f8xq58bx6n3qgr7f",
+  "name": "Electronics you can repair",
+  "publisher": {
+    "name": "Example Repair Project",
+    "url": "https://moralcart.com/@example-repair-project",
+    "contact": "desk@example-repair-project.example"
+  },
+  "version": "2027-01-15.1",
+  "updated": "2027-01-15",
+  "review_by": "2027-07-15",
+  "status": "active",
+  "summary": "Example Electronics has ended its care plan and now sells parts, so that entry is resolved and kept for the record. Its earbuds are still sealed shut, as most earbuds are, and its owner sets the policy. Example Repair Project has taken nothing from anyone named here.",
+  "exit_criteria": "Example Electronics sells spare batteries and publishes a repair guide.",
+
+  "targets": [
+    {
+      "type": "product",
+      "name": "Example Electronics Wireless Earbuds",
+      "identifiers": {
+        "gtins": ["09521005000174"],
+        "ids": [{ "authority": "moralcart.com", "id": "mc:product:example-electronics-wireless-earbuds" }]
+      },
+      "action": "avoid",
+      "weight": 0.6,
+      "reasons": ["The battery cannot be replaced."],
+      "evidence": [
+        { "title": "Teardown of the Example Electronics Wireless Earbuds", "url": "https://example-repair-project.example/teardowns/example-electronics-earbuds", "date": "2026-11-02" }
+      ],
+      "expires": "2028-01-15"
+    },
+    {
+      "type": "product",
+      "name": "Example Electronics Care Plan",
+      "identifiers": {
+        "ids": [
+          { "authority": "moralcart.com", "id": "mc:product:example-electronics-care-plan" },
+          { "authority": "example-electronics.example", "id": "care-plan-annual" }
+        ]
+      },
+      "action": "avoid",
+      "weight": 0.4,
+      "reasons": ["Ended on 2027-01-10. Example Electronics sells parts in its place."],
+      "status": "resolved",
+      "expires": "2028-01-15"
+    },
+    {
+      "type": "vendor",
+      "name": "Example General Store",
+      "identifiers": { "domains": ["example-general-store.example"] },
+      "action": "prefer",
+      "weight": 0.5,
+      "reasons": ["Repairs electronics at the counter."],
+      "expires": "2028-01-15"
+    },
+    {
+      "type": "category",
+      "name": "Headphones and headsets",
+      "identifiers": { "taxonomy": [{ "name": "google", "id": "505771" }] },
+      "action": "avoid",
+      "weight": 0.2,
+      "reasons": ["Most are sealed shut. Look for a pair with a battery you can change."],
+      "expires": "2028-01-15"
+    },
+    {
+      "type": "parent",
+      "name": "Example Holdings",
+      "identifiers": {
+        "brands": ["Example Electronics"],
+        "domains": ["example-holdings.example"]
+      },
+      "action": "avoid",
+      "weight": 0.2,
+      "reasons": ["Owns Example Electronics and sets its repair policy."],
+      "expires": "2028-01-15"
+    }
+  ],
+
+  "x_stance": "avoid",
+  "x_expires": "2028-01-15",
+  "x_tags": ["environment.repair", "consumer_rights"],
+  "x_evidence": [
+    { "title": "Teardown of the Example Electronics Wireless Earbuds", "url": "https://example-repair-project.example/teardowns/example-electronics-earbuds", "date": "2026-11-02" }
+  ],
+  "x_publisher_interests": [],
+  "x_compensation": { "received": false, "type": [], "disclosure_url": null },
+  "x_license": "CC-BY-4.0",
+  "x_campaign_url": "https://example-repair-project.example/repair"
+}

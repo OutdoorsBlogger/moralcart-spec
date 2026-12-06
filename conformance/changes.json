@@ -7,9 +7,9 @@
       "title": "A followed list has a new version",
       "since": "2026-11-27",
       "as_of": "2026-12-15",
-      "follows": [{ "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
       "expect": [
-        { "list": "@torca-watch/avoid-pelopium-tuna", "type": "new_version", "version": "2026-12-10.1", "date": "2026-12-10" }
+        { "list": "@example-ocean-watch/avoid-example-tuna", "type": "new_version", "version": "2026-12-10.1", "date": "2026-12-10" }
       ]
     },
     {
@@ -18,7 +18,7 @@
       "title": "Nothing has happened since the day asked about",
       "since": "2026-12-11",
       "as_of": "2026-12-15",
-      "follows": [{ "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-12-10.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-12-10.1", "mode": "enforce" }],
       "expect": []
     },
     {
@@ -28,9 +28,9 @@
       "note": "The publisher stopped the list. Its status went from active to lifted, in a new version with no targets.",
       "since": "2026-11-27",
       "as_of": "2026-12-31",
-      "follows": [{ "url": "https://moralcart.com/@testentry/my-first-list.json", "pin": "2026-11-25.1", "mode": "advise" }],
+      "follows": [{ "url": "https://moralcart.com/@example-newcomer/my-first-list.json", "pin": "2026-11-25.1", "mode": "advise" }],
       "expect": [
-        { "list": "@testentry/my-first-list", "type": "new_version", "version": "2026-12-20.1", "date": "2026-12-20", "status": { "from": "active", "to": "lifted" } }
+        { "list": "@example-newcomer/my-first-list", "type": "new_version", "version": "2026-12-20.1", "date": "2026-12-20", "status": { "from": "active", "to": "lifted" } }
       ]
     },
     {
@@ -40,9 +40,9 @@
       "note": "The date given is the list's end date, its x_expires.",
       "since": "2027-11-01",
       "as_of": "2027-11-20",
-      "follows": [{ "url": "https://moralcart.com/@buss-island-workers/avoid-ilmenium.json", "pin": "2026-11-10.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@example-cannery-workers/avoid-example-foods.json", "pin": "2026-11-10.1", "mode": "enforce" }],
       "expect": [
-        { "list": "@buss-island-workers/avoid-ilmenium", "type": "expired", "version": "2026-11-10.1", "date": "2027-11-10" }
+        { "list": "@example-cannery-workers/avoid-example-foods", "type": "expired", "version": "2026-11-10.1", "date": "2027-11-10" }
       ]
     },
     {
@@ -52,9 +52,9 @@
       "note": "No agent uses a watched list, so check leaves it out. Hearing about its changes is what a watch follow is for.",
       "since": "2026-11-27",
       "as_of": "2026-12-15",
-      "follows": [{ "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "mode": "watch" }],
+      "follows": [{ "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "mode": "watch" }],
       "expect": [
-        { "list": "@torca-watch/avoid-pelopium-tuna", "type": "new_version", "version": "2026-12-10.1", "date": "2026-12-10" }
+        { "list": "@example-ocean-watch/avoid-example-tuna", "type": "new_version", "version": "2026-12-10.1", "date": "2026-12-10" }
       ]
     },
     {
@@ -64,14 +64,14 @@
       "since": "2026-11-27",
       "as_of": "2027-03-01",
       "follows": [
-        { "url": "https://moralcart.com/@testentry/my-first-list.json", "pin": "2026-11-25.1", "mode": "advise" },
-        { "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
-        { "url": "https://moralcart.com/@abacot/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }
+        { "url": "https://moralcart.com/@example-newcomer/my-first-list.json", "pin": "2026-11-25.1", "mode": "advise" },
+        { "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@example-certified/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }
       ],
       "expect": [
-        { "list": "@torca-watch/avoid-pelopium-tuna", "type": "new_version", "version": "2026-12-10.1", "date": "2026-12-10" },
-        { "list": "@testentry/my-first-list", "type": "new_version", "version": "2026-12-20.1", "date": "2026-12-20", "status": { "from": "active", "to": "lifted" } },
-        { "list": "@testentry/my-first-list", "type": "expired", "version": "2026-12-20.1", "date": "2027-02-25" }
+        { "list": "@example-ocean-watch/avoid-example-tuna", "type": "new_version", "version": "2026-12-10.1", "date": "2026-12-10" },
+        { "list": "@example-newcomer/my-first-list", "type": "new_version", "version": "2026-12-20.1", "date": "2026-12-20", "status": { "from": "active", "to": "lifted" } },
+        { "list": "@example-newcomer/my-first-list", "type": "expired", "version": "2026-12-20.1", "date": "2027-02-25" }
       ]
     },
     {
@@ -81,11 +81,11 @@
       "basis": "The spec calls changes a feed of new versions and status changes and gives it no detail. buyer.md asks agents to tell their owner what a newer version would add. Here the event names the targets that came and went, each as its type and name.",
       "since": "2026-11-27",
       "as_of": "2026-12-15",
-      "follows": [{ "url": "https://moralcart.com/@torca-watch/avoid-pelopium-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
       "expect": [
         {
-          "list": "@torca-watch/avoid-pelopium-tuna", "type": "new_version", "version": "2026-12-10.1", "date": "2026-12-10",
-          "added": ["vendor: Argleton Market"],
+          "list": "@example-ocean-watch/avoid-example-tuna", "type": "new_version", "version": "2026-12-10.1", "date": "2026-12-10",
+          "added": ["vendor: Example Market"],
           "removed": ["category: Canned seafood"]
         }
       ]

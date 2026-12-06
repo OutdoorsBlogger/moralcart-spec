@@ -1,0 +1,19 @@
+{
+  "campaign_version": "0.2",
+  "id": "01m8997dg08byttbz5gjdcc7b6",
+  "name": "My first list",
+  "publisher": {
+    "name": "Example Newcomer",
+    "url": "https://moralcart.com/@example-newcomer"
+  },
+  "version": "2026-12-20.1",
+  "updated": "2026-12-20",
+  "review_by": "2027-02-25",
+  "status": "lifted",
+  "summary": "I have stopped this list. It names nobody now.",
+  "targets": [],
+  "x_stance": "avoid",
+  "x_expires": "2027-02-25",
+  "x_compensation": { "received": false },
+  "x_license": "CC0-1.0"
+}

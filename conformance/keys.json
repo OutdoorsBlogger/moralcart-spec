@@ -2,25 +2,25 @@
   "note": "Test keys for the example publishers. The seeds are public on purpose, so that anyone can reproduce the signatures. Never use them for anything else.",
   "encoding": "A public key is 32 bytes as base64url without padding. A seed is 32 bytes as hex.",
   "publishers": {
-    "torca-watch": {
+    "example-ocean-watch": {
       "keys": [
         {
-          "public": "KPyoZ8tAreOYL-f4RO4gPAg03_wizXuqdyaGBpj2Ncw",
-          "seed_hex": "60d0c6ce82156c0dec19b211d6f43b398aff7cda154117e0075a1f6546ec2e77",
+          "public": "BOWevDcPGbkfIJkTTu-HeA9rGu3MilXZgich5ilQEB8",
+          "seed_hex": "c8368ddd99d62824d168978126ec6848b9a9d9cdf69c338ca02e9fd090b56fc0",
           "status": "current"
         },
         {
-          "public": "b5OCJE1qZwR8eCM9Aj1pYMOe2MNS8HXTQY-fGCxwkP8",
-          "seed_hex": "82062cdf651dbfc71cb397962eed4cb6d3702f1fd3b80a382ddba678031724ff",
+          "public": "S6b54G6fwMpBM7L7UvCldNLJSaKqpbzOOfk4dsli6jc",
+          "seed_hex": "4770eae8f53ac051d082ee99d5bb65a0e52762e8173c2584955e82815b556018",
           "status": "retired"
         }
       ]
     },
-    "abacot": {
+    "example-certified": {
       "keys": [
         {
-          "public": "fe1Us4mBBOdJ-yZt7Jq65ot1aGuaAR9Q9jm4qYoHTOo",
-          "seed_hex": "fcf5b992400195ae4d8ac409932487831979942c76ee94b864ca66f945b74c06",
+          "public": "ovftszS-I2iwQryMfjL_NUfTqUHO5ia2tVlk7UE28G0",
+          "seed_hex": "1587f2a4b78327d283e9a29214433f17b8ba775e500794f327d9c2fc24ca03ce",
           "status": "current"
         }
       ]
@@ -34,56 +34,56 @@
         }
       ]
     },
-    "buss-island-workers": {
+    "example-cannery-workers": {
       "keys": [
         {
-          "public": "nXPgMpYDXUEhA_0W7Uhp6UsH33TNZpZjRs6T7skkZpg",
-          "seed_hex": "2e5eed4bfffe7563eef6476fbf3ee88da0b6b083f241cc98bda90d41a56e62be",
+          "public": "4VO0rTKLjD2brY00fVG9pJq0acQi-Pjj1gQ69e3C-jU",
+          "seed_hex": "e5d286cba421c0c06a3eece183e822df4b54bc736563d38db394a3d959c0e048",
           "status": "current"
         }
       ]
     },
-    "estotiland-chamber": {
+    "example-chamber": {
       "keys": [
         {
-          "public": "NYKglUf-spUKYqmbnyQjXoaRvpuZCAbBVZSqMIJHnoY",
-          "seed_hex": "9d1fae30d81af13d7b9b7208de7919aad7a860e3312ef4ea284a35994cb17378",
+          "public": "Pir_AQl-sS-BdhvSPyXVL4XDM-VXIT6CJTFB7CjaqyU",
+          "seed_hex": "7467ef521d0faacb48e7d8310cdba7412f612c605b2e3c3f090f641708166f8e",
           "status": "current"
         }
       ]
     },
-    "mountweazel": {
+    "example-mia": {
       "keys": [
         {
-          "public": "nCRCUMh_iCOh0pUu-KztAfdxgxJBOAYyo3ZGtIDanT8",
-          "seed_hex": "0612377d9b453680e894dd839e71598ce87a00620317c480446da34771ed4872",
+          "public": "e02XryT79B4J0UCCAPRZGjg2562qG_nsG0A8fTxsuSI",
+          "seed_hex": "24da75a3e9504917ffe04c41a6d9a8540527ecfc841de6616198a8fb6e79d512",
           "status": "current"
         }
       ]
     },
-    "testentry": {
+    "example-newcomer": {
       "keys": [
         {
-          "public": "nAAdvDM-SXnXLjP0np3a2u3JVXOxo6KhZgFKg8i_e4c",
-          "seed_hex": "a824f2b97a0a30d0d97c2039292f65e2f8c5e257952f040eb341f0ac7e959184",
+          "public": "pqjGTeNm91CRZoMHiuZq26_ULNk85lhS1VYIWAxgiP0",
+          "seed_hex": "ee30fb8995d50527b6003912316fb7a66e80b0bf87e2149f439fc0125b202fb0",
           "status": "current"
         }
       ]
     },
-    "esquivalience": {
+    "example-repair-project": {
       "keys": [
         {
-          "public": "0cOzGwYE4mBVX2zSYZ06DOVoFPa0cRGt8qqtSNdHTHg",
-          "seed_hex": "6bd8d7c84f021e79b904337c35c3a446feed553452e8ea8398e841fe2b8df985",
+          "public": "d2kzInleO89tum0mcJSQDvDPJ21621mAY-WmT_78K4I",
+          "seed_hex": "255fcc4edb92fef746845e7d93f28ed5819ba3b27ad504041060910ace59e3d4",
           "status": "current"
         }
       ]
     },
-    "phantomnation": {
+    "example-press": {
       "keys": [
         {
-          "public": "hUN77nbdZE3XeVggB3p3h1FDuH3BQBBGI8jP1DS8g_0",
-          "seed_hex": "1e8623d67fa7daf3b764d10e4e55d319e00c4f53c9ecd064e228f8298cc4df02",
+          "public": "paGXFgKNUzIXIubekv7GIQF14za4IhJuV6VYvxI6vZA",
+          "seed_hex": "4437df78f7e53f4a53385358a76722eda5e67b5cf9ec297fd8cd83ce77233be0",
           "status": "current"
         }
       ]

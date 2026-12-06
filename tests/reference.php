@@ -44,38 +44,38 @@ $report->same('00200000000004', Gtin::normalize('200000000004'), 'a GTIN-12 is p
 
 // ---- domains ----
 foreach ([
-    'agloe-general.example' => 'agloe-general.example',
-    'www.agloe-general.example' => 'agloe-general.example',
-    'WWW.Agloe-General.EXAMPLE' => 'agloe-general.example',
-    'https://shop.agloe-general.example/products/tin-opener?x=1' => 'agloe-general.example',
-    'agloe-general.example:8443' => 'agloe-general.example',
-    'agloe-general.example.' => 'agloe-general.example',
+    'example-general-store.example' => 'example-general-store.example',
+    'www.example-general-store.example' => 'example-general-store.example',
+    'WWW.Example-General-Store.EXAMPLE' => 'example-general-store.example',
+    'https://shop.example-general-store.example/products/tin-opener?x=1' => 'example-general-store.example',
+    'example-general-store.example:8443' => 'example-general-store.example',
+    'example-general-store.example.' => 'example-general-store.example',
     'example' => null,
     'not a domain' => null,
     '' => null,
 ] as $input => $expected) {
     $report->same($expected, Domain::registrable((string) $input), "Domain::registrable('$input')");
 }
-$report->check(Domain::isRegistrable('agloe-general.example'), 'a registrable domain is written as one');
-$report->check(!Domain::isRegistrable('shop.agloe-general.example'), 'a host under a domain is not');
+$report->check(Domain::isRegistrable('example-general-store.example'), 'a registrable domain is written as one');
+$report->check(!Domain::isRegistrable('shop.example-general-store.example'), 'a host under a domain is not');
 
 // ---- names ----
 foreach ([
-    'Pelopium' => 'pelopium',
-    '  PELOPIUM  ' => 'pelopium',
-    'Pelopium™' => 'pelopium',
-    'Pelopium & Vesbium' => 'pelopium and vesbium',
-    "Ptene's" => 'ptenes',
-    'Pelopium-Tuna' => 'pelopium tuna',
-    'Pélopium' => 'pelopium',
-    'Ｐｅｌｏｐｉｕｍ' => 'pelopium',
-    'P.T.E.N.E.' => 'ptene',
-    'Buss Island Cannery Workers\' Union' => 'buss island cannery workers union',
+    'Example Tuna' => 'example tuna',
+    '  EXAMPLE TUNA  ' => 'example tuna',
+    'Example Tuna™' => 'example tuna',
+    'Example Tuna & Example Hot Sauce' => 'example tuna and example hot sauce',
+    "Example Apparel's" => 'example apparels',
+    'Example-Tuna' => 'example tuna',
+    'Éxample Tuna' => 'example tuna',
+    'Ｅｘａｍｐｌｅ' => 'example',
+    'E.X.A.M.P.L.E.' => 'example',
+    'Example Bay Cannery Workers\' Union' => 'example bay cannery workers union',
     '!!!' => '',
 ] as $input => $expected) {
     $report->same($expected, NameNormalizer::normalize((string) $input), "NameNormalizer::normalize('$input')");
 }
-$report->same('pelopium tuna', NameNormalizer::normalize(NameNormalizer::normalize('Pelopium-Tuna')), 'normalizing twice changes nothing');
+$report->same('example tuna', NameNormalizer::normalize(NameNormalizer::normalize('Example-Tuna')), 'normalizing twice changes nothing');
 $report->same(1, NameNormalizer::VERSION, 'the normalizer version');
 
 // ---- the 12 month limit ----
@@ -92,10 +92,10 @@ $report->check(PublishRules::isDay('2028-02-29') && !PublishRules::isDay('2027-0
 // ---- a category target covers the categories under it ----
 // No example list targets a category above a product's own, so this is built here.
 $registry = Registry::load(ROOT . '/conformance/registry');
-$report->same(['5813', '4629', '432', '422', '412'], $registry->categoriesOf('pelopium-chunk-light-tuna'), 'the categories above canned seafood');
+$report->same(['5813', '4629', '432', '422', '412'], $registry->categoriesOf('example-tuna-chunk-light'), 'the categories above canned seafood');
 $folder = sys_get_temp_dir() . '/moralcart-spec-test-' . bin2hex(random_bytes(6));
 mkdir($folder);
-$list = readJson(ROOT . '/examples/lists/testentry/my-first-list/2026-11-25.1.json');
+$list = readJson(ROOT . '/examples/lists/example-newcomer/my-first-list/2026-11-25.1.json');
 $list->targets = [(object) [
     'type' => 'category',
     'name' => 'Food',
@@ -105,15 +105,15 @@ $list->targets = [(object) [
 ]];
 file_put_contents("$folder/list.json", json_encode($list));
 file_put_contents("$folder/library.json", json_encode(['lists' => [[
-    'url' => 'https://moralcart.com/@testentry/my-first-list.json',
-    'list' => '@testentry/my-first-list',
+    'url' => 'https://moralcart.com/@example-newcomer/my-first-list.json',
+    'list' => '@example-newcomer/my-first-list',
     'versions' => [['version' => '2026-11-25.1', 'published' => '2026-11-25', 'file' => 'list.json']],
 ]]]));
 $matcher = new Matcher($registry, Library::load("$folder/library.json", $folder));
-$follows = [(object) ['url' => 'https://moralcart.com/@testentry/my-first-list.json', 'pin' => '2026-11-25.1', 'mode' => 'enforce']];
+$follows = [(object) ['url' => 'https://moralcart.com/@example-newcomer/my-first-list.json', 'pin' => '2026-11-25.1', 'mode' => 'enforce']];
 $result = $matcher->check([(object) ['gtin' => '09521001000116'], (object) ['gtin' => '09521004000182']], $follows, '2026-11-27');
 $report->same(
-    ['gtin -> mc:product:pelopium-chunk-light-tuna', 'product category 5813', 'category under a targeted category 422'],
+    ['gtin -> mc:product:example-tuna-chunk-light', 'product category 5813', 'category under a targeted category 422'],
     $result['items'][0]['matches'][0]['path'] ?? null,
     'a product matches a category target two levels above its own category'
 );
