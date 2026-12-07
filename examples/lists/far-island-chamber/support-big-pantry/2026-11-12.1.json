@@ -1,0 +1,44 @@
+{
+  "campaign_version": "0.2",
+  "id": "01m77t22g0fdw2mp70djse9t0w",
+  "name": "Big Pantry came to Far Island",
+  "publisher": {
+    "name": "Far Island Chamber of Commerce",
+    "url": "https://moralcart.com/@far-island-chamber",
+    "contact": "hello@far-island-chamber.example"
+  },
+  "version": "2026-11-12.1",
+  "updated": "2026-11-12",
+  "review_by": "2027-05-12",
+  "status": "active",
+  "summary": "Big Pantry Group opened a cannery on Far Island in 2026 and hired here. We ask shoppers who want to back that choice to pick its brands. Disclosure: Big Pantry Group is a paying member of the Chamber.",
+  "exit_criteria": "This list ends if the Far Island cannery closes.",
+
+  "targets": [
+    {
+      "type": "parent",
+      "name": "Big Pantry Group",
+      "identifiers": { "brands": ["Big Tuna Co.", "Pantry Fire Hot Sauce", "Wiped Counter Co."] },
+      "action": "prefer",
+      "weight": 0.6,
+      "reasons": ["Opened a cannery on Far Island in 2026."],
+      "evidence": [
+        { "title": "Chamber announcement of the new cannery", "url": "https://far-island-chamber.example/news/cannery", "date": "2026-10-20" }
+      ],
+      "expires": "2027-11-12",
+      "x_source": { "list": "https://moralcart.com/@ownership/big-pantry-group.json", "version": "2026-11-01" }
+    }
+  ],
+
+  "x_stance": "prefer",
+  "x_expires": "2027-11-12",
+  "x_tags": ["local", "labor"],
+  "x_refs": [{ "list": "https://moralcart.com/@ownership/big-pantry-group.json", "version": "2026-11-01" }],
+  "x_publisher_interests": ["Big Pantry Group is a member of the Far Island Chamber of Commerce."],
+  "x_compensation": {
+    "received": true,
+    "type": ["membership"],
+    "disclosure_url": "https://far-island-chamber.example/members"
+  },
+  "x_license": "CC-BY-4.0"
+}

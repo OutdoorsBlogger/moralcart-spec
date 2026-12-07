@@ -1,0 +1,68 @@
+{
+  "campaign_version": "0.2",
+  "id": "01m7q8ecg0f8xq58bx6n3qgr7f",
+  "name": "Electronics you can repair",
+  "publisher": {
+    "name": "Fixable Electronics Project",
+    "url": "https://moralcart.com/@fixable-electronics",
+    "contact": "desk@fixable-electronics.example"
+  },
+  "version": "2026-11-18.1",
+  "updated": "2026-11-18",
+  "review_by": "2027-05-18",
+  "status": "active",
+  "summary": "Plain Earbuds Co. seals its earbuds shut and sells a care plan in place of spare parts. We ask shoppers to lean away from both until parts are sold. Fixable Electronics Project has taken nothing from anyone named here.",
+  "exit_criteria": "Plain Earbuds Co. sells spare batteries and publishes a repair guide.",
+
+  "targets": [
+    {
+      "type": "product",
+      "name": "Plain Earbuds Co. Wireless Earbuds",
+      "identifiers": {
+        "gtins": ["09521005000174"],
+        "ids": [{ "authority": "moralcart.com", "id": "mc:product:plain-earbuds-co-wireless-earbuds" }]
+      },
+      "action": "avoid",
+      "weight": 0.6,
+      "reasons": ["The battery cannot be replaced."],
+      "evidence": [
+        { "title": "Teardown of the Plain Earbuds Co. Wireless Earbuds", "url": "https://fixable-electronics.example/teardowns/plain-earbuds-co-earbuds", "date": "2026-11-02" }
+      ],
+      "expires": "2027-11-18"
+    },
+    {
+      "type": "product",
+      "name": "Plain Earbuds Co. Care Plan",
+      "identifiers": {
+        "ids": [
+          { "authority": "moralcart.com", "id": "mc:product:plain-earbuds-co-care-plan" },
+          { "authority": "plain-earbuds-co.example", "id": "care-plan-annual" }
+        ]
+      },
+      "action": "avoid",
+      "weight": 0.4,
+      "reasons": ["A subscription that replaces the product in place of a repair."],
+      "expires": "2027-11-18"
+    },
+    {
+      "type": "vendor",
+      "name": "Corner General Store",
+      "identifiers": { "domains": ["corner-general-store.example"] },
+      "action": "prefer",
+      "weight": 0.5,
+      "reasons": ["Repairs electronics at the counter."],
+      "expires": "2027-11-18"
+    }
+  ],
+
+  "x_stance": "avoid",
+  "x_expires": "2027-11-18",
+  "x_tags": ["environment.repair", "consumer_rights"],
+  "x_evidence": [
+    { "title": "Teardown of the Plain Earbuds Co. Wireless Earbuds", "url": "https://fixable-electronics.example/teardowns/plain-earbuds-co-earbuds", "date": "2026-11-02" }
+  ],
+  "x_publisher_interests": [],
+  "x_compensation": { "received": false, "type": [], "disclosure_url": null },
+  "x_license": "CC-BY-4.0",
+  "x_campaign_url": "https://fixable-electronics.example/repair"
+}

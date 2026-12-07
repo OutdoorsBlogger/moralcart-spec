@@ -10,7 +10,7 @@ Reference lists are MoralCart's own format. buyer.md does not define them, and a
 
 ## The envelope
 
-`examples/lists/ownership/example-foods-group/2026-11-01.json`:
+`examples/lists/ownership/big-pantry-group/2026-11-01.json`:
 
 ```json
 {
@@ -19,15 +19,15 @@ Reference lists are MoralCart's own format. buyer.md does not define them, and a
   "type": "reference",
   "publisher": "moralcart.com/@ownership",
   "version": "2026-11-01",
-  "title": "Brands owned by Example Foods Group",
-  "summary": "The brands Example Foods Group owns, from its own annual report.",
+  "title": "Brands owned by Big Pantry Group",
+  "summary": "The brands Big Pantry Group owns, from its own annual report.",
 
   "assertions": [
-    { "subject": "mc:brand:example-tuna", "predicate": "owned_by", "object": "mc:org:example-foods-group", "since": "2019", "source": "https://example-foods.example/annual-report-2025" }
+    { "subject": "mc:brand:big-tuna-co", "predicate": "owned_by", "object": "mc:org:big-pantry-group", "since": "2019", "source": "https://big-pantry-group.example/annual-report-2025" }
   ],
 
   "reasons": { "tags": ["ownership"] },
-  "evidence": [{ "url": "https://example-foods.example/annual-report-2025", "title": "Example Foods Group annual report 2025", "date": "2026-03-31" }],
+  "evidence": [{ "url": "https://big-pantry-group.example/annual-report-2025", "title": "Big Pantry Group annual report 2025", "date": "2026-03-31" }],
   "status": "active",
   "dates": { "created": "2026-11-01", "expires": "2027-11-01" },
 

@@ -6,7 +6,7 @@
       "status": "fixed",
       "title": "Followers split by level, small figures shown as 'fewer than 5', watch follows left out",
       "note": "Ten accounts follow this list by email level. Three of them only watch it, so seven are followers. Two paid accounts and one organization follow it, and each of those figures is below 5.",
-      "list": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json",
+      "list": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json",
       "expect": { "followers": { "email": 7, "paid": "fewer than 5", "verified_org": "fewer than 5" } }
     },
     {
@@ -14,7 +14,7 @@
       "status": "proposed",
       "title": "A list nobody follows shows 'fewer than 5' as well",
       "basis": "The spec says a figure below 5 is shown as 'fewer than 5'. Here that includes zero, so the words do not give away that a figure is between 1 and 4. The one stored follow of this list is a watch follow, which is not a follower.",
-      "list": "https://moralcart.com/@example-newcomer/my-first-list.json",
+      "list": "https://moralcart.com/@first-timer/my-first-list.json",
       "expect": { "followers": { "email": "fewer than 5", "paid": "fewer than 5", "verified_org": "fewer than 5" } }
     },
     {
@@ -22,7 +22,7 @@
       "status": "proposed",
       "title": "A follow of a publisher's profile counts for each of its lists, once for each account",
       "basis": "The spec says a follow of a profile stands for a follow of each of its lists. It does not say that such a follow is counted on each list. Here it is, and an account that follows both the profile and the list is one follower.",
-      "list": "https://moralcart.com/@example-certified/support-certified-tuna.json",
+      "list": "https://moralcart.com/@fair-crew-seal/support-certified-tuna.json",
       "expect": { "followers": { "email": 6, "paid": "fewer than 5", "verified_org": "fewer than 5" } }
     },
     {
@@ -30,7 +30,7 @@
       "status": "proposed",
       "title": "Co-signers split by level, as plain numbers",
       "basis": "The spec splits co-signers by level and states the 'fewer than 5' rule for followers. A co-sign is public and shown by name on the list, so here its counts are not masked.",
-      "list": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json",
+      "list": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json",
       "expect": { "cosigners": { "email": 0, "paid": 0, "verified_org": 2 } }
     }
   ]

@@ -1,0 +1,33 @@
+{
+  "campaign_version": "0.2",
+  "id": "local-shops",
+  "name": "My local shops",
+  "publisher": {
+    "name": "Mia",
+    "url": "https://mia-shops.example",
+    "contact": "mia@mia-shops.example"
+  },
+  "version": "2026.11.1",
+  "version_url": "https://mia-shops.example/lists/local-shops/2026.11.1.json",
+  "updated": "2026-11-20",
+  "review_by": "2027-05-20",
+  "status": "active",
+  "summary": "Shops near me that I like to buy from. Nobody paid to be here.",
+  "targets": [
+    {
+      "type": "vendor",
+      "name": "Corner General Store",
+      "identifiers": { "domains": ["corner-general-store.example"] },
+      "action": "prefer",
+      "weight": 0.6,
+      "reasons": ["Close to home, and it mends what it sells."]
+    },
+    {
+      "type": "brand",
+      "name": "Garden Shed Tools",
+      "action": "prefer",
+      "reasons": ["Garden tools made to last."],
+      "expires": "2027-11-20"
+    }
+  ]
+}

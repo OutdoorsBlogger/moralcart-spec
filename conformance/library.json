@@ -2,104 +2,104 @@
   "note": "Every list the test cases use: its address, the name a match gives it, and each version with the day it was published. A case that runs 'as of' a day sees only the versions published on or before it. A version with 'withdrawn' was taken down on that day: it keeps its place in the record and is no longer served from that day on.",
   "lists": [
     {
-      "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json",
-      "list": "@example-ocean-watch/avoid-example-tuna",
+      "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json",
+      "list": "@tuna-watch/avoid-big-tuna-co",
       "kind": "campaign",
       "versions": [
-        { "version": "2026-11-22.1", "published": "2026-11-22", "file": "examples/lists/example-ocean-watch/avoid-example-tuna/2026-11-22.1.json" },
-        { "version": "2026-12-10.1", "published": "2026-12-10", "withdrawn": "2027-08-01", "file": "examples/lists/example-ocean-watch/avoid-example-tuna/2026-12-10.1.json" }
+        { "version": "2026-11-22.1", "published": "2026-11-22", "file": "examples/lists/tuna-watch/avoid-big-tuna-co/2026-11-22.1.json" },
+        { "version": "2026-12-10.1", "published": "2026-12-10", "withdrawn": "2027-08-01", "file": "examples/lists/tuna-watch/avoid-big-tuna-co/2026-12-10.1.json" }
       ]
     },
     {
-      "url": "https://moralcart.com/@example-certified/support-certified-tuna.json",
-      "list": "@example-certified/support-certified-tuna",
+      "url": "https://moralcart.com/@fair-crew-seal/support-certified-tuna.json",
+      "list": "@fair-crew-seal/support-certified-tuna",
       "kind": "campaign",
       "versions": [
-        { "version": "2026-11-05.1", "published": "2026-11-05", "file": "examples/lists/example-certified/support-certified-tuna/2026-11-05.1.json" }
+        { "version": "2026-11-05.1", "published": "2026-11-05", "file": "examples/lists/fair-crew-seal/support-certified-tuna/2026-11-05.1.json" }
       ]
     },
     {
-      "url": "https://moralcart.com/@example-cannery-workers/avoid-example-foods.json",
-      "list": "@example-cannery-workers/avoid-example-foods",
+      "url": "https://moralcart.com/@near-bay-cannery-workers/avoid-big-pantry.json",
+      "list": "@near-bay-cannery-workers/avoid-big-pantry",
       "kind": "campaign",
       "versions": [
-        { "version": "2026-11-10.1", "published": "2026-11-10", "file": "examples/lists/example-cannery-workers/avoid-example-foods/2026-11-10.1.json" }
+        { "version": "2026-11-10.1", "published": "2026-11-10", "file": "examples/lists/near-bay-cannery-workers/avoid-big-pantry/2026-11-10.1.json" }
       ]
     },
     {
-      "url": "https://moralcart.com/@example-chamber/support-example-foods.json",
-      "list": "@example-chamber/support-example-foods",
+      "url": "https://moralcart.com/@far-island-chamber/support-big-pantry.json",
+      "list": "@far-island-chamber/support-big-pantry",
       "kind": "campaign",
       "versions": [
-        { "version": "2026-11-12.1", "published": "2026-11-12", "file": "examples/lists/example-chamber/support-example-foods/2026-11-12.1.json" }
+        { "version": "2026-11-12.1", "published": "2026-11-12", "file": "examples/lists/far-island-chamber/support-big-pantry/2026-11-12.1.json" }
       ]
     },
     {
-      "url": "https://moralcart.com/@example-chamber/example-islander-owned.json",
-      "list": "@example-chamber/example-islander-owned",
+      "url": "https://moralcart.com/@far-island-chamber/far-islander-owned.json",
+      "list": "@far-island-chamber/far-islander-owned",
       "kind": "campaign",
       "versions": [
-        { "version": "2026-11-14.1", "published": "2026-11-14", "withdrawn": "2027-03-01", "file": "examples/lists/example-chamber/example-islander-owned/2026-11-14.1.json" }
+        { "version": "2026-11-14.1", "published": "2026-11-14", "withdrawn": "2027-03-01", "file": "examples/lists/far-island-chamber/far-islander-owned/2026-11-14.1.json" }
       ]
     },
     {
-      "url": "https://moralcart.com/@example-mia/local-shops.json",
-      "list": "@example-mia/local-shops",
+      "url": "https://moralcart.com/@mia-shops/local-shops.json",
+      "list": "@mia-shops/local-shops",
       "kind": "campaign",
       "versions": [
-        { "version": "2026-11-20.1", "published": "2026-11-20", "file": "examples/lists/example-mia/local-shops/2026-11-20.1.json" }
+        { "version": "2026-11-20.1", "published": "2026-11-20", "file": "examples/lists/mia-shops/local-shops/2026-11-20.1.json" }
       ]
     },
     {
-      "url": "https://moralcart.com/@example-newcomer/my-first-list.json",
-      "list": "@example-newcomer/my-first-list",
+      "url": "https://moralcart.com/@first-timer/my-first-list.json",
+      "list": "@first-timer/my-first-list",
       "kind": "campaign",
       "versions": [
-        { "version": "2026-11-25.1", "published": "2026-11-25", "file": "examples/lists/example-newcomer/my-first-list/2026-11-25.1.json" },
-        { "version": "2026-12-20.1", "published": "2026-12-20", "file": "examples/lists/example-newcomer/my-first-list/2026-12-20.1.json" }
+        { "version": "2026-11-25.1", "published": "2026-11-25", "file": "examples/lists/first-timer/my-first-list/2026-11-25.1.json" },
+        { "version": "2026-12-20.1", "published": "2026-12-20", "file": "examples/lists/first-timer/my-first-list/2026-12-20.1.json" }
       ]
     },
     {
-      "url": "https://moralcart.com/@example-repair-project/repairable-electronics.json",
-      "list": "@example-repair-project/repairable-electronics",
+      "url": "https://moralcart.com/@fixable-electronics/repairable-electronics.json",
+      "list": "@fixable-electronics/repairable-electronics",
       "kind": "campaign",
       "versions": [
-        { "version": "2026-11-18.1", "published": "2026-11-18", "file": "examples/lists/example-repair-project/repairable-electronics/2026-11-18.1.json" },
-        { "version": "2027-01-15.1", "published": "2027-01-15", "file": "examples/lists/example-repair-project/repairable-electronics/2027-01-15.1.json" }
+        { "version": "2026-11-18.1", "published": "2026-11-18", "file": "examples/lists/fixable-electronics/repairable-electronics/2026-11-18.1.json" },
+        { "version": "2027-01-15.1", "published": "2027-01-15", "file": "examples/lists/fixable-electronics/repairable-electronics/2027-01-15.1.json" }
       ]
     },
     {
-      "url": "https://moralcart.com/@example-press/things-that-last.json",
-      "list": "@example-press/things-that-last",
+      "url": "https://moralcart.com/@buyers-report/things-that-last.json",
+      "list": "@buyers-report/things-that-last",
       "kind": "campaign",
       "versions": [
-        { "version": "2026-11-24.1", "published": "2026-11-24", "file": "examples/lists/example-press/things-that-last/2026-11-24.1.json" }
+        { "version": "2026-11-24.1", "published": "2026-11-24", "file": "examples/lists/buyers-report/things-that-last/2026-11-24.1.json" }
       ]
     },
     {
-      "url": "https://example-mia.example/lists/local-shops.json",
-      "list": "https://example-mia.example/lists/local-shops.json",
+      "url": "https://mia-shops.example/lists/local-shops.json",
+      "list": "https://mia-shops.example/lists/local-shops.json",
       "kind": "campaign",
       "hosted": "elsewhere",
       "versions": [
-        { "version": "2026.11.1", "published": "2026-11-20", "file": "examples/elsewhere/example-mia.example/lists/local-shops.json" }
+        { "version": "2026.11.1", "published": "2026-11-20", "file": "examples/elsewhere/mia-shops.example/lists/local-shops.json" }
       ]
     },
     {
-      "url": "https://moralcart.com/@ownership/example-foods-group.json",
-      "list": "@ownership/example-foods-group",
+      "url": "https://moralcart.com/@ownership/big-pantry-group.json",
+      "list": "@ownership/big-pantry-group",
       "kind": "reference",
       "versions": [
-        { "version": "2026-11-01", "published": "2026-11-01", "file": "examples/lists/ownership/example-foods-group/2026-11-01.json" },
-        { "version": "2026-12-01", "published": "2026-12-01", "file": "examples/lists/ownership/example-foods-group/2026-12-01.json" }
+        { "version": "2026-11-01", "published": "2026-11-01", "file": "examples/lists/ownership/big-pantry-group/2026-11-01.json" },
+        { "version": "2026-12-01", "published": "2026-12-01", "file": "examples/lists/ownership/big-pantry-group/2026-12-01.json" }
       ]
     },
     {
-      "url": "https://moralcart.com/@example-certified/pole-and-line-certified.json",
-      "list": "@example-certified/pole-and-line-certified",
+      "url": "https://moralcart.com/@fair-crew-seal/pole-and-line-certified.json",
+      "list": "@fair-crew-seal/pole-and-line-certified",
       "kind": "reference",
       "versions": [
-        { "version": "2026-11-01", "published": "2026-11-01", "file": "examples/lists/example-certified/pole-and-line-certified/2026-11-01.json" }
+        { "version": "2026-11-01", "published": "2026-11-01", "file": "examples/lists/fair-crew-seal/pole-and-line-certified/2026-11-01.json" }
       ]
     }
   ]

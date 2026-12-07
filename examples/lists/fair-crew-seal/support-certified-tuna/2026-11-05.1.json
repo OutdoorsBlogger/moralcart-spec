@@ -1,0 +1,48 @@
+{
+  "campaign_version": "0.2",
+  "id": "01m6ns91g04vc1eyg4hpe8bbvx",
+  "name": "Tuna caught by pole and line",
+  "publisher": {
+    "name": "Fair Crew Seal",
+    "url": "https://moralcart.com/@fair-crew-seal",
+    "contact": "standards@fair-crew-seal.example"
+  },
+  "version": "2026-11-05.1",
+  "updated": "2026-11-05",
+  "review_by": "2027-05-05",
+  "status": "active",
+  "summary": "Brands whose tuna Fair Crew Seal has certified as caught by pole and line. Disclosure: every brand on this list paid Fair Crew Seal a certification fee. The fee is the same for every applicant and does not depend on the result.",
+  "exit_criteria": "A brand leaves this list when its certificate ends or is withdrawn.",
+
+  "targets": [
+    {
+      "type": "brand",
+      "name": "Small Boat Tuna",
+      "identifiers": {
+        "domains": ["small-boat-tuna.example"],
+        "ids": [{ "authority": "moralcart.com", "id": "mc:brand:small-boat-tuna" }]
+      },
+      "action": "prefer",
+      "weight": 0.8,
+      "reasons": ["Certified pole and line since 2025."],
+      "evidence": [
+        { "title": "Fair Crew Seal certificate register", "url": "https://fair-crew-seal.example/register/small-boat-tuna", "date": "2026-11-01" }
+      ],
+      "expires": "2027-11-05",
+      "x_source": { "list": "https://moralcart.com/@fair-crew-seal/pole-and-line-certified.json", "version": "2026-11-01" }
+    }
+  ],
+
+  "x_stance": "prefer",
+  "x_expires": "2027-11-05",
+  "x_tags": ["environment.overfishing", "certification"],
+  "x_refs": [{ "list": "https://moralcart.com/@fair-crew-seal/pole-and-line-certified.json", "version": "2026-11-01" }],
+  "x_publisher_interests": ["Fair Crew Seal certifies the brands on this list and is paid by them for the audit."],
+  "x_compensation": {
+    "received": true,
+    "type": ["certification_fee"],
+    "disclosure_url": "https://fair-crew-seal.example/fees"
+  },
+  "x_license": "CC-BY-4.0",
+  "x_campaign_url": "https://fair-crew-seal.example/pole-and-line"
+}

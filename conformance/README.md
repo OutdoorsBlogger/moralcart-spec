@@ -42,8 +42,8 @@ An ID is never reused. A case that turns out wrong is withdrawn and its number r
   "status": "fixed",
   "title": "The store's domain against a vendor target, with www in front",
   "as_of": "2026-11-27",
-  "follows": [{ "url": "https://moralcart.com/@example-mia/local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" }],
-  "items": [{ "merchant": "www.example-general-store.example", "title": "Tin opener" }],
+  "follows": [{ "url": "https://moralcart.com/@mia-shops/local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" }],
+  "items": [{ "merchant": "www.corner-general-store.example", "title": "Tin opener" }],
   "expect": { "items": [{ "resolved": { "brands": [], "products": [] }, "matches": [ ... ] }] }
 }
 ```

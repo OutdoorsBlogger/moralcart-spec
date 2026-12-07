@@ -1,0 +1,32 @@
+{
+  "campaign_version": "0.2",
+  "id": "01m7wd7tg085cza6yry195grp8",
+  "name": "My local shops",
+  "publisher": {
+    "name": "Mia",
+    "url": "https://moralcart.com/@mia-shops"
+  },
+  "version": "2026-11-20.1",
+  "updated": "2026-11-20",
+  "review_by": "2027-05-20",
+  "status": "active",
+  "summary": "Shops near me that I like to buy from. Nobody paid to be here.",
+
+  "targets": [
+    {
+      "type": "vendor",
+      "name": "Corner General Store",
+      "identifiers": { "domains": ["corner-general-store.example"] },
+      "action": "prefer",
+      "weight": 0.6,
+      "reasons": ["Close to home, and it mends what it sells."],
+      "expires": "2027-11-20"
+    }
+  ],
+
+  "x_stance": "prefer",
+  "x_expires": "2027-11-20",
+  "x_tags": ["local"],
+  "x_compensation": { "received": false },
+  "x_license": "CC0-1.0"
+}

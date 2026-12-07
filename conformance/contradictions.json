@@ -8,15 +8,15 @@
       "note": "Both lists stay up and both positions come back. Nothing says which is right.",
       "as_of": "2026-11-27",
       "follows": [
-        { "url": "https://moralcart.com/@example-cannery-workers/avoid-example-foods.json", "pin": "2026-11-10.1", "mode": "enforce" },
-        { "url": "https://moralcart.com/@example-chamber/support-example-foods.json", "pin": "2026-11-12.1", "mode": "advise" }
+        { "url": "https://moralcart.com/@near-bay-cannery-workers/avoid-big-pantry.json", "pin": "2026-11-10.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@far-island-chamber/support-big-pantry.json", "pin": "2026-11-12.1", "mode": "advise" }
       ],
       "expect": [
         {
-          "about": { "type": "parent", "name": "Example Foods Group" },
+          "about": { "type": "parent", "name": "Big Pantry Group" },
           "positions": [
-            { "list": "@example-cannery-workers/avoid-example-foods", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9 },
-            { "list": "@example-chamber/support-example-foods", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6 }
+            { "list": "@near-bay-cannery-workers/avoid-big-pantry", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9 },
+            { "list": "@far-island-chamber/support-big-pantry", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6 }
           ]
         }
       ]
@@ -27,8 +27,8 @@
       "title": "Two lists that name different things do not disagree",
       "as_of": "2026-11-27",
       "follows": [
-        { "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
-        { "url": "https://moralcart.com/@example-mia/local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" }
+        { "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json", "pin": "2026-11-22.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@mia-shops/local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" }
       ],
       "expect": []
     },
@@ -38,7 +38,7 @@
       "title": "One list alone is not a contradiction",
       "note": "This list asks to avoid a product and to prefer a store. It takes two lists to disagree.",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-repair-project/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@fixable-electronics/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
       "expect": []
     },
     {
@@ -47,8 +47,8 @@
       "title": "After one of the two lists has ended, there is nothing left to disagree",
       "as_of": "2027-11-11",
       "follows": [
-        { "url": "https://moralcart.com/@example-cannery-workers/avoid-example-foods.json", "pin": "2026-11-10.1", "mode": "enforce" },
-        { "url": "https://moralcart.com/@example-chamber/support-example-foods.json", "pin": "2026-11-12.1", "mode": "advise" }
+        { "url": "https://moralcart.com/@near-bay-cannery-workers/avoid-big-pantry.json", "pin": "2026-11-10.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@far-island-chamber/support-big-pantry.json", "pin": "2026-11-12.1", "mode": "advise" }
       ],
       "expect": []
     },
@@ -59,23 +59,23 @@
       "basis": "The spec says 'the same target'. Here a brand named directly on one list and reached through a parent target on another is the same target too, and the position says what it came through. A brand that both lists reach only through the parent is covered by the entry for the parent.",
       "as_of": "2026-11-27",
       "follows": [
-        { "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
-        { "url": "https://moralcart.com/@example-chamber/support-example-foods.json", "pin": "2026-11-12.1", "mode": "advise" }
+        { "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json", "pin": "2026-11-22.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@far-island-chamber/support-big-pantry.json", "pin": "2026-11-12.1", "mode": "advise" }
       ],
       "expect": [
         {
-          "about": { "type": "brand", "id": "mc:brand:example-tuna" },
+          "about": { "type": "brand", "id": "mc:brand:big-tuna-co" },
           "positions": [
-            { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7 },
-            { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "through": "parent target Example Foods Group" },
-            { "list": "@example-chamber/support-example-foods", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6, "through": "parent target Example Foods Group" }
+            { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7 },
+            { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "through": "parent target Big Pantry Group" },
+            { "list": "@far-island-chamber/support-big-pantry", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6, "through": "parent target Big Pantry Group" }
           ]
         },
         {
-          "about": { "type": "parent", "name": "Example Foods Group" },
+          "about": { "type": "parent", "name": "Big Pantry Group" },
           "positions": [
-            { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7 },
-            { "list": "@example-chamber/support-example-foods", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6 }
+            { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7 },
+            { "list": "@far-island-chamber/support-big-pantry", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6 }
           ]
         }
       ]
@@ -87,8 +87,8 @@
       "basis": "One list asks to avoid canned seafood and another to prefer a brand of tuna. A tin of that brand matches both, and check shows that for the item. Here a contradiction is about targets, so this is not one.",
       "as_of": "2026-11-27",
       "follows": [
-        { "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
-        { "url": "https://moralcart.com/@example-certified/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }
+        { "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json", "pin": "2026-11-22.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@fair-crew-seal/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }
       ],
       "expect": []
     }

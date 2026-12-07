@@ -1,10 +1,10 @@
 {
   "campaign_version": "0.2",
   "id": "01m8bvm4g0jfe7v7661103ttns",
-  "name": "Avoid Example Tuna",
+  "name": "Avoid Big Tuna Co.",
   "publisher": {
-    "name": "Example Ocean Watch",
-    "url": "https://moralcart.com/@example-ocean-watch"
+    "name": "Tuna Watch",
+    "url": "https://moralcart.com/@tuna-watch"
   },
   "version": "2026-11-26.1",
   "updated": "2026-11-26",
@@ -13,7 +13,7 @@
   "targets": [
     {
       "type": "parent",
-      "name": "Example Foods Group",
+      "name": "Big Pantry Group",
       "action": "avoid",
       "expires": "2027-11-26"
     }

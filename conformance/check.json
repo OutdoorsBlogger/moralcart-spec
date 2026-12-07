@@ -7,17 +7,17 @@
       "title": "One barcode, four targets of one list: each is its own match",
       "note": "The product target, the brand, the category of the product entry and the parent company all match. Nothing picks between a block and an avoid.",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json", "pin": "2026-11-22.1", "mode": "enforce" }],
       "items": [{ "gtin": "09521001000116" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-tuna"], "products": ["mc:product:example-tuna-chunk-light"] },
+            "resolved": { "brands": ["mc:brand:big-tuna-co"], "products": ["mc:product:big-tuna-co-chunk-light"] },
             "matches": [
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:example-tuna", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 1, "action": "block", "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:product:example-tuna-chunk-light", "product category 5813", "category targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:example-tuna", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:big-tuna-co", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 1, "action": "block", "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:product:big-tuna-co-chunk-light", "product category 5813", "category targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:big-tuna-co", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -28,15 +28,15 @@
       "status": "fixed",
       "title": "A brand sent as text, in capitals",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
-      "items": [{ "brand": "EXAMPLE TUNA", "merchant": "example-general-store.example", "title": "Chunk Light Tuna 5 oz" }],
+      "follows": [{ "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "items": [{ "brand": "BIG TUNA CO.", "merchant": "corner-general-store.example", "title": "Chunk Light Tuna 5 oz" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-tuna"], "products": [] },
+            "resolved": { "brands": ["mc:brand:big-tuna-co"], "products": [] },
             "matches": [
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:example-tuna", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:example-tuna", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:big-tuna-co", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:big-tuna-co", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -47,17 +47,17 @@
       "status": "fixed",
       "title": "A GTIN sent as 13 digits is padded before it is compared",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json", "pin": "2026-11-22.1", "mode": "enforce" }],
       "items": [{ "gtin": "9521001000284" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-tuna"], "products": ["mc:product:example-tuna-chunk-light"] },
+            "resolved": { "brands": ["mc:brand:big-tuna-co"], "products": ["mc:product:big-tuna-co-chunk-light"] },
             "matches": [
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:example-tuna", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 1, "action": "block", "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:product:example-tuna-chunk-light", "product category 5813", "category targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:example-tuna", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:big-tuna-co", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 1, "action": "block", "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:product:big-tuna-co-chunk-light", "product category 5813", "category targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["gtin -> mc:brand:big-tuna-co", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -68,10 +68,10 @@
       "status": "fixed",
       "title": "A brand the registry knows and no followed list names",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
-      "items": [{ "brand": "Example Cosmetics", "merchant": "example-general-store.example" }],
+      "follows": [{ "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "items": [{ "brand": "Plain Face Cosmetics", "merchant": "corner-general-store.example" }],
       "expect": {
-        "items": [{ "resolved": { "brands": ["mc:brand:example-cosmetics"], "products": [] }, "matches": [] }]
+        "items": [{ "resolved": { "brands": ["mc:brand:plain-face-cosmetics"], "products": [] }, "matches": [] }]
       }
     },
     {
@@ -79,8 +79,8 @@
       "status": "fixed",
       "title": "An item with nothing to resolve",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
-      "items": [{ "title": "Unbranded tin opener", "merchant": "example-general-store.example" }],
+      "follows": [{ "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "items": [{ "title": "Unbranded tin opener", "merchant": "corner-general-store.example" }],
       "expect": {
         "items": [{ "resolved": { "brands": [], "products": [] }, "matches": [] }]
       }
@@ -90,7 +90,7 @@
       "status": "fixed",
       "title": "A GTIN that fails its check digit matches nothing",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json", "pin": "2026-11-22.1", "mode": "enforce" }],
       "items": [{ "gtin": "09521001000117" }],
       "expect": {
         "items": [{ "resolved": { "brands": [], "products": [] }, "matches": [] }]
@@ -101,14 +101,14 @@
       "status": "fixed",
       "title": "The store's domain against a vendor target, with www in front",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-mia/local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" }],
-      "items": [{ "merchant": "www.example-general-store.example", "title": "Tin opener" }],
+      "follows": [{ "url": "https://moralcart.com/@mia-shops/local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" }],
+      "items": [{ "merchant": "www.corner-general-store.example", "title": "Tin opener" }],
       "expect": {
         "items": [
           {
             "resolved": { "brands": [], "products": [] },
             "matches": [
-              { "list": "@example-mia/local-shops", "version": "2026-11-20.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@mia-shops/local-shops", "version": "2026-11-20.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -121,17 +121,17 @@
       "note": "One says avoid and one says prefer. Opposing campaigns coexist, and the service does not choose between them.",
       "as_of": "2026-11-27",
       "follows": [
-        { "url": "https://moralcart.com/@example-cannery-workers/avoid-example-foods.json", "pin": "2026-11-10.1", "mode": "enforce" },
-        { "url": "https://moralcart.com/@example-chamber/support-example-foods.json", "pin": "2026-11-12.1", "mode": "advise" }
+        { "url": "https://moralcart.com/@near-bay-cannery-workers/avoid-big-pantry.json", "pin": "2026-11-10.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@far-island-chamber/support-big-pantry.json", "pin": "2026-11-12.1", "mode": "advise" }
       ],
-      "items": [{ "gtin": "09521003000190", "brand": "Example Hot Sauce" }],
+      "items": [{ "gtin": "09521003000190", "brand": "Pantry Fire Hot Sauce" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-hot-sauce"], "products": ["mc:product:example-hot-sauce-original"] },
+            "resolved": { "brands": ["mc:brand:pantry-fire-hot-sauce"], "products": ["mc:product:pantry-fire-hot-sauce-original"] },
             "matches": [
-              { "list": "@example-cannery-workers/avoid-example-foods", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["gtin -> mc:brand:example-hot-sauce", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "status": "negotiating" },
-              { "list": "@example-chamber/support-example-foods", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["gtin -> mc:brand:example-hot-sauce", "brand listed on a parent target"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://example-chamber.example/members" } }
+              { "list": "@near-bay-cannery-workers/avoid-big-pantry", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["gtin -> mc:brand:pantry-fire-hot-sauce", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "status": "negotiating" },
+              { "list": "@far-island-chamber/support-big-pantry", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["gtin -> mc:brand:pantry-fire-hot-sauce", "brand listed on a parent target"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://far-island-chamber.example/members" } }
             ]
           }
         ]
@@ -142,14 +142,14 @@
       "status": "fixed",
       "title": "Every match repeats the list's compensation disclosure",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-certified/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@fair-crew-seal/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" }],
       "items": [{ "gtin": "09521002000108" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:better-example-tuna"], "products": ["mc:product:better-example-tuna-pole-and-line"] },
+            "resolved": { "brands": ["mc:brand:small-boat-tuna"], "products": ["mc:product:small-boat-tuna-pole-and-line"] },
             "matches": [
-              { "list": "@example-certified/support-certified-tuna", "version": "2026-11-05.1", "target": 0, "action": "prefer", "weight": 0.8, "path": ["gtin -> mc:brand:better-example-tuna", "brand targeted directly"], "compensation": { "received": true, "type": ["certification_fee"], "disclosure_url": "https://example-certified.example/fees" } }
+              { "list": "@fair-crew-seal/support-certified-tuna", "version": "2026-11-05.1", "target": 0, "action": "prefer", "weight": 0.8, "path": ["gtin -> mc:brand:small-boat-tuna", "brand targeted directly"], "compensation": { "received": true, "type": ["certification_fee"], "disclosure_url": "https://fair-crew-seal.example/fees" } }
             ]
           }
         ]
@@ -161,14 +161,14 @@
       "title": "A product with no barcode, matched by an outside product ID the target lists",
       "note": "A subscription has no GTIN. The item carries the maker's own ID for the plan, and the target lists the same one.",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-repair-project/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
-      "items": [{ "ids": [{ "authority": "example-electronics.example", "id": "care-plan-annual" }], "title": "Example Electronics Care Plan, annual" }],
+      "follows": [{ "url": "https://moralcart.com/@fixable-electronics/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
+      "items": [{ "ids": [{ "authority": "plain-earbuds-co.example", "id": "care-plan-annual" }], "title": "Plain Earbuds Co. Care Plan, annual" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-electronics"], "products": ["mc:product:example-electronics-care-plan"] },
+            "resolved": { "brands": ["mc:brand:plain-earbuds-co"], "products": ["mc:product:plain-earbuds-co-care-plan"] },
             "matches": [
-              { "list": "@example-repair-project/repairable-electronics", "version": "2026-11-18.1", "target": 1, "action": "avoid", "weight": 0.4, "path": ["product id listed on a product target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@fixable-electronics/repairable-electronics", "version": "2026-11-18.1", "target": 1, "action": "avoid", "weight": 0.4, "path": ["product id listed on a product target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -179,14 +179,14 @@
       "status": "fixed",
       "title": "A part number, sent with the brand it belongs to",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-repair-project/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
-      "items": [{ "brand": "Example Electronics", "mpn": "EXAMPLE-EL-0001", "merchant": "example-market.example" }],
+      "follows": [{ "url": "https://moralcart.com/@fixable-electronics/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
+      "items": [{ "brand": "Plain Earbuds Co.", "mpn": "PLAIN-EARBUDS-0001", "merchant": "anything-market.example" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-electronics"], "products": ["mc:product:example-electronics-wireless-earbuds"] },
+            "resolved": { "brands": ["mc:brand:plain-earbuds-co"], "products": ["mc:product:plain-earbuds-co-wireless-earbuds"] },
             "matches": [
-              { "list": "@example-repair-project/repairable-electronics", "version": "2026-11-18.1", "target": 0, "action": "avoid", "weight": 0.6, "path": ["part number -> mc:product:example-electronics-wireless-earbuds", "product targeted by its registry id"], "compensation": { "received": false, "type": [] } }
+              { "list": "@fixable-electronics/repairable-electronics", "version": "2026-11-18.1", "target": 0, "action": "avoid", "weight": 0.6, "path": ["part number -> mc:product:plain-earbuds-co-wireless-earbuds", "product targeted by its registry id"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -198,15 +198,15 @@
       "title": "One list, one item, an avoid and a prefer",
       "note": "The product is on the list to avoid and the store is on it to prefer. Both targets match, so both come back.",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-repair-project/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
-      "items": [{ "gtin": "09521005000174", "merchant": "example-general-store.example" }],
+      "follows": [{ "url": "https://moralcart.com/@fixable-electronics/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
+      "items": [{ "gtin": "09521005000174", "merchant": "corner-general-store.example" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-electronics"], "products": ["mc:product:example-electronics-wireless-earbuds"] },
+            "resolved": { "brands": ["mc:brand:plain-earbuds-co"], "products": ["mc:product:plain-earbuds-co-wireless-earbuds"] },
             "matches": [
-              { "list": "@example-repair-project/repairable-electronics", "version": "2026-11-18.1", "target": 0, "action": "avoid", "weight": 0.6, "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
-              { "list": "@example-repair-project/repairable-electronics", "version": "2026-11-18.1", "target": 2, "action": "prefer", "weight": 0.5, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@fixable-electronics/repairable-electronics", "version": "2026-11-18.1", "target": 0, "action": "avoid", "weight": 0.6, "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@fixable-electronics/repairable-electronics", "version": "2026-11-18.1", "target": 2, "action": "prefer", "weight": 0.5, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -218,14 +218,14 @@
       "title": "After its review date and before its end date, a list still matches, and the match says so",
       "note": "The name of the mark, review_passed, is this repository's until the service settles it.",
       "as_of": "2027-06-01",
-      "follows": [{ "url": "https://moralcart.com/@example-cannery-workers/avoid-example-foods.json", "pin": "2026-11-10.1", "mode": "enforce" }],
-      "items": [{ "brand": "Example Hot Sauce" }],
+      "follows": [{ "url": "https://moralcart.com/@near-bay-cannery-workers/avoid-big-pantry.json", "pin": "2026-11-10.1", "mode": "enforce" }],
+      "items": [{ "brand": "Pantry Fire Hot Sauce" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-hot-sauce"], "products": [] },
+            "resolved": { "brands": ["mc:brand:pantry-fire-hot-sauce"], "products": [] },
             "matches": [
-              { "list": "@example-cannery-workers/avoid-example-foods", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:example-hot-sauce", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "status": "negotiating", "review_passed": true }
+              { "list": "@near-bay-cannery-workers/avoid-big-pantry", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:pantry-fire-hot-sauce", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "status": "negotiating", "review_passed": true }
             ]
           }
         ]
@@ -236,10 +236,10 @@
       "status": "fixed",
       "title": "After its end date a list matches nothing",
       "as_of": "2027-11-11",
-      "follows": [{ "url": "https://moralcart.com/@example-cannery-workers/avoid-example-foods.json", "pin": "2026-11-10.1", "mode": "enforce" }],
-      "items": [{ "brand": "Example Hot Sauce" }],
+      "follows": [{ "url": "https://moralcart.com/@near-bay-cannery-workers/avoid-big-pantry.json", "pin": "2026-11-10.1", "mode": "enforce" }],
+      "items": [{ "brand": "Pantry Fire Hot Sauce" }],
       "expect": {
-        "items": [{ "resolved": { "brands": ["mc:brand:example-hot-sauce"], "products": [] }, "matches": [] }]
+        "items": [{ "resolved": { "brands": ["mc:brand:pantry-fire-hot-sauce"], "products": [] }, "matches": [] }]
       }
     },
     {
@@ -248,24 +248,24 @@
       "title": "A newer version than the pin: what it added is marked, what it dropped is gone",
       "note": "The service matches against the newest version. The marketplace target is new since the pinned version, so its match is marked and the agent decides. The category target was dropped, so canned seafood of another brand no longer matches. The name of the mark, newer_than_pin, is this repository's until the service settles it.",
       "as_of": "2026-12-15",
-      "follows": [{ "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json", "pin": "2026-11-22.1", "mode": "enforce" }],
       "items": [
-        { "ref": "line-1", "brand": "Example Hot Sauce", "merchant": "example-market.example" },
+        { "ref": "line-1", "brand": "Pantry Fire Hot Sauce", "merchant": "anything-market.example" },
         { "ref": "line-2", "gtin": "09521002000108" }
       ],
       "expect": {
         "items": [
           {
             "ref": "line-1",
-            "resolved": { "brands": ["mc:brand:example-hot-sauce"], "products": [] },
+            "resolved": { "brands": ["mc:brand:pantry-fire-hot-sauce"], "products": [] },
             "matches": [
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:example-hot-sauce", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } },
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-12-10.1", "target": 3, "action": "avoid", "weight": 0.3, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] }, "newer_than_pin": true }
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pantry-fire-hot-sauce", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-12-10.1", "target": 3, "action": "avoid", "weight": 0.3, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] }, "newer_than_pin": true }
             ]
           },
           {
             "ref": "line-2",
-            "resolved": { "brands": ["mc:brand:better-example-tuna"], "products": ["mc:product:better-example-tuna-pole-and-line"] },
+            "resolved": { "brands": ["mc:brand:small-boat-tuna"], "products": ["mc:product:small-boat-tuna-pole-and-line"] },
             "matches": []
           }
         ]
@@ -277,10 +277,10 @@
       "title": "A watch follow is left out",
       "note": "A watch follow tells its owner about changes. No agent uses the list.",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "mode": "watch" }],
+      "follows": [{ "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json", "mode": "watch" }],
       "items": [{ "gtin": "09521001000116" }],
       "expect": {
-        "items": [{ "resolved": { "brands": ["mc:brand:example-tuna"], "products": ["mc:product:example-tuna-chunk-light"] }, "matches": [] }]
+        "items": [{ "resolved": { "brands": ["mc:brand:big-tuna-co"], "products": ["mc:product:big-tuna-co-chunk-light"] }, "matches": [] }]
       }
     },
     {
@@ -290,14 +290,14 @@
       "applies_to": "local",
       "note": "Any list address is accepted, not only MoralCart's. This file carries none of MoralCart's x_ fields, so its match has no compensation to repeat. The case holds for a matcher that has the file. Whether the service itself reads a list hosted elsewhere is not decided.",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://example-mia.example/lists/local-shops.json", "pin": "2026.11.1", "mode": "enforce" }],
-      "items": [{ "merchant": "example-general-store.example", "title": "Tin opener" }],
+      "follows": [{ "url": "https://mia-shops.example/lists/local-shops.json", "pin": "2026.11.1", "mode": "enforce" }],
+      "items": [{ "merchant": "corner-general-store.example", "title": "Tin opener" }],
       "expect": {
         "items": [
           {
             "resolved": { "brands": [], "products": [] },
             "matches": [
-              { "list": "https://example-mia.example/lists/local-shops.json", "version": "2026.11.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["merchant domain listed on a vendor target"] }
+              { "list": "https://mia-shops.example/lists/local-shops.json", "version": "2026.11.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["merchant domain listed on a vendor target"] }
             ]
           }
         ]
@@ -310,42 +310,42 @@
       "note": "Each matched item has one match, so the two ways of counting by_action give the same numbers. CHK-104 is the case where they differ.",
       "as_of": "2026-11-27",
       "follows": [
-        { "url": "https://moralcart.com/@example-certified/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" },
-        { "url": "https://moralcart.com/@example-mia/local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" },
-        { "url": "https://moralcart.com/@example-cannery-workers/avoid-example-foods.json", "pin": "2026-11-10.1", "mode": "advise" }
+        { "url": "https://moralcart.com/@fair-crew-seal/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@mia-shops/local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@near-bay-cannery-workers/avoid-big-pantry.json", "pin": "2026-11-10.1", "mode": "advise" }
       ],
       "items": [
-        { "ref": "line-1", "gtin": "09521002000108", "merchant": "example-market.example" },
-        { "ref": "line-2", "title": "Tin opener", "merchant": "example-general-store.example" },
-        { "ref": "line-3", "gtin": "09521004000182", "merchant": "example-market.example" },
-        { "ref": "line-4", "brand": "Example Cleaning", "merchant": "example-market.example" }
+        { "ref": "line-1", "gtin": "09521002000108", "merchant": "anything-market.example" },
+        { "ref": "line-2", "title": "Tin opener", "merchant": "corner-general-store.example" },
+        { "ref": "line-3", "gtin": "09521004000182", "merchant": "anything-market.example" },
+        { "ref": "line-4", "brand": "Wiped Counter Co.", "merchant": "anything-market.example" }
       ],
       "expect": {
         "items": [
           {
             "ref": "line-1",
-            "resolved": { "brands": ["mc:brand:better-example-tuna"], "products": ["mc:product:better-example-tuna-pole-and-line"] },
+            "resolved": { "brands": ["mc:brand:small-boat-tuna"], "products": ["mc:product:small-boat-tuna-pole-and-line"] },
             "matches": [
-              { "list": "@example-certified/support-certified-tuna", "version": "2026-11-05.1", "target": 0, "action": "prefer", "weight": 0.8, "path": ["gtin -> mc:brand:better-example-tuna", "brand targeted directly"], "compensation": { "received": true, "type": ["certification_fee"], "disclosure_url": "https://example-certified.example/fees" } }
+              { "list": "@fair-crew-seal/support-certified-tuna", "version": "2026-11-05.1", "target": 0, "action": "prefer", "weight": 0.8, "path": ["gtin -> mc:brand:small-boat-tuna", "brand targeted directly"], "compensation": { "received": true, "type": ["certification_fee"], "disclosure_url": "https://fair-crew-seal.example/fees" } }
             ]
           },
           {
             "ref": "line-2",
             "resolved": { "brands": [], "products": [] },
             "matches": [
-              { "list": "@example-mia/local-shops", "version": "2026-11-20.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@mia-shops/local-shops", "version": "2026-11-20.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] } }
             ]
           },
           {
             "ref": "line-3",
-            "resolved": { "brands": ["mc:brand:example-garden-tools"], "products": ["mc:product:example-garden-tools-hand-trowel"] },
+            "resolved": { "brands": ["mc:brand:garden-shed-tools"], "products": ["mc:product:garden-shed-tools-hand-trowel"] },
             "matches": []
           },
           {
             "ref": "line-4",
-            "resolved": { "brands": ["mc:brand:example-cleaning"], "products": [] },
+            "resolved": { "brands": ["mc:brand:wiped-counter-co"], "products": [] },
             "matches": [
-              { "list": "@example-cannery-workers/avoid-example-foods", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:example-cleaning", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "status": "negotiating" }
+              { "list": "@near-bay-cannery-workers/avoid-big-pantry", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:wiped-counter-co", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "status": "negotiating" }
             ]
           }
         ],
@@ -355,9 +355,9 @@
           "matched": 3,
           "by_action": { "prefer": 2, "avoid": 1 },
           "by_list": [
-            { "list": "@example-certified/support-certified-tuna", "items": 1 },
-            { "list": "@example-mia/local-shops", "items": 1 },
-            { "list": "@example-cannery-workers/avoid-example-foods", "items": 1 }
+            { "list": "@fair-crew-seal/support-certified-tuna", "items": 1 },
+            { "list": "@mia-shops/local-shops", "items": 1 },
+            { "list": "@near-bay-cannery-workers/avoid-big-pantry", "items": 1 }
           ]
         }
       }
@@ -368,14 +368,14 @@
       "title": "A reference list gains a brand after the campaign was published",
       "basis": "The spec says the service follows x_refs live and marks a match the published file does not contain. It does not say how a new brand attaches to a target. Here it attaches to the parent target that was written out from that reference list, with that target's action and weight. The name of the mark, newer_than_file, is this repository's.",
       "as_of": "2026-12-15",
-      "follows": [{ "url": "https://moralcart.com/@example-cannery-workers/avoid-example-foods.json", "pin": "2026-11-10.1", "mode": "enforce" }],
-      "items": [{ "brand": "Example Cosmetics" }],
+      "follows": [{ "url": "https://moralcart.com/@near-bay-cannery-workers/avoid-big-pantry.json", "pin": "2026-11-10.1", "mode": "enforce" }],
+      "items": [{ "brand": "Plain Face Cosmetics" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-cosmetics"], "products": [] },
+            "resolved": { "brands": ["mc:brand:plain-face-cosmetics"], "products": [] },
             "matches": [
-              { "list": "@example-cannery-workers/avoid-example-foods", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:example-cosmetics", "brand listed in @ownership/example-foods-group 2026-12-01", "reference list of a parent target"], "compensation": { "received": false, "type": [] }, "status": "negotiating", "newer_than_file": true }
+              { "list": "@near-bay-cannery-workers/avoid-big-pantry", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:plain-face-cosmetics", "brand listed in @ownership/big-pantry-group 2026-12-01", "reference list of a parent target"], "compensation": { "received": false, "type": [] }, "status": "negotiating", "newer_than_file": true }
             ]
           }
         ]
@@ -387,15 +387,15 @@
       "title": "The store is the brand's own site",
       "basis": "Agentic commerce catalogs carry no brand field. The registry holds each brand's own domain, so an item bought at that domain resolves to the brand. This is a working position and is not in the spec's matching order.",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" }],
-      "items": [{ "merchant": "example-tuna.example", "title": "Chunk Light Tuna 5 oz" }],
+      "follows": [{ "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json", "pin": "2026-11-22.1", "mode": "enforce" }],
+      "items": [{ "merchant": "big-tuna-co.example", "title": "Chunk Light Tuna 5 oz" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-tuna"], "products": [] },
+            "resolved": { "brands": ["mc:brand:big-tuna-co"], "products": [] },
             "matches": [
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:example-tuna", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:example-tuna", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:big-tuna-co", "brand targeted directly"], "compensation": { "received": false, "type": [] } },
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["merchant domain -> mc:brand:big-tuna-co", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -407,14 +407,14 @@
       "title": "A brand target that carries a name and no registry ID",
       "basis": "The spec does not say how the service matches a target that has only a name. Here the name is compared exactly, after normalization, with the names of the brand the item resolved to. This is not title matching. Until 2026-11-28 this case had a second item, on a list hosted elsewhere. That item is now CHK-108.",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-newcomer/my-first-list.json", "pin": "2026-11-25.1", "mode": "enforce" }],
-      "items": [{ "brand": "example-cosmetics" }],
+      "follows": [{ "url": "https://moralcart.com/@first-timer/my-first-list.json", "pin": "2026-11-25.1", "mode": "enforce" }],
+      "items": [{ "brand": "plain-face-cosmetics" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-cosmetics"], "products": [] },
+            "resolved": { "brands": ["mc:brand:plain-face-cosmetics"], "products": [] },
             "matches": [
-              { "list": "@example-newcomer/my-first-list", "version": "2026-11-25.1", "target": 0, "action": "avoid", "path": ["brand name -> mc:brand:example-cosmetics", "brand targeted by name"], "compensation": { "received": false, "type": [] } }
+              { "list": "@first-timer/my-first-list", "version": "2026-11-25.1", "target": 0, "action": "avoid", "path": ["brand name -> mc:brand:plain-face-cosmetics", "brand targeted by name"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -427,16 +427,16 @@
       "basis": "The spec's cart summary does not say whether by_action counts items or matches. Here an item counts once for each action it has at least one match with, as by_list counts items. Counted by matches, this cart would give block 1, avoid 4, prefer 3.",
       "as_of": "2026-11-27",
       "follows": [
-        { "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-11-22.1", "mode": "enforce" },
-        { "url": "https://moralcart.com/@example-certified/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" },
-        { "url": "https://moralcart.com/@example-mia/local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" }
+        { "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json", "pin": "2026-11-22.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@fair-crew-seal/support-certified-tuna.json", "pin": "2026-11-05.1", "mode": "enforce" },
+        { "url": "https://moralcart.com/@mia-shops/local-shops.json", "pin": "2026-11-20.1", "mode": "enforce" }
       ],
       "items": [
-        { "ref": "line-1", "gtin": "09521001000116", "merchant": "example-general-store.example" },
-        { "ref": "line-2", "gtin": "09521002000108", "merchant": "example-general-store.example" },
-        { "ref": "line-3", "gtin": "09521004000182", "merchant": "example-market.example" },
-        { "ref": "line-4", "title": "Unbranded tin opener", "merchant": "example-market.example" },
-        { "ref": "line-5", "brand": "Example Apparel", "merchant": "example-market.example" }
+        { "ref": "line-1", "gtin": "09521001000116", "merchant": "corner-general-store.example" },
+        { "ref": "line-2", "gtin": "09521002000108", "merchant": "corner-general-store.example" },
+        { "ref": "line-3", "gtin": "09521004000182", "merchant": "anything-market.example" },
+        { "ref": "line-4", "title": "Unbranded tin opener", "merchant": "anything-market.example" },
+        { "ref": "line-5", "brand": "Boots and Jackets Co.", "merchant": "anything-market.example" }
       ],
       "expect": {
         "summary": {
@@ -445,9 +445,9 @@
           "matched": 2,
           "by_action": { "block": 1, "avoid": 2, "prefer": 2 },
           "by_list": [
-            { "list": "@example-ocean-watch/avoid-example-tuna", "items": 2 },
-            { "list": "@example-certified/support-certified-tuna", "items": 1 },
-            { "list": "@example-mia/local-shops", "items": 2 }
+            { "list": "@tuna-watch/avoid-big-tuna-co", "items": 2 },
+            { "list": "@fair-crew-seal/support-certified-tuna", "items": 1 },
+            { "list": "@mia-shops/local-shops", "items": 2 }
           ]
         }
       }
@@ -458,15 +458,15 @@
       "title": "A target past its own expires is left out, while the rest of the list still matches",
       "basis": "The spec says when a whole list stops matching. For one target whose own date has passed it gives no rule for the service. buyer.md tells agents not to enforce such a target, so the service leaves it out.",
       "as_of": "2027-06-11",
-      "follows": [{ "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-12-10.1", "mode": "enforce" }],
-      "items": [{ "brand": "Example Tuna", "merchant": "example-market.example" }],
+      "follows": [{ "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json", "pin": "2026-12-10.1", "mode": "enforce" }],
+      "items": [{ "brand": "Big Tuna Co.", "merchant": "anything-market.example" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-tuna"], "products": [] },
+            "resolved": { "brands": ["mc:brand:big-tuna-co"], "products": [] },
             "matches": [
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-12-10.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:example-tuna", "brand targeted directly"], "compensation": { "received": false, "type": [] }, "review_passed": true },
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:example-tuna", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-12-10.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:big-tuna-co", "brand targeted directly"], "compensation": { "received": false, "type": [] }, "review_passed": true },
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:big-tuna-co", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
             ]
           }
         ]
@@ -478,14 +478,14 @@
       "title": "A product sent by its MoralCart product ID",
       "basis": "The spec says an item's ids are outside product IDs and leaves open which catalogs are recognized. Here MoralCart's own product ID is accepted with the authority moralcart.com.",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-repair-project/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
-      "items": [{ "ids": [{ "authority": "moralcart.com", "id": "mc:product:example-electronics-care-plan" }] }],
+      "follows": [{ "url": "https://moralcart.com/@fixable-electronics/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
+      "items": [{ "ids": [{ "authority": "moralcart.com", "id": "mc:product:plain-earbuds-co-care-plan" }] }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-electronics"], "products": ["mc:product:example-electronics-care-plan"] },
+            "resolved": { "brands": ["mc:brand:plain-earbuds-co"], "products": ["mc:product:plain-earbuds-co-care-plan"] },
             "matches": [
-              { "list": "@example-repair-project/repairable-electronics", "version": "2026-11-18.1", "target": 1, "action": "avoid", "weight": 0.4, "path": ["product id -> mc:product:example-electronics-care-plan", "product targeted by its registry id"], "compensation": { "received": false, "type": [] } }
+              { "list": "@fixable-electronics/repairable-electronics", "version": "2026-11-18.1", "target": 1, "action": "avoid", "weight": 0.4, "path": ["product id -> mc:product:plain-earbuds-co-care-plan", "product targeted by its registry id"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -497,14 +497,14 @@
       "title": "On its end date a list still matches",
       "basis": "The spec says a list is expired once its x_expires has passed. Here the end date itself is the last day the list matches.",
       "as_of": "2027-11-10",
-      "follows": [{ "url": "https://moralcart.com/@example-cannery-workers/avoid-example-foods.json", "pin": "2026-11-10.1", "mode": "enforce" }],
-      "items": [{ "brand": "Example Hot Sauce" }],
+      "follows": [{ "url": "https://moralcart.com/@near-bay-cannery-workers/avoid-big-pantry.json", "pin": "2026-11-10.1", "mode": "enforce" }],
+      "items": [{ "brand": "Pantry Fire Hot Sauce" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-hot-sauce"], "products": [] },
+            "resolved": { "brands": ["mc:brand:pantry-fire-hot-sauce"], "products": [] },
             "matches": [
-              { "list": "@example-cannery-workers/avoid-example-foods", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:example-hot-sauce", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "status": "negotiating", "review_passed": true }
+              { "list": "@near-bay-cannery-workers/avoid-big-pantry", "version": "2026-11-10.1", "target": 0, "action": "avoid", "weight": 0.9, "path": ["brand name -> mc:brand:pantry-fire-hot-sauce", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "status": "negotiating", "review_passed": true }
             ]
           }
         ]
@@ -516,10 +516,10 @@
       "title": "A pinned follower of a list that has since been lifted gets no match",
       "note": "The service matches against the newest version. The publisher lifted the list in a new version with no targets, and a removal is taken up at once.",
       "as_of": "2026-12-31",
-      "follows": [{ "url": "https://moralcart.com/@example-newcomer/my-first-list.json", "pin": "2026-11-25.1", "mode": "enforce" }],
-      "items": [{ "brand": "Example Cosmetics" }],
+      "follows": [{ "url": "https://moralcart.com/@first-timer/my-first-list.json", "pin": "2026-11-25.1", "mode": "enforce" }],
+      "items": [{ "brand": "Plain Face Cosmetics" }],
       "expect": {
-        "items": [{ "resolved": { "brands": ["mc:brand:example-cosmetics"], "products": [] }, "matches": [] }]
+        "items": [{ "resolved": { "brands": ["mc:brand:plain-face-cosmetics"], "products": [] }, "matches": [] }]
       }
     },
     {
@@ -527,14 +527,14 @@
       "status": "fixed",
       "title": "A positive list by owner identity matches like any other list",
       "as_of": "2027-02-20",
-      "follows": [{ "url": "https://moralcart.com/@example-chamber/example-islander-owned.json", "pin": "2026-11-14.1", "mode": "enforce" }],
-      "items": [{ "brand": "Example Garden Tools" }],
+      "follows": [{ "url": "https://moralcart.com/@far-island-chamber/far-islander-owned.json", "pin": "2026-11-14.1", "mode": "enforce" }],
+      "items": [{ "brand": "Garden Shed Tools" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-garden-tools"], "products": [] },
+            "resolved": { "brands": ["mc:brand:garden-shed-tools"], "products": [] },
             "matches": [
-              { "list": "@example-chamber/example-islander-owned", "version": "2026-11-14.1", "target": 0, "action": "prefer", "weight": 0.5, "path": ["brand name -> mc:brand:example-garden-tools", "brand targeted directly"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://example-chamber.example/members" } }
+              { "list": "@far-island-chamber/far-islander-owned", "version": "2026-11-14.1", "target": 0, "action": "prefer", "weight": 0.5, "path": ["brand name -> mc:brand:garden-shed-tools", "brand targeted directly"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://far-island-chamber.example/members" } }
             ]
           }
         ]
@@ -547,14 +547,14 @@
       "applies_to": "local",
       "basis": "As CHK-103, for a campaign file that MoralCart does not host. The case holds for a matcher that has the file. Whether the service itself reads a list hosted elsewhere is not decided.",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://example-mia.example/lists/local-shops.json", "pin": "2026.11.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://mia-shops.example/lists/local-shops.json", "pin": "2026.11.1", "mode": "enforce" }],
       "items": [{ "gtin": "09521004000182" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-garden-tools"], "products": ["mc:product:example-garden-tools-hand-trowel"] },
+            "resolved": { "brands": ["mc:brand:garden-shed-tools"], "products": ["mc:product:garden-shed-tools-hand-trowel"] },
             "matches": [
-              { "list": "https://example-mia.example/lists/local-shops.json", "version": "2026.11.1", "target": 1, "action": "prefer", "path": ["gtin -> mc:brand:example-garden-tools", "brand targeted by name"] }
+              { "list": "https://mia-shops.example/lists/local-shops.json", "version": "2026.11.1", "target": 1, "action": "prefer", "path": ["gtin -> mc:brand:garden-shed-tools", "brand targeted by name"] }
             ]
           }
         ]
@@ -566,14 +566,14 @@
       "title": "A target marked resolved is left out, and the rest of its list still matches",
       "basis": "The spec defines the statuses as buyer.md does and gives no rule for the service. buyer.md says a resolved or lifted target is not enforced, and that a target's own status wins over the list's. Here the service leaves such a target out. The item is a subscription with no barcode. Its own target is resolved, and the company that owns the brand is still on the list, in a target the pinned version did not have.",
       "as_of": "2027-01-20",
-      "follows": [{ "url": "https://moralcart.com/@example-repair-project/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
-      "items": [{ "ids": [{ "authority": "example-electronics.example", "id": "care-plan-annual" }] }],
+      "follows": [{ "url": "https://moralcart.com/@fixable-electronics/repairable-electronics.json", "pin": "2026-11-18.1", "mode": "enforce" }],
+      "items": [{ "ids": [{ "authority": "plain-earbuds-co.example", "id": "care-plan-annual" }] }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-electronics"], "products": ["mc:product:example-electronics-care-plan"] },
+            "resolved": { "brands": ["mc:brand:plain-earbuds-co"], "products": ["mc:product:plain-earbuds-co-care-plan"] },
             "matches": [
-              { "list": "@example-repair-project/repairable-electronics", "version": "2027-01-15.1", "target": 4, "action": "avoid", "weight": 0.2, "path": ["product id -> mc:brand:example-electronics", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "newer_than_pin": true }
+              { "list": "@fixable-electronics/repairable-electronics", "version": "2027-01-15.1", "target": 4, "action": "avoid", "weight": 0.2, "path": ["product id -> mc:brand:plain-earbuds-co", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "newer_than_pin": true }
             ]
           }
         ]
@@ -585,16 +585,16 @@
       "title": "A category target covers the categories under it",
       "basis": "The spec says 'category from product record' and does not say whether a category target covers the categories below it. This case reads it as yes: a list that names headphones and headsets means every kind of them. The product's own category is 543626, which sits under the targeted 505771. A matcher that reads it the other way returns the other two matches and not the one on target 3.",
       "as_of": "2027-01-20",
-      "follows": [{ "url": "https://moralcart.com/@example-repair-project/repairable-electronics.json", "pin": "2027-01-15.1", "mode": "enforce" }],
+      "follows": [{ "url": "https://moralcart.com/@fixable-electronics/repairable-electronics.json", "pin": "2027-01-15.1", "mode": "enforce" }],
       "items": [{ "gtin": "09521005000174" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-electronics"], "products": ["mc:product:example-electronics-wireless-earbuds"] },
+            "resolved": { "brands": ["mc:brand:plain-earbuds-co"], "products": ["mc:product:plain-earbuds-co-wireless-earbuds"] },
             "matches": [
-              { "list": "@example-repair-project/repairable-electronics", "version": "2027-01-15.1", "target": 0, "action": "avoid", "weight": 0.6, "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
-              { "list": "@example-repair-project/repairable-electronics", "version": "2027-01-15.1", "target": 3, "action": "avoid", "weight": 0.2, "path": ["gtin -> mc:product:example-electronics-wireless-earbuds", "product category 543626", "category under a targeted category 505771"], "compensation": { "received": false, "type": [] } },
-              { "list": "@example-repair-project/repairable-electronics", "version": "2027-01-15.1", "target": 4, "action": "avoid", "weight": 0.2, "path": ["gtin -> mc:brand:example-electronics", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@fixable-electronics/repairable-electronics", "version": "2027-01-15.1", "target": 0, "action": "avoid", "weight": 0.6, "path": ["gtin listed on a product target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@fixable-electronics/repairable-electronics", "version": "2027-01-15.1", "target": 3, "action": "avoid", "weight": 0.2, "path": ["gtin -> mc:product:plain-earbuds-co-wireless-earbuds", "product category 543626", "category under a targeted category 505771"], "compensation": { "received": false, "type": [] } },
+              { "list": "@fixable-electronics/repairable-electronics", "version": "2027-01-15.1", "target": 4, "action": "avoid", "weight": 0.2, "path": ["gtin -> mc:brand:plain-earbuds-co", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -606,14 +606,14 @@
       "title": "A part number listed on a product target",
       "basis": "The spec has not decided where a part number goes in a list file. Here it sits in the target's ids under the maker's own domain, which buyer.md 0.2 already allows. It matches an item of that maker that carries the same number, compared without regard to case. The target lists no barcode and no registry ID, so the part number is the only way to it.",
       "as_of": "2026-11-27",
-      "follows": [{ "url": "https://moralcart.com/@example-press/things-that-last.json", "pin": "2026-11-24.1", "mode": "enforce" }],
-      "items": [{ "brand": "Example Garden Tools", "mpn": "example-gt-0001" }],
+      "follows": [{ "url": "https://moralcart.com/@buyers-report/things-that-last.json", "pin": "2026-11-24.1", "mode": "enforce" }],
+      "items": [{ "brand": "Garden Shed Tools", "mpn": "garden-shed-0001" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-garden-tools"], "products": ["mc:product:example-garden-tools-hand-trowel"] },
+            "resolved": { "brands": ["mc:brand:garden-shed-tools"], "products": ["mc:product:garden-shed-tools-hand-trowel"] },
             "matches": [
-              { "list": "@example-press/things-that-last", "version": "2026-11-24.1", "target": 0, "action": "prefer", "weight": 0.7, "path": ["brand name -> mc:brand:example-garden-tools", "part number listed on a product target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@buyers-report/things-that-last", "version": "2026-11-24.1", "target": 0, "action": "prefer", "weight": 0.7, "path": ["brand name -> mc:brand:garden-shed-tools", "part number listed on a product target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -625,14 +625,14 @@
       "title": "The store's domain is one a parent target lists",
       "basis": "The spec says a parent target is matched through the brands and domains it lists. Here a store at one of those domains matches the target, whatever it sells.",
       "as_of": "2027-01-20",
-      "follows": [{ "url": "https://moralcart.com/@example-repair-project/repairable-electronics.json", "pin": "2027-01-15.1", "mode": "enforce" }],
-      "items": [{ "merchant": "example-holdings.example", "title": "Refurbished earbuds" }],
+      "follows": [{ "url": "https://moralcart.com/@fixable-electronics/repairable-electronics.json", "pin": "2027-01-15.1", "mode": "enforce" }],
+      "items": [{ "merchant": "big-gadget-holdings.example", "title": "Refurbished earbuds" }],
       "expect": {
         "items": [
           {
             "resolved": { "brands": [], "products": [] },
             "matches": [
-              { "list": "@example-repair-project/repairable-electronics", "version": "2027-01-15.1", "target": 4, "action": "avoid", "weight": 0.2, "path": ["domain listed on a parent target"], "compensation": { "received": false, "type": [] } }
+              { "list": "@fixable-electronics/repairable-electronics", "version": "2027-01-15.1", "target": 4, "action": "avoid", "weight": 0.2, "path": ["domain listed on a parent target"], "compensation": { "received": false, "type": [] } }
             ]
           }
         ]
@@ -644,10 +644,10 @@
       "title": "A withdrawn list matches nothing",
       "basis": "The spec says a withdrawn version keeps its place in the record and is no longer served. It does not say what check does with it. Here it matches nothing from the day it was withdrawn. CHK-020 is the same follow and item ten days earlier.",
       "as_of": "2027-03-02",
-      "follows": [{ "url": "https://moralcart.com/@example-chamber/example-islander-owned.json", "pin": "2026-11-14.1", "mode": "enforce" }],
-      "items": [{ "brand": "Example Garden Tools" }],
+      "follows": [{ "url": "https://moralcart.com/@far-island-chamber/far-islander-owned.json", "pin": "2026-11-14.1", "mode": "enforce" }],
+      "items": [{ "brand": "Garden Shed Tools" }],
       "expect": {
-        "items": [{ "resolved": { "brands": ["mc:brand:example-garden-tools"], "products": [] }, "matches": [] }]
+        "items": [{ "resolved": { "brands": ["mc:brand:garden-shed-tools"], "products": [] }, "matches": [] }]
       }
     },
     {
@@ -656,15 +656,15 @@
       "title": "The newest version was withdrawn: the newest one still served is used",
       "basis": "As CHK-113, for one version of a list and not the whole list. The version of 2026-12-10 was withdrawn on 2027-08-01, so the version of 2026-11-22 is the newest still served. Its review date has passed and its end date has not.",
       "as_of": "2027-08-05",
-      "follows": [{ "url": "https://moralcart.com/@example-ocean-watch/avoid-example-tuna.json", "pin": "2026-12-10.1", "mode": "enforce" }],
-      "items": [{ "brand": "Example Tuna", "merchant": "example-market.example" }],
+      "follows": [{ "url": "https://moralcart.com/@tuna-watch/avoid-big-tuna-co.json", "pin": "2026-12-10.1", "mode": "enforce" }],
+      "items": [{ "brand": "Big Tuna Co.", "merchant": "anything-market.example" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-tuna"], "products": [] },
+            "resolved": { "brands": ["mc:brand:big-tuna-co"], "products": [] },
             "matches": [
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:example-tuna", "brand targeted directly"], "compensation": { "received": false, "type": [] }, "review_passed": true },
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:example-tuna", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 0, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:big-tuna-co", "brand targeted directly"], "compensation": { "received": false, "type": [] }, "review_passed": true },
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-11-22.1", "target": 3, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:big-tuna-co", "brand listed on a parent target"], "compensation": { "received": false, "type": [] }, "review_passed": true }
             ]
           }
         ]
@@ -676,25 +676,25 @@
       "title": "A follow of a publisher's profile",
       "basis": "The spec says a follow of a profile stands for a follow of each of its lists. The form of the entry, { profile }, is a proposal made while building the service. Here each campaign list of the publisher is matched, and nothing is marked, because an entry with no pin has nothing to compare with.",
       "as_of": "2026-11-27",
-      "follows": [{ "profile": "@example-chamber", "mode": "advise" }],
+      "follows": [{ "profile": "@far-island-chamber", "mode": "advise" }],
       "items": [
-        { "ref": "line-1", "brand": "Example Hot Sauce" },
-        { "ref": "line-2", "brand": "Example Apparel" }
+        { "ref": "line-1", "brand": "Pantry Fire Hot Sauce" },
+        { "ref": "line-2", "brand": "Boots and Jackets Co." }
       ],
       "expect": {
         "items": [
           {
             "ref": "line-1",
-            "resolved": { "brands": ["mc:brand:example-hot-sauce"], "products": [] },
+            "resolved": { "brands": ["mc:brand:pantry-fire-hot-sauce"], "products": [] },
             "matches": [
-              { "list": "@example-chamber/support-example-foods", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["brand name -> mc:brand:example-hot-sauce", "brand listed on a parent target"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://example-chamber.example/members" } }
+              { "list": "@far-island-chamber/support-big-pantry", "version": "2026-11-12.1", "target": 0, "action": "prefer", "weight": 0.6, "path": ["brand name -> mc:brand:pantry-fire-hot-sauce", "brand listed on a parent target"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://far-island-chamber.example/members" } }
             ]
           },
           {
             "ref": "line-2",
-            "resolved": { "brands": ["mc:brand:example-apparel"], "products": [] },
+            "resolved": { "brands": ["mc:brand:boots-and-jackets-co"], "products": [] },
             "matches": [
-              { "list": "@example-chamber/example-islander-owned", "version": "2026-11-14.1", "target": 1, "action": "prefer", "weight": 0.5, "path": ["brand name -> mc:brand:example-apparel", "brand targeted directly"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://example-chamber.example/members" } }
+              { "list": "@far-island-chamber/far-islander-owned", "version": "2026-11-14.1", "target": 1, "action": "prefer", "weight": 0.5, "path": ["brand name -> mc:brand:boots-and-jackets-co", "brand targeted directly"], "compensation": { "received": true, "type": ["membership"], "disclosure_url": "https://far-island-chamber.example/members" } }
             ]
           }
         ]
@@ -706,15 +706,15 @@
       "title": "An account's handle: its public follows, one of which follows the newest version",
       "basis": "The spec says an account handle expands to that account's public follows, and that for a follow of the newest version the mark compares with the version recorded when the follow was made. The form of the entry, { account }, is a proposal made while building the service. This account follows one list at its newest version, recorded at 2026-11-22.1, so what the list added since is marked. Its private follow of a third list is left out: that list names this brand and gives no match here.",
       "as_of": "2026-12-15",
-      "follows": [{ "account": "@example-mia" }],
-      "items": [{ "brand": "Example Hot Sauce", "merchant": "example-market.example" }],
+      "follows": [{ "account": "@mia-shops" }],
+      "items": [{ "brand": "Pantry Fire Hot Sauce", "merchant": "anything-market.example" }],
       "expect": {
         "items": [
           {
-            "resolved": { "brands": ["mc:brand:example-hot-sauce"], "products": [] },
+            "resolved": { "brands": ["mc:brand:pantry-fire-hot-sauce"], "products": [] },
             "matches": [
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:example-hot-sauce", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } },
-              { "list": "@example-ocean-watch/avoid-example-tuna", "version": "2026-12-10.1", "target": 3, "action": "avoid", "weight": 0.3, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] }, "newer_than_pin": true }
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-12-10.1", "target": 2, "action": "avoid", "weight": 0.7, "path": ["brand name -> mc:brand:pantry-fire-hot-sauce", "brand listed on a parent target"], "compensation": { "received": false, "type": [] } },
+              { "list": "@tuna-watch/avoid-big-tuna-co", "version": "2026-12-10.1", "target": 3, "action": "avoid", "weight": 0.3, "path": ["merchant domain listed on a vendor target"], "compensation": { "received": false, "type": [] }, "newer_than_pin": true }
             ]
           }
         ]

@@ -4,12 +4,12 @@
   "type": "reference",
   "publisher": "moralcart.com/@ownership",
   "version": "2026-11-26",
-  "title": "Brands owned by Example Foods Group",
+  "title": "Brands owned by Big Pantry Group",
   "assertions": [
     {
-      "subject": "mc:brand:example-tuna",
+      "subject": "mc:brand:big-tuna-co",
       "predicate": "owned_by",
-      "object": "mc:org:example-foods-group"
+      "object": "mc:org:big-pantry-group"
     }
   ],
   "status": "active",
@@ -24,7 +24,7 @@
   "targets": [
     {
       "type": "brand",
-      "name": "Example Tuna",
+      "name": "Big Tuna Co.",
       "action": "avoid"
     }
   ]

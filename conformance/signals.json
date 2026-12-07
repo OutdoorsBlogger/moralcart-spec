@@ -5,21 +5,21 @@
       "id": "SGN-001",
       "status": "fixed",
       "title": "One target of four carries a link",
-      "list": "examples/lists/example-ocean-watch/avoid-example-tuna/2026-11-22.1.json",
+      "list": "examples/lists/tuna-watch/avoid-big-tuna-co/2026-11-22.1.json",
       "expect": { "evidence_link_pct": 25, "list_has_link": true }
     },
     {
       "id": "SGN-002",
       "status": "fixed",
       "title": "The only target carries a link",
-      "list": "examples/lists/example-certified/support-certified-tuna/2026-11-05.1.json",
+      "list": "examples/lists/fair-crew-seal/support-certified-tuna/2026-11-05.1.json",
       "expect": { "evidence_link_pct": 100, "list_has_link": false }
     },
     {
       "id": "SGN-003",
       "status": "fixed",
       "title": "No target carries a link",
-      "list": "examples/lists/example-chamber/example-islander-owned/2026-11-14.1.json",
+      "list": "examples/lists/far-island-chamber/far-islander-owned/2026-11-14.1.json",
       "expect": { "evidence_link_pct": 0, "list_has_link": false }
     },
     {
@@ -27,7 +27,7 @@
       "status": "proposed",
       "title": "One target of three: a whole number, halves rounded up",
       "basis": "The spec does not say how the percent is rounded. The name list_has_link, in every case of this file, is this repository's as well.",
-      "list": "examples/lists/example-repair-project/repairable-electronics/2026-11-18.1.json",
+      "list": "examples/lists/fixable-electronics/repairable-electronics/2026-11-18.1.json",
       "expect": { "evidence_link_pct": 33, "list_has_link": true }
     }
   ]

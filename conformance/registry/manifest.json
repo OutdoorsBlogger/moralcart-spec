@@ -3,53 +3,63 @@
     "what": "Example entries only. Every name is made up, every domain ends in .example and every GTIN starts 952. None of this is in the real registry.",
     "license": "CC0-1.0",
     "normalizer_version": 1,
-    "fetched": "2026-12-06",
+    "fetched": "2026-12-07",
     "files": {
         "categories.ndjson": {
             "table": "categories",
             "rows": 19,
             "bytes": 1639,
-            "sha256": "c3954a1ce0fadd3e733920aeaf14046d3ea9958e20852afada908f9bf3501a24"
+            "sha256": "2865ba16db8eb81a6ad7f97dbdab39574998406dcdc55637703af0303e457511"
         },
         "brands.ndjson": {
             "table": "brands",
             "rows": 8,
-            "bytes": 1230,
-            "sha256": "468c53671728020b3fc0e637e0627fc7c15b80c5954c5531f13909e6e9492a51"
+            "bytes": 1236,
+            "sha256": "22d6f2a0a5d8116d72f6a046b2288d4e72f061a77d8b3a4fc23bd0c2eb23806c"
         },
         "brand_aliases.ndjson": {
             "table": "brand_aliases",
             "rows": 9,
-            "bytes": 1204,
-            "sha256": "e22f8bc9459a399725b6fd74fc1fc1f68e26210377db9fbf11dd6e1d0647a2af"
+            "bytes": 1202,
+            "sha256": "f55b1fb0c3ec2db343d08718cad6cef19eaf72bdd10feefd4fbe841cbb8fe4e7"
         },
         "brand_identifiers.ndjson": {
             "table": "brand_identifiers",
             "rows": 8,
-            "bytes": 1070,
-            "sha256": "189d8c83786c56518cd2cc2b0d1c89a1655e59a601f32d8fde858d1c9527d681"
+            "bytes": 1072,
+            "sha256": "0fe6b88922a75f16c744c87b205f0384e00d03686485eba9557cc75b37cebabe"
         },
         "products.ndjson": {
             "table": "products",
             "rows": 7,
-            "bytes": 1190,
-            "sha256": "e343d70907b4f0e9890acd7b8f6a4f36ad957d58bf0967dfaaeb9a1b427e2bec"
+            "bytes": 1179,
+            "sha256": "d7ef2112e4afb2e1de357c5da07258b1653d6cb2891a5758e73b22418b17e487"
         },
         "product_aliases.ndjson": {
             "table": "product_aliases",
             "rows": 7,
-            "bytes": 912,
-            "sha256": "08261abae03c4c1eed011629dd5a6cc48ec4c4e4351511f52b526db3ced099cd"
+            "bytes": 901,
+            "sha256": "3164a6b976d932e5e810f0cc7c16834ebafca53b0fbb755560ebd1a6d84282e7"
         },
         "product_identifiers.ndjson": {
             "table": "product_identifiers",
             "rows": 10,
-            "bytes": 1201,
-            "sha256": "8c8a5aef7145674c9124f4da6fa2cdd322f2f3d19234344e37fe309aed5e8c5a"
+            "bytes": 1190,
+            "sha256": "9243342350c72c9ccb370da0df14cb0214887f8da726b20438e00a2f72d2ab2e"
         }
     },
     "reserved": {
         "brand_slugs": [
+            "big-tuna-co",
+            "small-boat-tuna",
+            "pantry-fire-hot-sauce",
+            "garden-shed-tools",
+            "plain-earbuds-co",
+            "boots-and-jackets-co",
+            "wiped-counter-co",
+            "plain-face-cosmetics",
+            "big-pantry-group",
+            "big-gadget-holdings",
             "example-tuna",
             "better-example-tuna",
             "example-hot-sauce",
@@ -84,13 +94,13 @@
             "vestaeium"
         ],
         "product_slugs": [
-            "example-tuna-chunk-light",
-            "better-example-tuna-pole-and-line",
-            "example-hot-sauce-original",
-            "example-garden-tools-hand-trowel",
-            "example-electronics-wireless-earbuds",
-            "example-apparel-trail-shoe",
-            "example-electronics-care-plan"
+            "big-tuna-co-chunk-light",
+            "small-boat-tuna-pole-and-line",
+            "pantry-fire-hot-sauce-original",
+            "garden-shed-tools-hand-trowel",
+            "plain-earbuds-co-wireless-earbuds",
+            "boots-and-jackets-co-trail-shoe",
+            "plain-earbuds-co-care-plan"
         ]
     }
 }

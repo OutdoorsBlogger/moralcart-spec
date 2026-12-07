@@ -2,25 +2,25 @@
   "note": "Test keys for the example publishers. The seeds are public on purpose, so that anyone can reproduce the signatures. Never use them for anything else.",
   "encoding": "A public key is 32 bytes as base64url without padding. A seed is 32 bytes as hex.",
   "publishers": {
-    "example-ocean-watch": {
+    "tuna-watch": {
       "keys": [
         {
-          "public": "BOWevDcPGbkfIJkTTu-HeA9rGu3MilXZgich5ilQEB8",
-          "seed_hex": "c8368ddd99d62824d168978126ec6848b9a9d9cdf69c338ca02e9fd090b56fc0",
+          "public": "xH_-3CWiYz5QWIVCZxWnJbLbjRh2DPxskkxECiXh5B0",
+          "seed_hex": "0235f2231aed60cd8726e22438746c77b606d5b3388d526141da0c1c516a71fe",
           "status": "current"
         },
         {
-          "public": "S6b54G6fwMpBM7L7UvCldNLJSaKqpbzOOfk4dsli6jc",
-          "seed_hex": "4770eae8f53ac051d082ee99d5bb65a0e52762e8173c2584955e82815b556018",
+          "public": "3m0KZqwrWrCQB31riyHWSwyRWvwxNKHHQTCz1Grqlak",
+          "seed_hex": "4ff7a0733bb5f22ef9f301ce511eaa66545b5fb287d42d94e2337ef6ddfcc887",
           "status": "retired"
         }
       ]
     },
-    "example-certified": {
+    "fair-crew-seal": {
       "keys": [
         {
-          "public": "ovftszS-I2iwQryMfjL_NUfTqUHO5ia2tVlk7UE28G0",
-          "seed_hex": "1587f2a4b78327d283e9a29214433f17b8ba775e500794f327d9c2fc24ca03ce",
+          "public": "DK5rysAdpeGCukIwQH7h3PPYutkweG43VditNY7zc1g",
+          "seed_hex": "5d30d8b1e659b085de455286079987c14ecd29c73b3cb9e37cba6a0b72f2f76e",
           "status": "current"
         }
       ]
@@ -34,56 +34,56 @@
         }
       ]
     },
-    "example-cannery-workers": {
+    "near-bay-cannery-workers": {
       "keys": [
         {
-          "public": "4VO0rTKLjD2brY00fVG9pJq0acQi-Pjj1gQ69e3C-jU",
-          "seed_hex": "e5d286cba421c0c06a3eece183e822df4b54bc736563d38db394a3d959c0e048",
+          "public": "tBgay_ZdrlzZjyJdFMaqTKYsTSE7adA9GLXX2NDFuA8",
+          "seed_hex": "112e080fe11367d83bd52eef9dae99ec2e14bdbad5146778ac764a215c545903",
           "status": "current"
         }
       ]
     },
-    "example-chamber": {
+    "far-island-chamber": {
       "keys": [
         {
-          "public": "Pir_AQl-sS-BdhvSPyXVL4XDM-VXIT6CJTFB7CjaqyU",
-          "seed_hex": "7467ef521d0faacb48e7d8310cdba7412f612c605b2e3c3f090f641708166f8e",
+          "public": "PpqACFBebq0u5cAFQdf-7KLT5PXPXs7YZGPh_t-TgvQ",
+          "seed_hex": "bc767d3f2dd980236eba382c9091a9901100fb05a9adbb4b045ad060a3cc2ada",
           "status": "current"
         }
       ]
     },
-    "example-mia": {
+    "mia-shops": {
       "keys": [
         {
-          "public": "e02XryT79B4J0UCCAPRZGjg2562qG_nsG0A8fTxsuSI",
-          "seed_hex": "24da75a3e9504917ffe04c41a6d9a8540527ecfc841de6616198a8fb6e79d512",
+          "public": "QiHLrUM9wpLTDHKX0a8bZ5BjjWQE1yBGREGhEhEs-DU",
+          "seed_hex": "821b813c505706fdec3f9e93e1940c982fa0466c93bf132e9c239112500d2c24",
           "status": "current"
         }
       ]
     },
-    "example-newcomer": {
+    "first-timer": {
       "keys": [
         {
-          "public": "pqjGTeNm91CRZoMHiuZq26_ULNk85lhS1VYIWAxgiP0",
-          "seed_hex": "ee30fb8995d50527b6003912316fb7a66e80b0bf87e2149f439fc0125b202fb0",
+          "public": "pCrL1fCmIMUB1IPx9QNOWEbr6BfAp-6xejK1WFdbfO0",
+          "seed_hex": "503564bdabd7265ffa773d9e076130b1fe32febd26148f5b5f1d84050489e676",
           "status": "current"
         }
       ]
     },
-    "example-repair-project": {
+    "fixable-electronics": {
       "keys": [
         {
-          "public": "d2kzInleO89tum0mcJSQDvDPJ21621mAY-WmT_78K4I",
-          "seed_hex": "255fcc4edb92fef746845e7d93f28ed5819ba3b27ad504041060910ace59e3d4",
+          "public": "ovEosBDRWr0t1FwWAYv_4mMDyRzDuqY32EnlayISSPs",
+          "seed_hex": "d8c57bc2ad87e8f100c6f20ee4ee35da16948e2532dacef4921c099bc5db9260",
           "status": "current"
         }
       ]
     },
-    "example-press": {
+    "buyers-report": {
       "keys": [
         {
-          "public": "paGXFgKNUzIXIubekv7GIQF14za4IhJuV6VYvxI6vZA",
-          "seed_hex": "4437df78f7e53f4a53385358a76722eda5e67b5cf9ec297fd8cd83ce77233be0",
+          "public": "OrXOPreKmlfyS56waWn_kbhRx9FKiGTJx4_ZATRVVOk",
+          "seed_hex": "de3e9ad7c6ae01f8cdf5be244814772743c015f85efb21e7309d9002d90cd932",
           "status": "current"
         }
       ]

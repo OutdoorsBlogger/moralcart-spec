@@ -1,0 +1,28 @@
+{
+  "$schema": "https://moralcart.com/schema/list/v1.json",
+  "id": "mc:list:01m6bfp5g0565gq93tfp251z10",
+  "type": "reference",
+  "publisher": "moralcart.com/@ownership",
+  "version": "2026-12-01",
+  "title": "Brands owned by Big Pantry Group",
+  "summary": "The brands Big Pantry Group owns, from its own annual report and its announcements. Plain Face Cosmetics was added on 2026-12-01.",
+
+  "assertions": [
+    { "subject": "mc:brand:big-tuna-co", "predicate": "owned_by", "object": "mc:org:big-pantry-group", "since": "2019", "source": "https://big-pantry-group.example/annual-report-2025" },
+    { "subject": "mc:brand:pantry-fire-hot-sauce", "predicate": "owned_by", "object": "mc:org:big-pantry-group", "since": "2021", "source": "https://big-pantry-group.example/annual-report-2025" },
+    { "subject": "mc:brand:wiped-counter-co", "predicate": "owned_by", "object": "mc:org:big-pantry-group", "since": "2015", "source": "https://big-pantry-group.example/annual-report-2025" },
+    { "subject": "mc:brand:plain-face-cosmetics", "predicate": "owned_by", "object": "mc:org:big-pantry-group", "since": "2026-11", "source": "https://big-pantry-group.example/news/plain-face-cosmetics" }
+  ],
+
+  "reasons": { "tags": ["ownership"] },
+  "evidence": [
+    { "url": "https://big-pantry-group.example/annual-report-2025", "title": "Big Pantry Group annual report 2025", "date": "2026-03-31" },
+    { "url": "https://big-pantry-group.example/news/plain-face-cosmetics", "title": "Big Pantry Group buys Plain Face Cosmetics", "date": "2026-11-28" }
+  ],
+  "status": "active",
+  "dates": { "created": "2026-11-01", "expires": "2027-12-01" },
+
+  "publisher_interests": [],
+  "compensation": { "received": false, "type": [], "disclosure_url": null },
+  "license": "CC0-1.0"
+}

@@ -177,7 +177,7 @@
       {
         "op": "add",
         "path": "/publisher/url",
-        "value": "https://moralcart.com/@example-ocean-watch"
+        "value": "https://moralcart.com/@tuna-watch"
       }
     ],
     "valid_buyer_md": true
@@ -188,7 +188,7 @@
       {
         "op": "replace",
         "path": "/publisher/url",
-        "value": "https://moralcart.com/@example-ocean-watch"
+        "value": "https://moralcart.com/@tuna-watch"
       }
     ],
     "valid_buyer_md": false
@@ -234,7 +234,7 @@
       {
         "op": "add",
         "path": "/x_evidence/0/title",
-        "value": "Example Ocean Watch survey of tuna sourcing policies"
+        "value": "Tuna Watch survey of tuna sourcing policies"
       }
     ],
     "valid_buyer_md": true
@@ -280,12 +280,12 @@
         "path": "/targets/0",
         "value": {
           "type": "brand",
-          "name": "Example Tuna",
+          "name": "Big Tuna Co.",
           "identifiers": {
             "ids": [
               {
                 "authority": "moralcart.com",
-                "id": "mc:brand:example-tuna"
+                "id": "mc:brand:big-tuna-co"
               }
             ]
           },
@@ -348,10 +348,10 @@
         "path": "/targets/0",
         "value": {
           "type": "vendor",
-          "name": "Example General Store",
+          "name": "Corner General Store",
           "identifiers": {
             "domains": [
-              "example-general-store.example"
+              "corner-general-store.example"
             ]
           },
           "action": "prefer",
@@ -369,10 +369,10 @@
         "path": "/targets/0",
         "value": {
           "type": "vendor",
-          "name": "Example General Store",
+          "name": "Corner General Store",
           "identifiers": {
             "domains": [
-              "example-general-store.example"
+              "corner-general-store.example"
             ]
           },
           "action": "prefer",
@@ -438,12 +438,12 @@
         "path": "/targets/0",
         "value": {
           "type": "parent",
-          "name": "Example Foods Group",
+          "name": "Big Pantry Group",
           "identifiers": {
             "brands": [
-              "Example Tuna",
-              "Example Hot Sauce",
-              "Example Cleaning"
+              "Big Tuna Co.",
+              "Pantry Fire Hot Sauce",
+              "Wiped Counter Co."
             ]
           },
           "action": "avoid",
@@ -461,7 +461,7 @@
         "path": "/targets/0",
         "value": {
           "type": "product",
-          "name": "Example Tuna Chunk Light",
+          "name": "Big Tuna Co. Chunk Light",
           "identifiers": {
             "gtins": [
               "09521001000116"
@@ -475,19 +475,19 @@
     "valid_buyer_md": true
   },
   "target-registry-id-malformed.json": {
-    "reason": "A MoralCart registry ID is written in full: mc:brand:example-tuna.",
+    "reason": "A MoralCart registry ID is written in full: mc:brand:big-tuna-co.",
     "fix": [
       {
         "op": "replace",
         "path": "/targets/0",
         "value": {
           "type": "brand",
-          "name": "Example Tuna",
+          "name": "Big Tuna Co.",
           "identifiers": {
             "ids": [
               {
                 "authority": "moralcart.com",
-                "id": "mc:brand:example-tuna"
+                "id": "mc:brand:big-tuna-co"
               }
             ]
           },
@@ -506,12 +506,12 @@
         "path": "/targets/0",
         "value": {
           "type": "brand",
-          "name": "Example Tuna",
+          "name": "Big Tuna Co.",
           "identifiers": {
             "ids": [
               {
                 "authority": "moralcart.com",
-                "id": "mc:brand:example-tuna"
+                "id": "mc:brand:big-tuna-co"
               }
             ]
           },
@@ -530,12 +530,12 @@
         "path": "/targets/0",
         "value": {
           "type": "brand",
-          "name": "Example Tuna",
+          "name": "Big Tuna Co.",
           "identifiers": {
             "ids": [
               {
                 "authority": "moralcart.com",
-                "id": "mc:brand:example-tuna"
+                "id": "mc:brand:big-tuna-co"
               }
             ]
           },
@@ -633,9 +633,9 @@
         "op": "add",
         "path": "/assertions/0",
         "value": {
-          "subject": "mc:brand:example-tuna",
+          "subject": "mc:brand:big-tuna-co",
           "predicate": "owned_by",
-          "object": "mc:org:example-foods-group"
+          "object": "mc:org:big-pantry-group"
         }
       }
     ]
@@ -656,7 +656,7 @@
       {
         "op": "replace",
         "path": "/assertions/0/object",
-        "value": "mc:org:example-foods-group"
+        "value": "mc:org:big-pantry-group"
       }
     ]
   },

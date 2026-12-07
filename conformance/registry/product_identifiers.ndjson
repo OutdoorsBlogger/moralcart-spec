@@ -1,10 +1,10 @@
-{"product":"example-tuna-chunk-light","type":"gtin","authority":null,"value":"09521001000116","label":"5 oz"}
-{"product":"example-tuna-chunk-light","type":"gtin","authority":null,"value":"09521001000284","label":"12 oz"}
-{"product":"better-example-tuna-pole-and-line","type":"gtin","authority":null,"value":"09521002000108","label":"5 oz"}
-{"product":"example-hot-sauce-original","type":"gtin","authority":null,"value":"09521003000190","label":"150 ml"}
-{"product":"example-garden-tools-hand-trowel","type":"gtin","authority":null,"value":"09521004000182","label":null}
-{"product":"example-garden-tools-hand-trowel","type":"part_number","authority":null,"value":"EXAMPLE-GT-0001","label":null}
-{"product":"example-electronics-wireless-earbuds","type":"gtin","authority":null,"value":"09521005000174","label":null}
-{"product":"example-electronics-wireless-earbuds","type":"part_number","authority":null,"value":"EXAMPLE-EL-0001","label":null}
-{"product":"example-apparel-trail-shoe","type":"gtin","authority":null,"value":"09521006000166","label":"size 9"}
-{"product":"example-electronics-care-plan","type":"other","authority":"example-electronics.example","value":"care-plan-annual","label":"Annual"}
+{"product":"big-tuna-co-chunk-light","type":"gtin","authority":null,"value":"09521001000116","label":"5 oz"}
+{"product":"big-tuna-co-chunk-light","type":"gtin","authority":null,"value":"09521001000284","label":"12 oz"}
+{"product":"small-boat-tuna-pole-and-line","type":"gtin","authority":null,"value":"09521002000108","label":"5 oz"}
+{"product":"pantry-fire-hot-sauce-original","type":"gtin","authority":null,"value":"09521003000190","label":"150 ml"}
+{"product":"garden-shed-tools-hand-trowel","type":"gtin","authority":null,"value":"09521004000182","label":null}
+{"product":"garden-shed-tools-hand-trowel","type":"part_number","authority":null,"value":"GARDEN-SHED-0001","label":null}
+{"product":"plain-earbuds-co-wireless-earbuds","type":"gtin","authority":null,"value":"09521005000174","label":null}
+{"product":"plain-earbuds-co-wireless-earbuds","type":"part_number","authority":null,"value":"PLAIN-EARBUDS-0001","label":null}
+{"product":"boots-and-jackets-co-trail-shoe","type":"gtin","authority":null,"value":"09521006000166","label":"size 9"}
+{"product":"plain-earbuds-co-care-plan","type":"other","authority":"plain-earbuds-co.example","value":"care-plan-annual","label":"Annual"}
